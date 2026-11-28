@@ -1,6 +1,6 @@
-﻿import { lazy, Suspense, useMemo, useState, useEffect } from 'react'
+import { lazy, Suspense, useMemo, useEffect } from 'react'
 import { HashRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom'
-import { GameplayPlaceholder } from '@components/gameplay/GameplayPlaceholder'
+import { CatchGame } from '@components/gameplay/CatchGame'
 import { RulesOverlay } from '@components/ui/RulesOverlay'
 import { TitleScreen } from '@components/ui/TitleScreen'
 import { storageService } from '@services/storage/storageService'
@@ -27,27 +27,13 @@ function TitleScreenPage() {
 }
 
 function MenuPage() {
-  const [rulesOpen, setRulesOpen] = useState(false)
-  const [showGameplayMessage, setShowGameplayMessage] = useState(false)
   const keybinds = useMemo(() => storageService.getKeybinds(), [])
   const location = useLocation()
+  const navigate = useNavigate()
 
-  // Gérer l'affichage des overlays basé sur la route
   useEffect(() => {
-    if (location.pathname === '/menu/rules') {
-      setRulesOpen(true)
-      setShowGameplayMessage(false)
-    } else if (location.pathname === '/menu/new-game') {
-      setShowGameplayMessage(true)
-      setRulesOpen(false)
-      loggerService.info('Nouvelle partie selectionnee')
-    } else if (location.pathname === '/menu/options') {
-      setRulesOpen(false)
-      setShowGameplayMessage(false)
+    if (location.pathname === '/menu/options') {
       loggerService.info('Options a implementer')
-    } else {
-      setRulesOpen(false)
-      setShowGameplayMessage(false)
     }
   }, [location.pathname])
 
@@ -64,8 +50,7 @@ function MenuPage() {
         <MainMenuThree keybinds={keybinds} />
       </Suspense>
 
-      <RulesOverlay open={rulesOpen} keybinds={keybinds} onClose={() => setRulesOpen(false)} />
-      {showGameplayMessage && <GameplayPlaceholder />}
+      <RulesOverlay open={location.pathname === '/menu/rules'} keybinds={keybinds} onClose={() => navigate('/menu')} />
     </main>
   )
 }
@@ -76,7 +61,7 @@ function App() {
       <Routes>
         <Route path="/" element={<TitleScreenPage />} />
         <Route path="/menu" element={<MenuPage />} />
-        <Route path="/menu/new-game" element={<MenuPage />} />
+        <Route path="/menu/new-game" element={<CatchGame />} />
         <Route path="/menu/rules" element={<MenuPage />} />
         <Route path="/menu/options" element={<MenuPage />} />
         <Route path="*" element={<TitleScreenPage />} />

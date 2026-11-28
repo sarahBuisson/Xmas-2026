@@ -77,17 +77,43 @@
   cursor: pointer;
 }
 
-.gameplay-placeholder {
+.game-canvas {
+  width: 100%;
+  height: 100svh;
+}
+
+.game-hud {
   position: absolute;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.game-hud > div {
   background: rgba(10, 16, 33, 0.85);
   border: 1px solid rgba(129, 145, 255, 0.4);
   border-radius: 10px;
   padding: 10px 14px;
-  margin: 0;
-  z-index: 15;
+}
+
+.game-hud p {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+}
+
+.game-hud button {
+  pointer-events: auto;
+  border: 1px solid rgba(129, 145, 255, 0.4);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #111a30;
+  color: inherit;
+  cursor: pointer;
 }
 
 @keyframes fadeIn {

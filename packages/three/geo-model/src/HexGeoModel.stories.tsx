@@ -101,6 +101,11 @@ interface HexGeoHexaPreviewProps {
   orientation: 'flat-top' | 'pointy-top'
 }
 
+function getStableHeight(kase: Kase2D): number {
+  const seed = Math.sin(kase.x * 127.1 + kase.y * 311.7) * 43758.5453
+  return (seed - Math.floor(seed)) * 0.5
+}
+
 function HexGeoHexaPreview({ width, height, color, sideSize, orientation }: HexGeoHexaPreviewProps) {
   const geometry = useMemo(() => {
     const tableau = HexagonalTableau.initialize(
@@ -111,7 +116,7 @@ function HexGeoHexaPreview({ width, height, color, sideSize, orientation }: HexG
     return hexagonalTableauToBufferGeometry(
       tableau,
       computeKaseCoordonateHexa(sideSize, orientation),
-      () => Math.random(),
+      getStableHeight,
     )
   }, [width, height, sideSize, orientation])
 

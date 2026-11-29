@@ -21,12 +21,6 @@
     },
     {
       "path": "./packages/three/SpriteInstances"
-    },
-    {
-      "path": "./packages/three/blob"
-    },
-    {
-      "path": "./packages/three/material/aquarelle"
     }
   ]
 }

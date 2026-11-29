@@ -10,11 +10,13 @@ export default defineConfig({
       fileName: () => 'index.js',
     },
     rollupOptions: {
-      external: [],
+      external: ['@electron-three-boiler/model-tableau', 'three'],
       output: {
-        globals: {},
+        globals: {
+          '@electron-three-boiler/model-tableau': 'ModelTableau',
+          three: 'THREE',
+        },
       },
     },
   },
 })
-

@@ -4,7 +4,7 @@ Ordre non décidé : chaque incrément est indépendant. Statut : ☐ à faire /
 Fait en local : panier contrôlable + objets qui tombent.
 
 ## Incréments
-### 1. Système de niveaux ☐
+### 1. Système de niveaux ☑
 Selon le niveau atteint, tout change :
 - Décor différent
 - Musique différente
@@ -17,14 +17,17 @@ Selon le niveau atteint, tout change :
   - Niveau 3 : panier = chaussette, objets = bonbons (remplir la chaussette)
 - Avant chaque niveau, une phrase propre à ce niveau s'affiche (texte stocké dans le JSON du niveau)
 - Le JSON d'un niveau pourra regrouper décor, musique, panier, objets et mélodie (cf. incrément 3)
-- Passage au niveau suivant à la fin du temps imparti ou de la mélodie (cf. incrément 3)
+- Trois niveaux configurés dans `src/config/levels.json` avec ambiance, panier, objets, phrase d'introduction et motif musical distincts
+- Une boucle musicale synthétisée en Web Audio joue le motif défini dans le JSON
+- Passage au niveau suivant après 45 secondes (durée configurable par niveau); écran de fin après le troisième niveau
 - Idées :
 
-### 2. Silhouette d'avertissement + orientations aléatoires ☐
+### 2. Silhouette d'avertissement + orientations aléatoires ☑
 - Silhouette de l'objet projetée au sol, qui grandit avant la chute (indique où il tombera)
 - Elle suit la forme et la rotation réelles de l'objet
 - Elle apparaît toute petite au moment où l'objet apparaît, puis grandit pendant la chute
 - Orientation aléatoire de chaque objet
+- La silhouette reprend le modèle et la rotation physique de l'objet; les modèles varient selon le niveau
 - Idées :
 
 ### 3. Chute selon une mélodie ☐
@@ -39,12 +42,12 @@ Selon le niveau atteint, tout change :
   - B : la note est jouée à la place de la suivante
 - Idées :
 
-### 4. Panier complexe (2 parties) ☐
+### 4. Panier complexe (2 parties) ☑
 - Partie extérieure : pousse les objets en contact, sans les attraper
 - Partie intérieure : attrape les objets
   - Forme géométrique simple (cylindre, demi-sphère…), visible uniquement en mode debug
   - Les objets qui tombent dedans continuent à bouger et s'entrechoquent, mais ne peuvent pas en sortir
-- Implique une vraie physique (ex. `@react-three/rapier`)
+- Physique Rapier (`@react-three/rapier`); l'affichage des colliders intérieurs se bascule avec F3
 - Idées :
 
 ### 5. Rebonds entre objets ☐

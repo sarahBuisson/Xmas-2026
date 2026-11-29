@@ -32,9 +32,9 @@ src/
 1. Ecran titre
 2. Menu 3D avec hover (souris + clavier)
 3. Surcouche 2D "Regles"
-4. Nouvelle partie : attrapez les objets en chute pour marquer des points ; ils s'accumulent dans le panier. Les objets rates restent au sol et peuvent etre pousses hors du terrain, mais pas recuperes. Les plus anciens disparaissent lorsque leur nombre devient trop important.
+4. Nouvelle partie : attrapez les objets en chute pour marquer des points. La partie comprend trois niveaux de 45 secondes configurés dans `src/config/levels.json`, avec un décor, un panier, des objets et un motif musical différents. Lancez chaque niveau depuis son écran d'introduction; une fois le dernier terminé, consultez votre score et rejouez ou retournez au menu. Les objets ratés restent au sol, peuvent etre pousses hors du terrain et disparaissent lorsque leur nombre devient trop important.
 
-Dans la partie, deplacez le panier avec les fleches ou ZQSD ; le mouvement suit l'orientation de la camera. Faites glisser la souris pour tourner la vue et utilisez la molette pour zoomer. La partie continue jusqu'au retour au menu.
+Dans la partie, deplacez le panier avec les fleches ou ZQSD ; le mouvement suit l'orientation de la camera. Faites glisser la souris pour tourner la vue et utilisez la molette pour zoomer. Appuyez sur F3 pour afficher les colliders de la zone intérieure.
 
 ## Commandes
 

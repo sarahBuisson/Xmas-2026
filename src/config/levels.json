@@ -1,0 +1,71 @@
+[
+  {
+    "id": 1,
+    "name": "Atelier des jouets",
+    "intro": "Les jouets s'envolent de l'atelier ! Attrape-les dans ton paquet cadeau.",
+    "durationSeconds": 45,
+    "spawnInterval": 1,
+    "basket": {
+      "style": "gift",
+      "color": "#c73545",
+      "trimColor": "#f2c14e"
+    },
+    "objects": ["toyBlock", "teddy", "spinningTop"],
+    "scenery": {
+      "background": "#101a32",
+      "ground": "#263b54",
+      "grid": "#5e7aa3",
+      "gridFade": "#344760"
+    },
+    "music": {
+      "bpm": 116,
+      "notes": [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46]
+    }
+  },
+  {
+    "id": 2,
+    "name": "Chargement du traîneau",
+    "intro": "Le traîneau du Père Noël attend ses cadeaux. Fais le plein avant le départ !",
+    "durationSeconds": 45,
+    "spawnInterval": 0.9,
+    "basket": {
+      "style": "sleigh",
+      "color": "#a92f3b",
+      "trimColor": "#e6b85c"
+    },
+    "objects": ["parcel", "bell", "star"],
+    "scenery": {
+      "background": "#142b35",
+      "ground": "#234b43",
+      "grid": "#77aa88",
+      "gridFade": "#365e50"
+    },
+    "music": {
+      "bpm": 104,
+      "notes": [392, 493.88, 587.33, 523.25, 440, 523.25, 659.25, 587.33]
+    }
+  },
+  {
+    "id": 3,
+    "name": "Chaussette de Noël",
+    "intro": "La grande chaussette est accrochée. Remplis-la de friandises !",
+    "durationSeconds": 45,
+    "spawnInterval": 0.8,
+    "basket": {
+      "style": "stocking",
+      "color": "#bd3148",
+      "trimColor": "#f6e8cd"
+    },
+    "objects": ["gumdrop", "candyCane", "candy"],
+    "scenery": {
+      "background": "#302039",
+      "ground": "#53324b",
+      "grid": "#bd7a9a",
+      "gridFade": "#754d68"
+    },
+    "music": {
+      "bpm": 124,
+      "notes": [659.25, 587.33, 523.25, 440, 493.88, 523.25, 587.33, 659.25]
+    }
+  }
+]

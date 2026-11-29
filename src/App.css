@@ -116,6 +116,66 @@
   cursor: pointer;
 }
 
+.level-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 9, 20, 0.62);
+  backdrop-filter: blur(5px);
+}
+
+.level-panel {
+  width: min(520px, 94vw);
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid rgba(220, 230, 255, 0.28);
+  border-radius: 18px;
+  background: rgba(13, 20, 39, 0.95);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  text-align: center;
+}
+
+.level-panel h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+}
+
+.level-panel p {
+  color: #d3dcf8;
+  line-height: 1.55;
+}
+
+.level-panel .level-eyebrow {
+  margin: 0;
+  color: #f2c14e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.level-panel button {
+  margin: 10px 6px 0;
+  border: 1px solid rgba(220, 230, 255, 0.28);
+  border-radius: 9px;
+  padding: 11px 16px;
+  background: #b73549;
+  color: #fff;
+  cursor: pointer;
+}
+
+.level-panel button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.level-panel .level-error {
+  color: #ffb4a8;
+  font-size: 0.875rem;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

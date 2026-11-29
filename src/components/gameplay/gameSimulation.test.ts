@@ -6,8 +6,8 @@ import {
   FIELD_HALF_SIZE,
   getWarningScale,
   stepGame,
-} from './gameSimulation'
-import { LEVELS } from '../../config/levels'
+} from './catch-game-components/gameSimulation'
+import { LEVELS } from '@config/levels.ts'
 
 describe('catch game simulation', () => {
   it('normalizes diagonal movement and keeps the basket inside the field', () => {

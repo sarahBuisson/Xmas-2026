@@ -1,6 +1,3 @@
-import { clamp } from '../../utils/clamp'
-import type { FallingObjectKind } from '../../config/levelTypes'
-
 export const FIELD_HALF_SIZE = 6
 export const BASKET_RADIUS = 1.1
 export const OBJECT_RADIUS = 0.25
@@ -19,7 +16,7 @@ export interface GameObject {
   y: number
   z: number
   rotation: [number, number, number]
-  kind: FallingObjectKind
+  kind: import('./levelTypes').FallingObjectKind
   color: string
   grounded: boolean
   caught: boolean
@@ -57,7 +54,7 @@ export function stepGame(
   movement: { x: number; z: number },
   random: () => number = Math.random,
   spawnInterval = SPAWN_INTERVAL,
-  objectKinds: FallingObjectKind[] = ['toyBlock', 'teddy', 'spinningTop'],
+  objectKinds: import('./levelTypes').FallingObjectKind[] = ['toyBlock', 'teddy', 'spinningTop'],
 ): { objectsChanged: boolean } {
   const length = Math.hypot(movement.x, movement.z)
   if (length > 0) {
@@ -103,4 +100,8 @@ export function captureObject(state: GameState, id: number): boolean {
   state.caughtObjects.push(object)
   state.score++
   return true
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value))
 }

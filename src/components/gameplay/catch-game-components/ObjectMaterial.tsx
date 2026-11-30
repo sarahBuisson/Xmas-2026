@@ -8,7 +8,7 @@ export function ObjectMaterial({
   silhouette: boolean
 }): ReactNode {
   if (silhouette) {
-    return <meshBasicMaterial color={color} wireframe transparent opacity={0.9} depthWrite={false} />
+    return <meshBasicMaterial color={color} transparent opacity={0} depthWrite={false} />
   }
   return <meshStandardMaterial color={color} roughness={0.45} />
 }

@@ -5,9 +5,11 @@ import {
   createGameState,
   FIELD_HALF_SIZE,
   getWarningScale,
+  OBJECT_SPAWN_HEIGHT,
   stepGame,
 } from './catch-game-components/gameSimulation'
-import { LEVELS } from '@config/levels.ts'
+import { LEVELS } from '../../config/levels'
+import { calculateCatchScore } from './catch-game-components/scoring'
 
 describe('catch game simulation', () => {
   it('normalizes diagonal movement and keeps the basket inside the field', () => {
@@ -37,12 +39,29 @@ describe('catch game simulation', () => {
     expect(state.objects[0]).toMatchObject({
       id: 0,
       x: 0,
-      y: 7,
+      y: OBJECT_SPAWN_HEIGHT,
       z: 0,
       rotation: [Math.PI, Math.PI, Math.PI],
       kind: 'teddy',
       caught: false,
     })
+  })
+
+  it('assigns the configured melody note and lane to each spawn, looping the pattern', () => {
+    const state = createGameState()
+    const melody = [
+      { note: 523.25, lane: -2 },
+      { note: 659.25, lane: 2 },
+    ]
+
+    stepGame(state, 2, { x: 0, z: 0 }, () => 0.5, 1, ['toyBlock'], melody)
+
+    expect(state.objects).toHaveLength(2)
+    expect(state.objects.map(({ melodyNote, x }) => [melodyNote, x])).toEqual([
+      [523.25, -2],
+      [659.25, 2],
+    ])
+    expect(state.nextMelodyIndex).toBe(2)
   })
 
   it('captures an object once while retaining it for continued physics simulation', () => {
@@ -69,9 +88,27 @@ describe('catch game simulation', () => {
   })
 
   it('scales the warning silhouette from small at spawn to enlarged at landing', () => {
-    expect(getWarningScale(7)).toBeCloseTo(0.06)
-    expect(getWarningScale(3)).toBeGreaterThan(getWarningScale(7))
+    expect(getWarningScale(OBJECT_SPAWN_HEIGHT)).toBeCloseTo(0.06)
+    expect(getWarningScale(3)).toBeGreaterThan(getWarningScale(OBJECT_SPAWN_HEIGHT))
     expect(getWarningScale(0.25)).toBeCloseTo(1.3)
+  })
+
+  it('awards a combo multiplier every five consecutive catches within three seconds', () => {
+    expect(calculateCatchScore(0, Number.POSITIVE_INFINITY)).toEqual({
+      combo: 1,
+      multiplier: 1,
+      points: 100,
+    })
+    expect(calculateCatchScore(4, 2.9)).toEqual({
+      combo: 5,
+      multiplier: 2,
+      points: 200,
+    })
+    expect(calculateCatchScore(4, 3.1)).toEqual({
+      combo: 1,
+      multiplier: 1,
+      points: 100,
+    })
   })
 
   it('loads three hand-authored levels with distinct environments, baskets, objects, and music', () => {
@@ -79,6 +116,7 @@ describe('catch game simulation', () => {
     expect(LEVELS.map((level) => level.basket.style)).toEqual(['gift', 'sleigh', 'stocking'])
     expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(3)
     expect(new Set(LEVELS.map((level) => level.music.notes.join(','))).size).toBe(3)
+    expect(LEVELS.every((level) => level.melody.length > 0)).toBe(true)
     expect(LEVELS.every((level) => level.intro.length > 0 && level.objects.length > 0)).toBe(true)
   })
 })

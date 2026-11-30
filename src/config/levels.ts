@@ -45,7 +45,15 @@ function isLevelDefinition(value: unknown): value is LevelDefinition {
     value.music.bpm > 0 &&
     Array.isArray(value.music.notes) &&
     value.music.notes.length > 0 &&
-    value.music.notes.every((note) => typeof note === 'number' && note > 0)
+    value.music.notes.every((note) => typeof note === 'number' && note > 0) &&
+    Array.isArray(value.melody) &&
+    value.melody.length > 0 &&
+    value.melody.every((event) =>
+      isRecord(event) &&
+      typeof event.note === 'number' &&
+      event.note > 0 &&
+      (event.lane === undefined || (typeof event.lane === 'number' && Math.abs(event.lane) <= 5))
+    )
 }
 
 export const LEVELS: LevelDefinition[] = rawLevels.map((value, index) => {

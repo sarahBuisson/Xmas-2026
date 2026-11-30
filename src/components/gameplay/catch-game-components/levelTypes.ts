@@ -10,6 +10,11 @@ export type FallingObjectKind =
   | 'candyCane'
   | 'candy'
 
+export interface MelodyEvent {
+  note: number
+  lane?: number
+}
+
 export interface LevelDefinition {
   id: number
   name: string
@@ -22,6 +27,7 @@ export interface LevelDefinition {
     trimColor: string
   }
   objects: FallingObjectKind[]
+  melody: MelodyEvent[]
   scenery: {
     background: string
     ground: string

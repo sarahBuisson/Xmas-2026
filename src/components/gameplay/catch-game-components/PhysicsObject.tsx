@@ -31,7 +31,7 @@ export function PhysicsObject({
       linearDamping={0.15}
       angularDamping={0.2}
     >
-      <BallCollider args={[OBJECT_RADIUS]} restitution={0.12} friction={0.7} />
+      <BallCollider args={[OBJECT_RADIUS]} restitution={0.55} friction={0.45} />
       <ObjectVisual kind={object.kind} color={object.color} />
     </RigidBody>
   )

@@ -1,16 +1,18 @@
 import { OrbitControls } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
+import { EffectComposer, Outline } from '@react-three/postprocessing'
 import {
   CuboidCollider,
   RigidBody,
 } from '@react-three/rapier'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Group, Quaternion, Vector3 } from 'three'
+import { Group, Mesh, Quaternion, Vector3 } from 'three'
 import { BasketColliders } from './BasketColliders'
 import { BasketDecoration } from './BasketDecoration'
 import { constrainCaughtObject, isWithinBasket } from './basketPhysics'
 import { PhysicsObject } from './PhysicsObject'
 import { ShadowProjection } from './ShadowProjection'
+import { ObjectVisual } from './ObjectVisual'
 import {
   BASKET_HEIGHT,
   captureObject,
@@ -25,23 +27,29 @@ import type { GameObject } from './gameSimulation'
 import type { LevelDefinition } from './levelTypes'
 import type { IntersectionEnterPayload, RapierRigidBody } from '@react-three/rapier'
 
+const SHADOW_FLATNESS = 0.01
+
 interface GameSceneProps {
   level: LevelDefinition
   active: boolean
+  finale: boolean
   debug: boolean
-  onScore: () => void
+  onScore: (object: GameObject) => void
   onToggleDebug: () => void
   onLevelComplete: () => void
+  onFinaleComplete: () => void
   onTimeLeft: (seconds: number) => void
 }
 
 export function GameScene({
   level,
   active,
+  finale,
   debug,
   onScore,
   onToggleDebug,
   onLevelComplete,
+  onFinaleComplete,
   onTimeLeft,
 }: GameSceneProps) {
   const game = useRef(createGameState())
@@ -54,7 +62,10 @@ export function GameScene({
   const elapsed = useRef(0)
   const lastReportedTime = useRef(level.durationSeconds)
   const completionReported = useRef(false)
+  const pickupSequence = useRef(0)
   const [objects, setObjects] = useState<GameObject[]>([])
+  const [shadowSelection, setShadowSelection] = useState<Mesh[]>([])
+  const [pickupBurst, setPickupBurst] = useState<{ id: number; color: string; position: Vector3 } | null>(null)
 
   const registerObjectBody = useCallback((id: number, body: RapierRigidBody | null) => {
     if (body) objectBodies.current.set(id, body)
@@ -63,6 +74,14 @@ export function GameScene({
   const registerShadowGroup = useCallback((id: number, group: Group | null) => {
     if (group) shadowGroups.current.set(id, group)
     else shadowGroups.current.delete(id)
+
+    const meshes: Mesh[] = []
+    shadowGroups.current.forEach((shadow) => {
+      shadow.traverse((child) => {
+        if (child instanceof Mesh) meshes.push(child)
+      })
+    })
+    setShadowSelection(meshes)
   }, [])
 
   useEffect(() => {
@@ -106,9 +125,15 @@ export function GameScene({
     if (position.y > BASKET_HEIGHT + OBJECT_RADIUS + 0.05 ||
       !isWithinBasket(position.x, position.z, game.current.basket, level.basket.style)) return
 
-    if (captureObject(game.current, id)) {
+    const object = game.current.objects.find((entry) => entry.id === id)
+    if (object && captureObject(game.current, id)) {
+      setPickupBurst({
+        id: pickupSequence.current++,
+        color: object.color,
+        position: new Vector3(position.x, position.y, position.z),
+      })
       setObjects([...game.current.objects])
-      onScore()
+      onScore(object)
     }
   }, [active, level.basket.style, onScore])
 
@@ -148,6 +173,7 @@ export function GameScene({
       Math.random,
       level.spawnInterval,
       level.objects,
+      level.melody,
     )
 
     basket.current?.setNextKinematicTranslation({
@@ -184,8 +210,9 @@ export function GameScene({
         shadow.position.set(position.x, 0.025, position.z)
         const rotation = body.rotation()
         shadowRotation.current.set(rotation.x, rotation.y, rotation.z, rotation.w)
-        shadow.quaternion.copy(shadowRotation.current)
-        shadow.scale.setScalar(getWarningScale(position.y))
+        shadow.children[0]?.quaternion.copy(shadowRotation.current)
+        const warningScale = getWarningScale(position.y)
+        shadow.scale.set(warningScale, warningScale * SHADOW_FLATNESS, warningScale)
       }
     }
 
@@ -244,6 +271,100 @@ export function GameScene({
         <ShadowProjection key={`shadow-${object.id}`} object={object} onGroupRef={registerShadowGroup} />
       ))}
       <OrbitControls target={[0, 0, 0]} enablePan={false} minDistance={8} maxDistance={25} minPolarAngle={0.2} maxPolarAngle={Math.PI / 2.1} />
+      {pickupBurst && <PickupBurst key={pickupBurst.id} burst={pickupBurst} />}
+      {finale && <FinaleRain level={level} />}
+      <EffectComposer autoClear={false}>
+        <Outline
+          selection={shadowSelection}
+          visibleEdgeColor="#fff0c2"
+          hiddenEdgeColor="#fff0c2"
+          edgeStrength={3}
+          blur={false}
+          xRay
+        />
+      </EffectComposer>
+      {finale && <FinaleTimer onComplete={onFinaleComplete} />}
     </>
   )
+}
+
+function PickupBurst({
+  burst,
+}: {
+  burst: { color: string; position: Vector3 }
+}) {
+  const group = useRef<Group>(null)
+  const elapsed = useRef(0)
+
+  useFrame((_, delta) => {
+    elapsed.current += delta
+    const progress = Math.min(elapsed.current / 0.65, 1)
+    const parent = group.current
+    if (!parent) return
+
+    parent.children.forEach((particle, index) => {
+      const angle = index * Math.PI * 2 / parent.children.length
+      const distance = progress * (0.25 + (index % 3) * 0.08)
+      particle.position.set(Math.cos(angle) * distance, progress * (0.35 + (index % 4) * 0.08), Math.sin(angle) * distance)
+      particle.scale.setScalar(1 - progress)
+    })
+    parent.visible = progress < 1
+  })
+
+  return (
+    <group ref={group} position={burst.position}>
+      {Array.from({ length: 12 }, (_, index) => (
+        <mesh key={index}>
+          <sphereGeometry args={[0.045, 6, 6]} />
+          <meshBasicMaterial color={index % 3 === 0 ? '#fff0c2' : burst.color} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function FinaleRain({ level }: { level: LevelDefinition }) {
+  const groups = useRef<Array<Group | null>>([])
+  const elapsed = useRef(0)
+  const colors = ['#ffcc4d', '#ff6584', '#78dbff', '#a88bff', '#79e2a2']
+
+  useFrame((_, delta) => {
+    elapsed.current += delta
+    groups.current.forEach((group, index) => {
+      if (!group) return
+      group.position.y = Math.max(0, 12 + index * 0.15 - elapsed.current * 4)
+      group.rotation.x += delta * (0.7 + index % 4 * 0.2)
+      group.rotation.z += delta * (0.5 + index % 3 * 0.2)
+    })
+  })
+
+  return (
+    <>
+      {Array.from({ length: 32 }, (_, index) => (
+        <group
+          key={index}
+          ref={(group) => { groups.current[index] = group }}
+          position={[((index * 37) % 120) / 10 - 6, 10, ((index * 53) % 120) / 10 - 6]}
+        >
+          <ObjectVisual
+            kind={level.objects[index % level.objects.length]}
+            color={colors[index % colors.length]}
+          />
+        </group>
+      ))}
+    </>
+  )
+}
+
+function FinaleTimer({ onComplete }: { onComplete: () => void }) {
+  const elapsed = useRef(0)
+  const completed = useRef(false)
+  useFrame((_, delta) => {
+    elapsed.current += delta
+    if (!completed.current && elapsed.current >= 4.5) {
+      completed.current = true
+      onComplete()
+    }
+  })
+  return null
 }

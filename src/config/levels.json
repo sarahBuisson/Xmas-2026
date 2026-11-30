@@ -11,6 +11,16 @@
       "trimColor": "#f2c14e"
     },
     "objects": ["toyBlock", "teddy", "spinningTop"],
+    "melody": [
+      { "note": 523.25, "lane": -4 },
+      { "note": 659.25, "lane": -2 },
+      { "note": 783.99, "lane": 0 },
+      { "note": 659.25, "lane": 2 },
+      { "note": 587.33, "lane": 4 },
+      { "note": 698.46, "lane": 2 },
+      { "note": 880, "lane": 0 },
+      { "note": 698.46, "lane": -2 }
+    ],
     "scenery": {
       "background": "#101a32",
       "ground": "#263b54",
@@ -34,6 +44,16 @@
       "trimColor": "#e6b85c"
     },
     "objects": ["parcel", "bell", "star"],
+    "melody": [
+      { "note": 392, "lane": -4 },
+      { "note": 493.88, "lane": -2 },
+      { "note": 587.33, "lane": 0 },
+      { "note": 523.25, "lane": 2 },
+      { "note": 440, "lane": 4 },
+      { "note": 523.25, "lane": 2 },
+      { "note": 659.25, "lane": 0 },
+      { "note": 587.33, "lane": -2 }
+    ],
     "scenery": {
       "background": "#142b35",
       "ground": "#234b43",
@@ -57,6 +77,16 @@
       "trimColor": "#f6e8cd"
     },
     "objects": ["gumdrop", "candyCane", "candy"],
+    "melody": [
+      { "note": 659.25, "lane": -4 },
+      { "note": 587.33, "lane": -2 },
+      { "note": 523.25, "lane": 0 },
+      { "note": 440, "lane": 2 },
+      { "note": 493.88, "lane": 4 },
+      { "note": 523.25, "lane": 2 },
+      { "note": 587.33, "lane": 0 },
+      { "note": 659.25, "lane": -2 }
+    ],
     "scenery": {
       "background": "#302039",
       "ground": "#53324b",

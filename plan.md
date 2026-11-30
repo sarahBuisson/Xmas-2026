@@ -96,13 +96,13 @@ Selon le niveau atteint, tout change :
 - Génération d'un objet 3D pour chaque forme ou groupe
 - Idées :
 
-### 13. Remplissage liquide du panier ☐
+### 13. Remplissage liquide du panier ☑
 - Pour certains niveaux, il faut ramasser des gouttes de liquide
 - Un objet à l'intérieur du panier imite le liquide et grandit peu à peu à mesure que le panier se remplit
 - Lien avec l'incrément 4 (zone intérieure du panier) et 1 (niveaux)
 - Idées :
 
-### 14. Surface du liquide épousant les objets ☐
+### 14. Surface du liquide épousant les objets ☑
 - Chaque objet devient invisible en entrant dans le panier
 - Les points de la face supérieure du liquide sont à la hauteur de l'objet le plus haut empilé sous chaque point
 - Lien avec l'incrément 13 (remplissage liquide)

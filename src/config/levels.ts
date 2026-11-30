@@ -1,8 +1,9 @@
 import rawLevels from './levels.json'
 import type { LevelDefinition } from './levelTypes'
 
-const basketStyles = new Set(['gift', 'sleigh', 'stocking'])
+const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass'])
 const objectKinds = new Set<string>([
+  'droplet',
   'toyBlock',
   'teddy',
   'spinningTop',
@@ -37,6 +38,8 @@ function isLevelDefinition(value: unknown): value is LevelDefinition {
     typeof value.basket.color === 'string' &&
     typeof value.basket.trimColor === 'string' &&
     Array.isArray(value.objects) &&
+    (value.liquid === undefined ||
+      (isRecord(value.liquid) && typeof value.liquid.dropsToFill === 'number' && value.liquid.dropsToFill > 0)) &&
     value.objects.length > 0 &&
     value.objects.every((kind) => typeof kind === 'string' && objectKinds.has(kind)) &&
     isStringRecord(value.scenery, ['background', 'ground', 'grid', 'gridFade']) &&

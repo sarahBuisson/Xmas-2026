@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Group, Mesh, Quaternion, Vector3 } from 'three'
 import { BasketColliders } from './BasketColliders'
 import { BasketDecoration } from './BasketDecoration'
+import { BasketLiquid } from './BasketLiquid'
 import { constrainCaughtObject, isWithinBasket } from './basketPhysics'
 import { PhysicsObject } from './PhysicsObject'
 import { ShadowProjection } from './ShadowProjection'
@@ -258,6 +259,7 @@ export function GameScene({
       </RigidBody>
       <RigidBody ref={basket} type="kinematicPosition" colliders={false}>
         <BasketDecoration level={level} />
+        {level.liquid && <BasketLiquid game={game} objectBodies={objectBodies} dropsToFill={level.liquid.dropsToFill} />}
         <BasketColliders
           style={level.basket.style}
           onIntersectionEnter={handleBasketIntersection}
@@ -265,7 +267,12 @@ export function GameScene({
         />
       </RigidBody>
       {objects.map((object) => (
-        <PhysicsObject key={object.id} object={object} onBodyRef={registerObjectBody} />
+        <PhysicsObject
+          key={object.id}
+          object={object}
+          onBodyRef={registerObjectBody}
+          visible={debug || !(level.liquid && object.caught)}
+        />
       ))}
       {objects.map((object) => (
         <ShadowProjection key={`shadow-${object.id}`} object={object} onGroupRef={registerShadowGroup} />

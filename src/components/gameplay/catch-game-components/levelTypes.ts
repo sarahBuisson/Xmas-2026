@@ -1,5 +1,6 @@
-export type BasketStyle = 'gift' | 'sleigh' | 'stocking'
+export type BasketStyle = 'gift' | 'sleigh' | 'stocking' | 'glass'
 export type FallingObjectKind =
+  | 'droplet'
   | 'toyBlock'
   | 'teddy'
   | 'spinningTop'
@@ -27,6 +28,10 @@ export interface LevelDefinition {
     trimColor: string
   }
   objects: FallingObjectKind[]
+  // Present on levels where caught objects fill the basket with liquid instead of piling up
+  liquid?: {
+    dropsToFill: number
+  }
   melody: MelodyEvent[]
   scenery: {
     background: string

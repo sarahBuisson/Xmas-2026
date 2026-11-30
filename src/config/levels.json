@@ -1,6 +1,40 @@
 [
   {
     "id": 1,
+    "name": "Verre à remplir",
+    "intro": "Des gouttes tombent du ciel ! Remplis le verre jusqu'en haut.",
+    "durationSeconds": 40,
+    "spawnInterval": 0.6,
+    "basket": {
+      "style": "glass",
+      "color": "#bfe9ff",
+      "trimColor": "#ffffff"
+    },
+    "liquid": {
+      "dropsToFill": 25
+    },
+    "objects": ["droplet"],
+    "melody": [
+      { "note": 523.25, "lane": -3 },
+      { "note": 587.33, "lane": -1 },
+      { "note": 659.25, "lane": 1 },
+      { "note": 587.33, "lane": 3 },
+      { "note": 783.99, "lane": 0 },
+      { "note": 659.25, "lane": -2 }
+    ],
+    "scenery": {
+      "background": "#0f2a3a",
+      "ground": "#1f4a5c",
+      "grid": "#6fb6cf",
+      "gridFade": "#2f6277"
+    },
+    "music": {
+      "bpm": 104,
+      "notes": [523.25, 587.33, 659.25, 587.33, 783.99, 659.25]
+    }
+  },
+  {
+    "id": 2,
     "name": "Atelier des jouets",
     "intro": "Les jouets s'envolent de l'atelier ! Attrape-les dans ton paquet cadeau.",
     "durationSeconds": 45,
@@ -33,7 +67,7 @@
     }
   },
   {
-    "id": 2,
+    "id": 3,
     "name": "Chargement du traîneau",
     "intro": "Le traîneau du Père Noël attend ses cadeaux. Fais le plein avant le départ !",
     "durationSeconds": 45,
@@ -66,7 +100,7 @@
     }
   },
   {
-    "id": 3,
+    "id": 4,
     "name": "Chaussette de Noël",
     "intro": "La grande chaussette est accrochée. Remplis-la de friandises !",
     "durationSeconds": 45,

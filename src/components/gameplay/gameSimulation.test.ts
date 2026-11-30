@@ -10,6 +10,7 @@ import {
 } from './catch-game-components/gameSimulation'
 import { LEVELS } from '../../config/levels'
 import { calculateCatchScore } from './catch-game-components/scoring'
+import { getLiquidFillRatio, getLiquidSurfaceHeight } from './catch-game-components/liquid'
 
 describe('catch game simulation', () => {
   it('normalizes diagonal movement and keeps the basket inside the field', () => {
@@ -31,8 +32,8 @@ describe('catch game simulation', () => {
       0.01,
       { x: 0, z: 0 },
       () => 0.5,
-      LEVELS[0].spawnInterval,
-      LEVELS[0].objects,
+      LEVELS[1].spawnInterval,
+      LEVELS[1].objects,
     )
     expect(afterSpawn.objectsChanged).toBe(true)
     expect(state.objects).toHaveLength(1)
@@ -111,12 +112,25 @@ describe('catch game simulation', () => {
     })
   })
 
-  it('loads three hand-authored levels with distinct environments, baskets, objects, and music', () => {
-    expect(LEVELS).toHaveLength(3)
-    expect(LEVELS.map((level) => level.basket.style)).toEqual(['gift', 'sleigh', 'stocking'])
-    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(3)
-    expect(new Set(LEVELS.map((level) => level.music.notes.join(','))).size).toBe(3)
+  it('loads four hand-authored levels with distinct environments, baskets, objects, and music', () => {
+    expect(LEVELS).toHaveLength(4)
+    expect(LEVELS.map((level) => level.basket.style)).toEqual(['glass', 'gift', 'sleigh', 'stocking'])
+    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(4)
+    expect(new Set(LEVELS.map((level) => level.music.notes.join(','))).size).toBe(4)
     expect(LEVELS.every((level) => level.melody.length > 0)).toBe(true)
     expect(LEVELS.every((level) => level.intro.length > 0 && level.objects.length > 0)).toBe(true)
+  })
+
+  it('fills the liquid proportionally to caught drops and caps it at full', () => {
+    expect(LEVELS[0].liquid?.dropsToFill).toBeGreaterThan(0)
+    expect(getLiquidFillRatio(5, 20)).toBe(0.25)
+    expect(getLiquidFillRatio(30, 20)).toBe(1)
+  })
+
+  it('raises the liquid surface only over objects stacked above its base height', () => {
+    const stackedDrop = { x: 0, y: 0.8, z: 0, radius: 0.25 }
+    expect(getLiquidSurfaceHeight(0, 0, 0.5, [stackedDrop])).toBeCloseTo(1.05)
+    expect(getLiquidSurfaceHeight(0.5, 0, 0.5, [stackedDrop])).toBe(0.5)
+    expect(getLiquidSurfaceHeight(0, 0, 0.5, [{ ...stackedDrop, y: 0.1 }])).toBe(0.5)
   })
 })

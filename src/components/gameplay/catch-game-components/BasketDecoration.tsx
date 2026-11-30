@@ -40,6 +40,25 @@ export function BasketDecoration({ level }: { level: LevelDefinition }): ReactNo
     )
   }
 
+  if (style === 'glass') {
+    return (
+      <group>
+        <mesh position={[0, 0.12, 0]}>
+          <cylinderGeometry args={[BASKET_RADIUS, BASKET_RADIUS, 0.24, 32]} />
+          <meshStandardMaterial color={color} transparent opacity={0.6} />
+        </mesh>
+        <mesh position={[0, WALL_CENTER_Y, 0]}>
+          <cylinderGeometry args={[BASKET_RADIUS, BASKET_RADIUS, BASKET_HEIGHT - 0.2, 32, 1, true]} />
+          <meshStandardMaterial color={color} transparent opacity={0.3} side={DoubleSide} depthWrite={false} />
+        </mesh>
+        <mesh position={[0, BASKET_HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[BASKET_RADIUS, 0.03, 8, 32]} />
+          <meshStandardMaterial color={trimColor} />
+        </mesh>
+      </group>
+    )
+  }
+
   if (style === 'sleigh') {
     return (
       <group>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { FallingObjectKind } from './levelTypes'
 import { ObjectMaterial } from './ObjectMaterial'
+import { LIQUID_COLOR } from './liquid'
 
 export interface ObjectVisualProps {
   kind: FallingObjectKind
@@ -13,6 +14,17 @@ export function ObjectVisual({
   color,
   silhouette = false,
 }: ObjectVisualProps): ReactNode {
+  if (kind === 'droplet') {
+    return (
+      <mesh>
+        <sphereGeometry args={[0.17, 20, 16]} />
+        {silhouette
+          ? <ObjectMaterial color={color} silhouette />
+          : <meshStandardMaterial color={LIQUID_COLOR} transparent opacity={0.85} roughness={0.1} />}
+      </mesh>
+    )
+  }
+
   if (kind === 'toyBlock') {
     return (
       <mesh>

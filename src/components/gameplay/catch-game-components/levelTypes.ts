@@ -1,4 +1,4 @@
-export type BasketStyle = 'gift' | 'sleigh' | 'stocking' | 'glass'
+export type BasketStyle = 'gift' | 'sleigh' | 'stocking' | 'glass' | 'champagne' | 'oven'
 export type FallingObjectKind =
   | 'droplet'
   | 'toyBlock'
@@ -10,10 +10,18 @@ export type FallingObjectKind =
   | 'gumdrop'
   | 'candyCane'
   | 'candy'
+  | 'cookie'
+  | 'tomato'
+  | 'bread'
 
 export interface MelodyEvent {
   note: number
   lane?: number
+}
+
+export interface SpawnBurst {
+  min: number
+  max: number
 }
 
 export interface LevelDefinition {
@@ -28,9 +36,11 @@ export interface LevelDefinition {
     trimColor: string
   }
   objects: FallingObjectKind[]
+  // Consecutive objects falling from the same spot, as a streak of min to max
+  spawnBurst?: SpawnBurst
   // Present on levels where caught objects fill the basket with liquid instead of piling up
   liquid?: {
-    dropsToFill: number
+    dropFlatness: number
   }
   melody: MelodyEvent[]
   scenery: {

@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import type { Group } from 'three'
 import { ObjectVisual } from './ObjectVisual'
+import { GROUND_Y } from './gameSimulation'
 import type { GameObject } from './gameSimulation'
 
 export function ShadowProjection({
@@ -16,7 +17,7 @@ export function ShadowProjection({
 
   return (
     // The outer group flattens the shadow along the world Y axis; the inner group carries the object's rotation.
-    <group ref={setGroupRef} position={[object.x, 0.025, object.z]} visible={!object.caught && !object.fallingOff}>
+    <group ref={setGroupRef} position={[object.x, GROUND_Y + 0.025, object.z]} visible={!object.caught && !object.fallingOff}>
       <group>
         <ObjectVisual kind={object.kind} color={object.color} silhouette />
       </group>

@@ -3,9 +3,19 @@ import type { ReactNode } from 'react'
 import { BASKET_HEIGHT, BASKET_RADIUS } from './gameSimulation'
 import { WALL_CENTER_Y, WALL_THICKNESS } from './basketDimensions'
 import type { LevelDefinition } from './levelTypes'
+import { ChampagneGlassDecoration } from './ChampagneGlassDecoration'
+import { OvenDecoration } from './OvenDecoration'
 
 export function BasketDecoration({ level }: { level: LevelDefinition }): ReactNode {
   const { style, color, trimColor } = level.basket
+  if (style === 'champagne') {
+    return <ChampagneGlassDecoration color={color} trimColor={trimColor} />
+  }
+
+  if (style === 'oven') {
+    return <OvenDecoration color={color} trimColor={trimColor} />
+  }
+
   if (style === 'gift') {
     const wallPositions: [number, number, number][] = [
       [0, WALL_CENTER_Y, -BASKET_RADIUS],

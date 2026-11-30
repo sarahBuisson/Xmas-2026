@@ -1,7 +1,7 @@
 import rawLevels from './levels.json'
 import type { LevelDefinition } from './levelTypes'
 
-const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass'])
+const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass', 'champagne', 'oven'])
 const objectKinds = new Set<string>([
   'droplet',
   'toyBlock',
@@ -13,6 +13,9 @@ const objectKinds = new Set<string>([
   'gumdrop',
   'candyCane',
   'candy',
+  'cookie',
+  'tomato',
+  'bread',
 ])
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -38,8 +41,12 @@ function isLevelDefinition(value: unknown): value is LevelDefinition {
     typeof value.basket.color === 'string' &&
     typeof value.basket.trimColor === 'string' &&
     Array.isArray(value.objects) &&
+    (value.spawnBurst === undefined ||
+      (isRecord(value.spawnBurst) &&
+        Number.isInteger(value.spawnBurst.min) && Number.isInteger(value.spawnBurst.max) &&
+        (value.spawnBurst.min as number) >= 1 && (value.spawnBurst.max as number) >= (value.spawnBurst.min as number))) &&
     (value.liquid === undefined ||
-      (isRecord(value.liquid) && typeof value.liquid.dropsToFill === 'number' && value.liquid.dropsToFill > 0)) &&
+      (isRecord(value.liquid) && typeof value.liquid.dropFlatness === 'number' && value.liquid.dropFlatness > 0)) &&
     value.objects.length > 0 &&
     value.objects.every((kind) => typeof kind === 'string' && objectKinds.has(kind)) &&
     isStringRecord(value.scenery, ['background', 'ground', 'grid', 'gridFade']) &&

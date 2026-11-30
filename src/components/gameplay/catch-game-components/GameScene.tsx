@@ -10,6 +10,8 @@ import { Group, Mesh, Quaternion, Vector3 } from 'three'
 import { BasketColliders } from './BasketColliders'
 import { BasketDecoration } from './BasketDecoration'
 import { BasketLiquid } from './BasketLiquid'
+import { isAboveChampagneBowlBottom } from './champagneGlass'
+import { getLiquidShape } from './liquid'
 import { constrainCaughtObject, isWithinBasket } from './basketPhysics'
 import { PhysicsObject } from './PhysicsObject'
 import { ShadowProjection } from './ShadowProjection'
@@ -22,6 +24,7 @@ import {
   MAX_GROUND_OBJECTS,
   OBJECT_RADIUS,
   getWarningScale,
+  GROUND_Y,
   stepGame,
 } from './gameSimulation'
 import type { GameObject } from './gameSimulation'
@@ -29,6 +32,10 @@ import type { LevelDefinition } from './levelTypes'
 import type { IntersectionEnterPayload, RapierRigidBody } from '@react-three/rapier'
 
 const SHADOW_FLATNESS = 0.01
+
+function isTypingTarget(target: EventTarget | null): boolean {
+  return target instanceof HTMLElement && ['BUTTON', 'INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
+}
 
 interface GameSceneProps {
   level: LevelDefinition
@@ -85,10 +92,20 @@ export function GameScene({
     setShadowSelection(meshes)
   }, [])
 
+  const clearGroundObjects = useCallback(() => {
+    game.current.objects = game.current.objects.filter((object) => !object.grounded || object.caught)
+    setObjects([...game.current.objects])
+  }, [])
+
   useEffect(() => {
     const supported = new Set(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'z', 'q', 's', 'd', 'w', 'a'])
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'F3') {
+      if (event.key === 'Enter' && !isTypingTarget(event.target)) {
+        clearGroundObjects()
+        return
+      }
+
+      if (event.key === 'F3' || (event.key.toLowerCase() === 'x' && !event.repeat && !isTypingTarget(event.target))) {
         event.preventDefault()
         onToggleDebug()
         return
@@ -113,7 +130,7 @@ export function GameScene({
       window.removeEventListener('blur', clearKeys)
       clearKeys()
     }
-  }, [onToggleDebug])
+  }, [onToggleDebug, clearGroundObjects])
 
   const handleBasketIntersection = useCallback(({ other }: IntersectionEnterPayload) => {
     if (!active || !other.rigidBody) return
@@ -123,7 +140,8 @@ export function GameScene({
     if (id === undefined) return
 
     const position = other.rigidBody.translation()
-    if (position.y > BASKET_HEIGHT + OBJECT_RADIUS + 0.05 ||
+    if (position.y - GROUND_Y > BASKET_HEIGHT + OBJECT_RADIUS + 0.05 ||
+      (level.basket.style === 'champagne' && !isAboveChampagneBowlBottom(position.y - GROUND_Y)) ||
       !isWithinBasket(position.x, position.z, game.current.basket, level.basket.style)) return
 
     const object = game.current.objects.find((entry) => entry.id === id)
@@ -175,11 +193,12 @@ export function GameScene({
       level.spawnInterval,
       level.objects,
       level.melody,
+      level.spawnBurst,
     )
 
     basket.current?.setNextKinematicTranslation({
       x: game.current.basket.x,
-      y: 0,
+      y: GROUND_Y,
       z: game.current.basket.z,
     })
 
@@ -196,7 +215,7 @@ export function GameScene({
       if (object.caught) {
         constrainCaughtObject(body, game.current.basket, level.basket.style)
       } else {
-        if (!object.grounded && position.y <= OBJECT_RADIUS + 0.03) groundedIds.add(object.id)
+        if (!object.grounded && position.y <= GROUND_Y + OBJECT_RADIUS + 0.03) groundedIds.add(object.id)
         if (!object.fallingOff &&
           (Math.abs(position.x) > FIELD_HALF_SIZE + OBJECT_RADIUS ||
             Math.abs(position.z) > FIELD_HALF_SIZE + OBJECT_RADIUS)) {
@@ -204,11 +223,11 @@ export function GameScene({
         }
       }
 
-      if (object.fallingOff && position.y < -2) expiredIds.add(object.id)
+      if (object.fallingOff && position.y < GROUND_Y - 2) expiredIds.add(object.id)
 
       const shadow = shadowGroups.current.get(object.id)
       if (shadow) {
-        shadow.position.set(position.x, 0.025, position.z)
+        shadow.position.set(position.x, GROUND_Y + 0.025, position.z)
         const rotation = body.rotation()
         shadowRotation.current.set(rotation.x, rotation.y, rotation.z, rotation.w)
         shadow.children[0]?.quaternion.copy(shadowRotation.current)
@@ -248,18 +267,25 @@ export function GameScene({
       <directionalLight position={[5, 10, 4]} intensity={2} />
       <gridHelper
         args={[FIELD_HALF_SIZE * 2, 12, level.scenery.grid, level.scenery.gridFade]}
-        position={[0, 0.01, 0]}
+        position={[0, GROUND_Y + 0.01, 0]}
       />
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh position={[0, GROUND_Y, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[FIELD_HALF_SIZE * 2, FIELD_HALF_SIZE * 2]} />
         <meshStandardMaterial color={level.scenery.ground} />
       </mesh>
       <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[FIELD_HALF_SIZE, 0.1, FIELD_HALF_SIZE]} position={[0, -0.1, 0]} friction={0.8} />
+        <CuboidCollider args={[FIELD_HALF_SIZE, 0.1, FIELD_HALF_SIZE]} position={[0, GROUND_Y - 0.1, 0]} friction={0.8} />
       </RigidBody>
       <RigidBody ref={basket} type="kinematicPosition" colliders={false}>
         <BasketDecoration level={level} />
-        {level.liquid && <BasketLiquid game={game} objectBodies={objectBodies} dropsToFill={level.liquid.dropsToFill} />}
+        {level.liquid && (
+          <BasketLiquid
+            game={game}
+            objectBodies={objectBodies}
+            dropFlatness={level.liquid.dropFlatness}
+            shape={getLiquidShape(level.basket.style)}
+          />
+        )}
         <BasketColliders
           style={level.basket.style}
           onIntersectionEnter={handleBasketIntersection}
@@ -274,7 +300,7 @@ export function GameScene({
           visible={debug || !(level.liquid && object.caught)}
         />
       ))}
-      {objects.map((object) => (
+      {objects.filter((object) => !object.grounded && !object.caught).map((object) => (
         <ShadowProjection key={`shadow-${object.id}`} object={object} onGroupRef={registerShadowGroup} />
       ))}
       <OrbitControls target={[0, 0, 0]} enablePan={false} minDistance={8} maxDistance={25} minPolarAngle={0.2} maxPolarAngle={Math.PI / 2.1} />
@@ -339,7 +365,7 @@ function FinaleRain({ level }: { level: LevelDefinition }) {
     elapsed.current += delta
     groups.current.forEach((group, index) => {
       if (!group) return
-      group.position.y = Math.max(0, 12 + index * 0.15 - elapsed.current * 4)
+      group.position.y = Math.max(GROUND_Y, 12 + index * 0.05 - elapsed.current * 4)
       group.rotation.x += delta * (0.7 + index % 4 * 0.2)
       group.rotation.z += delta * (0.5 + index % 3 * 0.2)
     })
@@ -347,7 +373,7 @@ function FinaleRain({ level }: { level: LevelDefinition }) {
 
   return (
     <>
-      {Array.from({ length: 32 }, (_, index) => (
+      {Array.from({ length: 96 }, (_, index) => (
         <group
           key={index}
           ref={(group) => { groups.current[index] = group }}

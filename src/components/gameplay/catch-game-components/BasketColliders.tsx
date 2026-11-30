@@ -14,6 +14,8 @@ import {
   WALL_THICKNESS,
 } from './basketDimensions'
 import type { BasketStyle } from './levelTypes'
+import { ChampagneGlassColliders } from './ChampagneGlassColliders'
+import { OvenColliders } from './OvenColliders'
 import type { IntersectionEnterPayload } from '@react-three/rapier'
 
 interface BasketCollidersProps {
@@ -27,6 +29,14 @@ export function BasketColliders({
   onIntersectionEnter,
   debug,
 }: BasketCollidersProps): ReactNode {
+  if (style === 'champagne') {
+    return <ChampagneGlassColliders onIntersectionEnter={onIntersectionEnter} />
+  }
+
+  if (style === 'oven') {
+    return <OvenColliders onIntersectionEnter={onIntersectionEnter} />
+  }
+
   if (style === 'gift') {
     return (
       <>

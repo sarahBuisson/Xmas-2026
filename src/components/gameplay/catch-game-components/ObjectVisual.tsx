@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { FallingObjectKind } from './levelTypes'
 import { ObjectMaterial } from './ObjectMaterial'
-import { LIQUID_COLOR } from './liquid'
+import { DROPLET_RADIUS, LIQUID_COLOR } from './liquid'
 
 export interface ObjectVisualProps {
   kind: FallingObjectKind
@@ -17,7 +17,7 @@ export function ObjectVisual({
   if (kind === 'droplet') {
     return (
       <mesh>
-        <sphereGeometry args={[0.17, 20, 16]} />
+        <sphereGeometry args={[DROPLET_RADIUS, 20, 16]} />
         {silhouette
           ? <ObjectMaterial color={color} silhouette />
           : <meshStandardMaterial color={LIQUID_COLOR} transparent opacity={0.85} roughness={0.1} />}
@@ -119,6 +119,33 @@ export function ObjectVisual({
       <mesh>
         <octahedronGeometry args={[0.27, 0]} />
         <ObjectMaterial color={color} silhouette={silhouette} />
+      </mesh>
+    )
+  }
+
+  if (kind === 'cookie') {
+    return (
+      <mesh>
+        <cylinderGeometry args={[0.24, 0.24, 0.08, 20]} />
+        <ObjectMaterial color="#c68a4a" silhouette={silhouette} />
+      </mesh>
+    )
+  }
+
+  if (kind === 'tomato') {
+    return (
+      <mesh>
+        <sphereGeometry args={[0.2, 16, 12]} />
+        <ObjectMaterial color="#d63a2f" silhouette={silhouette} />
+      </mesh>
+    )
+  }
+
+  if (kind === 'bread') {
+    return (
+      <mesh rotation={[0, 0, Math.PI / 2]}>
+        <capsuleGeometry args={[0.13, 0.3, 4, 12]} />
+        <ObjectMaterial color="#d9a066" silhouette={silhouette} />
       </mesh>
     )
   }

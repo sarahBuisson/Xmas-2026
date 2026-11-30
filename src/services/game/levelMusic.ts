@@ -21,7 +21,7 @@ export async function startLevelMusic(music: LevelMusic): Promise<LevelMusicPlay
     oscillator.type = 'triangle'
     oscillator.frequency.value = frequency
     gain.gain.setValueAtTime(0.0001, now)
-    gain.gain.exponentialRampToValueAtTime(0.06, now + 0.025)
+    gain.gain.exponentialRampToValueAtTime(0.03, now + 0.025)
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28)
     oscillator.connect(gain)
     gain.connect(context.destination)

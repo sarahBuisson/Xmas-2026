@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useEffect } from 'react'
-import { HashRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom'
+import { HashRouter, Navigate, Routes, Route, useNavigate, useLocation } from 'react-router-dom'
 import { CatchGame } from '@components/gameplay/CatchGame'
 import { RulesOverlay } from '@components/ui/RulesOverlay'
 import { TitleScreen } from '@components/ui/TitleScreen'
@@ -61,7 +61,8 @@ function App() {
       <Routes>
         <Route path="/" element={<TitleScreenPage />} />
         <Route path="/menu" element={<MenuPage />} />
-        <Route path="/menu/new-game" element={<CatchGame />} />
+        <Route path="/menu/new-game" element={<Navigate to="/menu/new-game/1" replace />} />
+        <Route path="/menu/new-game/:levelId" element={<CatchGame />} />
         <Route path="/menu/rules" element={<MenuPage />} />
         <Route path="/menu/options" element={<MenuPage />} />
         <Route path="*" element={<TitleScreenPage />} />

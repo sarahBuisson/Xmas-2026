@@ -1,7 +1,7 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { GameScene } from './catch-game-components/GameScene'
 import { LEVELS } from '@config/levels.ts'
 import { startLevelMusic } from '@services/game/levelMusic.ts'
@@ -12,7 +12,15 @@ import { calculateCatchScore } from './catch-game-components/scoring'
 type GamePhase = 'intro' | 'playing' | 'finale' | 'results'
 const BEST_SCORE_KEY = 'christmas-2026-best-score'
 
+function getLevelRoute(levelId: number): string {
+  return `/menu/new-game/${levelId}`
+}
+
 export function CatchGame() {
+  const { levelId } = useParams()
+  const requestedLevelIndex = LEVELS.findIndex((candidate) => String(candidate.id) === levelId)
+  const levelIndex = Math.max(requestedLevelIndex, 0)
+  const level = LEVELS[levelIndex]
   const [score, setScore] = useState(0)
   const [levelScore, setLevelScore] = useState(0)
   const [caughtObjects, setCaughtObjects] = useState(0)
@@ -23,10 +31,12 @@ export function CatchGame() {
   const [gravity, setGravity] = useState(9.81)
   const [fps, setFps] = useState(0)
   const [screenShake, setScreenShake] = useState(0)
-  const [levelIndex, setLevelIndex] = useState(0)
   const [runId, setRunId] = useState(0)
-  const [phase, setPhase] = useState<GamePhase>('intro')
-  const [timeLeft, setTimeLeft] = useState(LEVELS[0].durationSeconds)
+  // The phase belongs to a level: when the URL changes level, the new level starts at its intro.
+  const [phaseState, setPhaseState] = useState<{ levelId: number; phase: GamePhase }>({ levelId: level.id, phase: 'intro' })
+  const phase: GamePhase = phaseState.levelId === level.id ? phaseState.phase : 'intro'
+  const setPhase = (nextPhase: GamePhase) => setPhaseState({ levelId: level.id, phase: nextPhase })
+  const [timeLeft, setTimeLeft] = useState(level.durationSeconds)
   const [isStarting, setIsStarting] = useState(false)
   const [musicError, setMusicError] = useState('')
   const navigate = useNavigate()
@@ -35,7 +45,6 @@ export function CatchGame() {
   const lastCatchAt = useRef<number | null>(null)
   const scoreRef = useRef(0)
   const comboTimeout = useRef<number | null>(null)
-  const level = LEVELS[levelIndex]
   const isFinalLevel = levelIndex === LEVELS.length - 1
 
   const toggleDebug = useCallback(() => setDebug((visible) => !visible), [])
@@ -117,11 +126,10 @@ export function CatchGame() {
     comboRef.current = 0
     lastCatchAt.current = null
     setCombo(0)
-    setLevelIndex(0)
     setRunId((current) => current + 1)
-    setTimeLeft(LEVELS[0].durationSeconds)
     setMusicError('')
     setPhase('intro')
+    navigate(getLevelRoute(LEVELS[0].id))
   }
 
   const continueAfterResults = () => {
@@ -130,15 +138,14 @@ export function CatchGame() {
       return
     }
 
-    const nextIndex = levelIndex + 1
-    setLevelIndex(nextIndex)
-    setTimeLeft(LEVELS[nextIndex].durationSeconds)
-    setPhase('intro')
+    navigate(getLevelRoute(LEVELS[levelIndex + 1].id))
   }
 
   const shakeClass = screenShake > 0
     ? ` screen-shake-${screenShake % 2 === 0 ? 'even' : 'odd'}`
     : ''
+
+  if (requestedLevelIndex === -1) return <Navigate to={getLevelRoute(LEVELS[0].id)} replace />
 
   return (
     <main className={`app-shell is-game${shakeClass}`}>
@@ -164,13 +171,13 @@ export function CatchGame() {
       <div className="game-hud">
         <div>
           <strong>Niveau {level.id}/{LEVELS.length} · {level.name}</strong>
-          <p>Score : {score} · Meilleur : {bestScore} · Temps : {timeLeft}s</p>
+          <p>Score : {score} · Meilleur : {bestScore} · Temps : {phase === 'intro' ? level.durationSeconds : timeLeft}s</p>
           {combo > 0 && (
             <p className="combo-feedback">
               Combo x{combo} · multiplicateur x{Math.floor(combo / 5) + 1}
             </p>
           )}
-          <p>Flèches ou ZQSD : déplacer · F3 : collisions · Souris : tourner la vue</p>
+          <p>Flèches ou ZQSD : déplacer · F3 ou X : collisions · Souris : tourner la vue</p>
           {debug && (
             <div className="debug-controls">
               <p>FPS : {fps}</p>
@@ -190,7 +197,7 @@ export function CatchGame() {
         </div>
         <button type="button" onClick={() => navigate('/menu')}>Retour au menu</button>
       </div>
-      {phase !== 'playing' && (
+      {phase !== 'playing' && phase !== 'finale' && (
         <div className="level-overlay">
           <section className="level-panel" aria-live="polite">
             {phase === 'intro' ? (
@@ -202,11 +209,6 @@ export function CatchGame() {
                   {isStarting ? 'Préparation…' : 'Commencer le niveau'}
                 </button>
                 {musicError && <p className="level-error" role="status">{musicError}</p>}
-              </>
-            ) : phase === 'finale' ? (
-              <>
-                <p className="level-eyebrow">Fin du niveau</p>
-                <h1>Pluie de cadeaux !</h1>
               </>
             ) : (
               <>

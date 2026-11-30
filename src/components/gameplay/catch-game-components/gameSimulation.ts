@@ -1,13 +1,17 @@
 export const FIELD_HALF_SIZE = 6
+export const GROUND_Y = -2
 export const BASKET_RADIUS = 1.1
 export const OBJECT_RADIUS = 0.25
 export const BASKET_OPENING_RADIUS = BASKET_RADIUS - 0.12
 export const BASKET_HEIGHT = 1.1
 export const MAX_GROUND_OBJECTS = 30
 export const OBJECT_SPAWN_HEIGHT = 12
+export type SpawnBurst = import('./levelTypes').SpawnBurst
+// A new object falls this fraction of the way from the previous one toward its random target.
+export const SPAWN_DISTANCE_FACTOR = 0.5
 
 const BASKET_LIMIT = FIELD_HALF_SIZE - BASKET_RADIUS
-const SPEED = 4
+const SPEED = 8
 const SPAWN_INTERVAL = 1
 const COLORS = ['#ffcc4d', '#ff6584', '#78dbff', '#a88bff', '#79e2a2']
 
@@ -33,6 +37,8 @@ export interface GameState {
   nextId: number
   nextMelodyIndex: number
   spawnTimer: number
+  lastSpawn: { x: number; z: number } | null
+  burstRemaining: number
 }
 
 export function createGameState(): GameState {
@@ -44,6 +50,25 @@ export function createGameState(): GameState {
     nextId: 0,
     nextMelodyIndex: 0,
     spawnTimer: 0,
+    lastSpawn: null,
+    burstRemaining: 0,
+  }
+}
+
+// Number of consecutive objects that share one spawn position, between min and max inclusive.
+export function getBurstSize(burst: SpawnBurst, random: () => number): number {
+  return burst.min + Math.floor(random() * (burst.max - burst.min + 1))
+}
+
+export function getSpawnPosition(
+  previous: { x: number; z: number } | null,
+  target: { x: number; z: number },
+  distanceFactor = SPAWN_DISTANCE_FACTOR,
+): { x: number; z: number } {
+  if (!previous) return target
+  return {
+    x: previous.x + (target.x - previous.x) * distanceFactor,
+    z: previous.z + (target.z - previous.z) * distanceFactor,
   }
 }
 
@@ -60,6 +85,7 @@ export function stepGame(
   spawnInterval = SPAWN_INTERVAL,
   objectKinds: import('./levelTypes').FallingObjectKind[] = ['toyBlock', 'teddy', 'spinningTop'],
   melody: import('./levelTypes').MelodyEvent[] = [],
+  spawnBurst?: SpawnBurst,
 ): { objectsChanged: boolean } {
   const length = Math.hypot(movement.x, movement.z)
   if (length > 0) {
@@ -82,11 +108,23 @@ export function stepGame(
     const melodyEvent = melody.length > 0
       ? melody[state.nextMelodyIndex++ % melody.length]
       : { note: 440 }
+    let spawnPosition: { x: number; z: number }
+    if (state.burstRemaining > 0 && state.lastSpawn) {
+      spawnPosition = state.lastSpawn
+      state.burstRemaining--
+    } else {
+      spawnPosition = getSpawnPosition(state.lastSpawn, {
+        x: melodyEvent.lane ?? (random() * 2 - 1) * (FIELD_HALF_SIZE - 1),
+        z: (random() * 2 - 1) * (FIELD_HALF_SIZE - 1),
+      })
+      state.burstRemaining = spawnBurst ? getBurstSize(spawnBurst, random) - 1 : 0
+    }
+    state.lastSpawn = spawnPosition
     state.objects.push({
       id: state.nextId++,
-      x: melodyEvent.lane ?? (random() * 2 - 1) * (FIELD_HALF_SIZE - 1),
+      x: spawnPosition.x,
       y: OBJECT_SPAWN_HEIGHT,
-      z: (random() * 2 - 1) * (FIELD_HALF_SIZE - 1),
+      z: spawnPosition.z,
       rotation: [random() * Math.PI * 2, random() * Math.PI * 2, random() * Math.PI * 2],
       kind: objectKinds[Math.floor(random() * objectKinds.length)],
       color: COLORS[Math.floor(random() * COLORS.length)],

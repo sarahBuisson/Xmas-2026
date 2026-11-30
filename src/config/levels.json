@@ -11,9 +11,10 @@
       "trimColor": "#ffffff"
     },
     "liquid": {
-      "dropsToFill": 25
+      "dropFlatness": 0.5
     },
     "objects": ["droplet"],
+    "spawnBurst": { "min": 3, "max": 5 },
     "melody": [
       { "note": 523.25, "lane": -3 },
       { "note": 587.33, "lane": -1 },
@@ -35,6 +36,41 @@
   },
   {
     "id": 2,
+    "name": "Coupe de champagne",
+    "intro": "Les bulles de réveillon ! Remplis la flûte jusqu'au bord sans en perdre une goutte.",
+    "durationSeconds": 40,
+    "spawnInterval": 0.6,
+    "basket": {
+      "style": "champagne",
+      "color": "#f3e9c6",
+      "trimColor": "#f2c14e"
+    },
+    "liquid": {
+      "dropFlatness": 0.25
+    },
+    "objects": ["droplet"],
+    "spawnBurst": { "min": 3, "max": 5 },
+    "melody": [
+      { "note": 659.25, "lane": -3 },
+      { "note": 783.99, "lane": -1 },
+      { "note": 987.77, "lane": 1 },
+      { "note": 783.99, "lane": 3 },
+      { "note": 880, "lane": 0 },
+      { "note": 739.99, "lane": -2 }
+    ],
+    "scenery": {
+      "background": "#2a1a2e",
+      "ground": "#4a3044",
+      "grid": "#c99ac0",
+      "gridFade": "#6e4a68"
+    },
+    "music": {
+      "bpm": 96,
+      "notes": [659.25, 783.99, 987.77, 783.99, 880, 739.99]
+    }
+  },
+  {
+    "id": 3,
     "name": "Atelier des jouets",
     "intro": "Les jouets s'envolent de l'atelier ! Attrape-les dans ton paquet cadeau.",
     "durationSeconds": 45,
@@ -67,7 +103,7 @@
     }
   },
   {
-    "id": 3,
+    "id": 4,
     "name": "Chargement du traîneau",
     "intro": "Le traîneau du Père Noël attend ses cadeaux. Fais le plein avant le départ !",
     "durationSeconds": 45,
@@ -100,7 +136,7 @@
     }
   },
   {
-    "id": 4,
+    "id": 5,
     "name": "Chaussette de Noël",
     "intro": "La grande chaussette est accrochée. Remplis-la de friandises !",
     "durationSeconds": 45,
@@ -130,6 +166,39 @@
     "music": {
       "bpm": 124,
       "notes": [659.25, 587.33, 523.25, 440, 493.88, 523.25, 587.33, 659.25]
+    }
+},
+  {
+    "id": 6,
+    "name": "Four de Noël",
+    "intro": "La cuisinière est allumée. Fais tomber le repas par le grand trou du dessus !",
+    "durationSeconds": 45,
+    "spawnInterval": 0.85,
+    "basket": {
+      "style": "oven",
+      "color": "#d8d2c8",
+      "trimColor": "#8f969e"
+    },
+    "objects": ["cookie", "tomato", "bread"],
+    "melody": [
+      { "note": 523.25, "lane": -4 },
+      { "note": 659.25, "lane": -1 },
+      { "note": 783.99, "lane": 2 },
+      { "note": 659.25, "lane": 4 },
+      { "note": 587.33, "lane": 1 },
+      { "note": 493.88, "lane": -2 },
+      { "note": 587.33, "lane": -4 },
+      { "note": 523.25, "lane": 0 }
+    ],
+    "scenery": {
+      "background": "#3a2418",
+      "ground": "#5e3b27",
+      "grid": "#d79a5c",
+      "gridFade": "#8a5a3a"
+    },
+    "music": {
+      "bpm": 112,
+      "notes": [523.25, 659.25, 783.99, 659.25, 587.33, 493.88, 587.33, 523.25]
     }
   }
 ]

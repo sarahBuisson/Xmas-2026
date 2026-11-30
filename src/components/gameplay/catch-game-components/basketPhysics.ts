@@ -1,7 +1,11 @@
-import { BASKET_HEIGHT, OBJECT_RADIUS } from './gameSimulation'
+import { BASKET_HEIGHT, GROUND_Y, OBJECT_RADIUS } from './gameSimulation'
 import { BASKET_INTERIOR_RADIUS } from './basketDimensions'
 import type { BasketStyle } from './levelTypes'
 import type { RapierRigidBody } from '@react-three/rapier'
+
+function isSquareBasket(style: BasketStyle): boolean {
+  return style === 'gift' || style === 'oven'
+}
 
 export function isWithinBasket(
   x: number,
@@ -11,7 +15,7 @@ export function isWithinBasket(
 ): boolean {
   const offsetX = x - basket.x
   const offsetZ = z - basket.z
-  if (style === 'gift') {
+  if (isSquareBasket(style)) {
     return Math.abs(offsetX) <= BASKET_INTERIOR_RADIUS &&
       Math.abs(offsetZ) <= BASKET_INTERIOR_RADIUS
   }
@@ -32,7 +36,7 @@ export function constrainCaughtObject(
 
   const offsetX = position.x - basket.x
   const offsetZ = position.z - basket.z
-  if (style === 'gift') {
+  if (isSquareBasket(style)) {
     const limitX = basket.x + Math.max(-BASKET_INTERIOR_RADIUS, Math.min(BASKET_INTERIOR_RADIUS, offsetX))
     const limitZ = basket.z + Math.max(-BASKET_INTERIOR_RADIUS, Math.min(BASKET_INTERIOR_RADIUS, offsetZ))
     if (limitX !== position.x || limitZ !== position.z) {
@@ -71,7 +75,7 @@ export function constrainCaughtObject(
     }
   }
 
-  const maximumY = BASKET_HEIGHT + OBJECT_RADIUS
+  const maximumY = GROUND_Y + BASKET_HEIGHT + OBJECT_RADIUS
   if (position.y > maximumY) {
     nextPosition.y = maximumY
     nextVelocity.y = -Math.abs(velocity.y) * 0.25

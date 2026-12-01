@@ -5,6 +5,14 @@ import { WALL_CENTER_Y, WALL_THICKNESS } from './basketDimensions'
 import type { LevelDefinition } from './levelTypes'
 import { ChampagneGlassDecoration } from './ChampagneGlassDecoration'
 import { OvenDecoration } from './OvenDecoration'
+import {
+  GIFT_FLAP_ANGLE,
+  GIFT_FLAP_CENTER_X,
+  GIFT_FLAP_CENTER_Y,
+  GIFT_FLAP_HALF_WIDTH,
+  GIFT_FLAP_LENGTH,
+  GIFT_FLAP_THICKNESS,
+} from './giftDimensions'
 
 export function BasketDecoration({ level }: { level: LevelDefinition }): ReactNode {
   const { style, color, trimColor } = level.basket
@@ -38,14 +46,18 @@ export function BasketDecoration({ level }: { level: LevelDefinition }): ReactNo
             <meshStandardMaterial color={color} side={DoubleSide} />
           </mesh>
         ))}
-        <mesh position={[0, BASKET_HEIGHT - 0.07, 0]}>
-          <boxGeometry args={[BASKET_RADIUS * 2, 0.1, 0.1]} />
-          <meshStandardMaterial color={trimColor} />
-        </mesh>
-        <mesh position={[0, BASKET_HEIGHT - 0.07, 0]}>
-          <boxGeometry args={[0.1, 0.1, BASKET_RADIUS * 2]} />
-          <meshStandardMaterial color={trimColor} />
-        </mesh>
+        {[-1, 1].map((side) => (
+          <group key={side} position={[side * GIFT_FLAP_CENTER_X, GIFT_FLAP_CENTER_Y, 0]} rotation={[0, 0, -side * GIFT_FLAP_ANGLE]}>
+            <mesh>
+              <boxGeometry args={[GIFT_FLAP_LENGTH, GIFT_FLAP_THICKNESS, GIFT_FLAP_HALF_WIDTH * 2]} />
+              <meshStandardMaterial color={color} />
+            </mesh>
+            <mesh position={[0, GIFT_FLAP_THICKNESS / 2 + 0.006, 0]}>
+              <boxGeometry args={[GIFT_FLAP_LENGTH, 0.012, 0.1]} />
+              <meshStandardMaterial color={trimColor} />
+            </mesh>
+          </group>
+        ))}
       </group>
     )
   }

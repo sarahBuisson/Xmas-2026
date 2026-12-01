@@ -1,7 +1,8 @@
 import rawLevels from './levels.json'
+import { CHRISTMAS_MUSIC } from './christmasMusic'
 import type { LevelDefinition } from './levelTypes'
 
-const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass', 'champagne', 'oven'])
+const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass', 'champagne', 'oven', 'snowball'])
 const objectKinds = new Set<string>([
   'droplet',
   'toyBlock',
@@ -16,6 +17,10 @@ const objectKinds = new Set<string>([
   'cookie',
   'tomato',
   'bread',
+  'snowball',
+  'carrot',
+  'hat',
+  'scarf',
 ])
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -26,9 +31,15 @@ function isStringRecord(value: unknown, keys: string[]): boolean {
   return isRecord(value) && keys.every((key) => typeof value[key] === 'string')
 }
 
-function isLevelDefinition(value: unknown): value is LevelDefinition {
+type RawLevelDefinition = Omit<LevelDefinition, 'music' | 'melody'> & {
+  music: { song: string }
+  melodyLanes: number[]
+}
+
+function isLevelDefinition(value: unknown): value is RawLevelDefinition {
   return isRecord(value) &&
     typeof value.id === 'number' &&
+    (value.fieldShape === 'square' || value.fieldShape === 'circle') &&
     typeof value.name === 'string' &&
     typeof value.intro === 'string' &&
     typeof value.durationSeconds === 'number' &&
@@ -51,24 +62,25 @@ function isLevelDefinition(value: unknown): value is LevelDefinition {
     value.objects.every((kind) => typeof kind === 'string' && objectKinds.has(kind)) &&
     isStringRecord(value.scenery, ['background', 'ground', 'grid', 'gridFade']) &&
     isRecord(value.music) &&
-    typeof value.music.bpm === 'number' &&
-    value.music.bpm > 0 &&
-    Array.isArray(value.music.notes) &&
-    value.music.notes.length > 0 &&
-    value.music.notes.every((note) => typeof note === 'number' && note > 0) &&
-    Array.isArray(value.melody) &&
-    value.melody.length > 0 &&
-    value.melody.every((event) =>
-      isRecord(event) &&
-      typeof event.note === 'number' &&
-      event.note > 0 &&
-      (event.lane === undefined || (typeof event.lane === 'number' && Math.abs(event.lane) <= 5))
-    )
+    typeof value.music.song === 'string' &&
+    Object.hasOwn(CHRISTMAS_MUSIC, value.music.song) &&
+    Array.isArray(value.melodyLanes) &&
+    value.melodyLanes.length > 0 &&
+    value.melodyLanes.every((lane) => typeof lane === 'number' && Math.abs(lane) <= 5)
 }
 
 export const LEVELS: LevelDefinition[] = rawLevels.map((value, index) => {
   if (!isLevelDefinition(value)) {
     throw new Error(`Invalid level configuration at index ${index}.`)
   }
-  return value
+  const music = CHRISTMAS_MUSIC[value.music.song]
+  const { melodyLanes, ...level } = value
+  return {
+    ...level,
+    music,
+    melody: music.notes.map((note, noteIndex) => ({
+      note: note.frequency,
+      lane: melodyLanes[noteIndex % melodyLanes.length],
+    })),
+  }
 })

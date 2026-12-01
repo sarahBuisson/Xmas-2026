@@ -32,9 +32,19 @@ src/
 1. Ecran titre
 2. Menu 3D avec hover (souris + clavier)
 3. Surcouche 2D "Regles"
-4. Nouvelle partie : attrapez les objets en chute pour marquer des points. La partie comprend trois niveaux de 45 secondes configurés dans `src/config/levels.json`, avec un décor, un panier, des objets et un motif musical différents. Lancez chaque niveau depuis son écran d'introduction; une fois le dernier terminé, consultez votre score et rejouez ou retournez au menu. Les objets ratés restent au sol, peuvent etre pousses hors du terrain et disparaissent lorsque leur nombre devient trop important.
+4. Nouvelle partie : attrapez les objets en chute pour marquer des points. Les niveaux sont configurés dans `src/config/levels.json`, avec un décor, un panier, des objets et un motif musical différents. Lancez chaque niveau depuis son écran d'introduction; une fois le dernier terminé, consultez votre score et rejouez ou retournez au menu. Les objets ratés restent au sol, peuvent etre pousses hors du terrain et disparaissent lorsque leur nombre devient trop important.
+
+Dans le niveau Boule de neige, chaque boule attrapée agrandit le panier, tandis que les carottes, chapeaux et écharpes restent collés à sa surface et tournent avec lui lorsqu'il roule. Les boules ratées s'accumulent au sol et les déplacements laissent des traces persistantes dans la neige. La surface déformée est visuelle : les collisions avec le sol restent planes.
 
 Dans la partie, deplacez le panier avec les fleches ou ZQSD ; le mouvement suit l'orientation de la camera. Faites glisser la souris pour tourner la vue et utilisez la molette pour zoomer. Appuyez sur F3 pour afficher les colliders de la zone intérieure.
+
+Depuis le menu, « Choisir un niveau » permet de commencer directement au niveau de son choix. « Nouvelle Partie » démarre toujours au premier niveau.
+
+Chaque niveau choisit la forme de son terrain dans `src/config/levels.json` avec `fieldShape` : `square` pour un carré ou `circle` pour un cercle.
+
+Le paquet cadeau possède deux rabats ouverts. Le four possède quatre ouvertures rondes par lesquelles les objets peuvent entrer.
+
+Les niveaux utilisent des airs de Noël traditionnels, dont « Vive le vent », « Mon beau sapin » et « Douce nuit ». La musique de fond suit le rythme de chaque air ; les objets reprennent ses notes dans l'ordre, à la cadence de chute du niveau.
 
 ## Commandes
 

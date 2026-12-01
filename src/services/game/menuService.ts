@@ -5,6 +5,10 @@ export function getRouteForAction(actionId: MenuActionId): string {
     return '/menu/new-game'
   }
 
+  if (actionId === 'select-level') {
+    return '/menu/levels'
+  }
+
   if (actionId === 'rules') {
     return '/menu/rules'
   }
@@ -15,4 +19,3 @@ export function getRouteForAction(actionId: MenuActionId): string {
 
   return '/'
 }
-

@@ -14,6 +14,66 @@ export function ObjectVisual({
   color,
   silhouette = false,
 }: ObjectVisualProps): ReactNode {
+  if (kind === 'snowball') {
+    return (
+      <mesh>
+        <sphereGeometry args={[0.25, 20, 16]} />
+        <ObjectMaterial color="#f5fbff" silhouette={silhouette} />
+      </mesh>
+    )
+  }
+
+  if (kind === 'carrot') {
+    return (
+      <group rotation={[0, 0, Math.PI]}>
+        <mesh>
+          <coneGeometry args={[0.11, 0.42, 12]} />
+          <ObjectMaterial color="#ed842d" silhouette={silhouette} />
+        </mesh>
+        <mesh position={[0, -0.22, 0]}>
+          <coneGeometry args={[0.07, 0.13, 6]} />
+          <ObjectMaterial color="#4d9d4c" silhouette={silhouette} />
+        </mesh>
+      </group>
+    )
+  }
+
+  if (kind === 'hat') {
+    return (
+      <group>
+        <mesh position={[0, 0.05, 0]}>
+          <cylinderGeometry args={[0.15, 0.15, 0.28, 16]} />
+          <ObjectMaterial color="#26364a" silhouette={silhouette} />
+        </mesh>
+        <mesh position={[0, -0.1, 0]}>
+          <cylinderGeometry args={[0.23, 0.23, 0.05, 16]} />
+          <ObjectMaterial color="#26364a" silhouette={silhouette} />
+        </mesh>
+        {!silhouette && (
+          <mesh position={[0, -0.04, 0]}>
+            <cylinderGeometry args={[0.155, 0.155, 0.05, 16]} />
+            <meshStandardMaterial color="#c63845" />
+          </mesh>
+        )}
+      </group>
+    )
+  }
+
+  if (kind === 'scarf') {
+    return (
+      <group>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.14, 0.06, 8, 20]} />
+          <ObjectMaterial color="#cf3c50" silhouette={silhouette} />
+        </mesh>
+        <mesh position={[0.12, -0.13, 0]}>
+          <boxGeometry args={[0.1, 0.26, 0.08]} />
+          <ObjectMaterial color="#cf3c50" silhouette={silhouette} />
+        </mesh>
+      </group>
+    )
+  }
+
   if (kind === 'droplet') {
     return (
       <mesh>

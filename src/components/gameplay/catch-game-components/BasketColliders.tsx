@@ -17,6 +17,14 @@ import type { BasketStyle } from './levelTypes'
 import { ChampagneGlassColliders } from './ChampagneGlassColliders'
 import { OvenColliders } from './OvenColliders'
 import type { IntersectionEnterPayload } from '@react-three/rapier'
+import {
+  GIFT_FLAP_ANGLE,
+  GIFT_FLAP_CENTER_X,
+  GIFT_FLAP_CENTER_Y,
+  GIFT_FLAP_HALF_WIDTH,
+  GIFT_FLAP_LENGTH,
+  GIFT_FLAP_THICKNESS,
+} from './giftDimensions'
 
 interface BasketCollidersProps {
   style: BasketStyle
@@ -64,6 +72,16 @@ export function BasketColliders({
           friction={0.8}
           restitution={0.05}
         />
+        {[-1, 1].map((side) => (
+          <CuboidCollider
+            key={`flap-${side}`}
+            args={[GIFT_FLAP_LENGTH / 2, GIFT_FLAP_THICKNESS / 2, GIFT_FLAP_HALF_WIDTH]}
+            position={[side * GIFT_FLAP_CENTER_X, GIFT_FLAP_CENTER_Y, 0]}
+            rotation={[0, 0, -side * GIFT_FLAP_ANGLE]}
+            friction={0.8}
+            restitution={0.05}
+          />
+        ))}
         <CuboidCollider
           args={[WALL_THICKNESS / 2, WALL_HALF_HEIGHT, BASKET_RADIUS]}
           position={[BASKET_RADIUS, WALL_CENTER_Y, 0]}

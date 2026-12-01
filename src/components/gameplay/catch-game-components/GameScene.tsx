@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { EffectComposer, Outline } from '@react-three/postprocessing'
 import {
   CuboidCollider,
+  CylinderCollider,
   RigidBody,
 } from '@react-three/rapier'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -10,14 +11,23 @@ import { Group, Mesh, Quaternion, Vector3 } from 'three'
 import { BasketColliders } from './BasketColliders'
 import { BasketDecoration } from './BasketDecoration'
 import { BasketLiquid } from './BasketLiquid'
+import { BasketTilt } from './BasketTilt'
+import { CircularGrid } from './CircularGrid'
+import { GIFT_FLAP_OUTER_EDGE } from './giftDimensions'
 import { isAboveChampagneBowlBottom } from './champagneGlass'
 import { getLiquidShape } from './liquid'
 import { constrainCaughtObject, isWithinBasket } from './basketPhysics'
 import { PhysicsObject } from './PhysicsObject'
 import { ShadowProjection } from './ShadowProjection'
 import { ObjectVisual } from './ObjectVisual'
+import { SnowballBasket } from './SnowballBasket'
+import { SnowFloor } from './SnowFloor'
+import { getSnowballRadius } from './snow'
+import type { SnowAccessory } from './SnowballBasket'
+import type { SnowMark } from './snow'
 import {
   BASKET_HEIGHT,
+  BASKET_RADIUS,
   captureObject,
   createGameState,
   FIELD_HALF_SIZE,
@@ -25,6 +35,7 @@ import {
   OBJECT_RADIUS,
   getWarningScale,
   GROUND_Y,
+  isOutsideField,
   stepGame,
 } from './gameSimulation'
 import type { GameObject } from './gameSimulation'
@@ -67,13 +78,28 @@ export function GameScene({
   const shadowGroups = useRef(new Map<number, Group>())
   const forward = useRef(new Vector3())
   const shadowRotation = useRef(new Quaternion())
+  const snowballRotation = useRef(new Quaternion())
+  const snowballVisualRotation = useRef(new Quaternion())
   const elapsed = useRef(0)
   const lastReportedTime = useRef(level.durationSeconds)
   const completionReported = useRef(false)
   const pickupSequence = useRef(0)
+  const snowMarks = useRef<SnowMark[]>([])
   const [objects, setObjects] = useState<GameObject[]>([])
+  const [snowAccessories, setSnowAccessories] = useState<SnowAccessory[]>([])
+  const [snowballsCaught, setSnowballsCaught] = useState(0)
   const [shadowSelection, setShadowSelection] = useState<Mesh[]>([])
   const [pickupBurst, setPickupBurst] = useState<{ id: number; color: string; position: Vector3 } | null>(null)
+  const isSnowLevel = level.basket.style === 'snowball'
+  const fieldShape = level.fieldShape
+  const basketFootprint = level.basket.style === 'gift'
+    ? (fieldShape === 'circle' ? Math.hypot(GIFT_FLAP_OUTER_EDGE, BASKET_RADIUS) : GIFT_FLAP_OUTER_EDGE)
+    : fieldShape === 'circle' && level.basket.style === 'oven'
+      ? Math.hypot(BASKET_RADIUS + 0.06, BASKET_RADIUS)
+      : BASKET_RADIUS
+  const snowballRadius = getSnowballRadius(snowballsCaught)
+
+  const consumeSnowMarks = useCallback(() => snowMarks.current.splice(0), [])
 
   const registerObjectBody = useCallback((id: number, body: RapierRigidBody | null) => {
     if (body) objectBodies.current.set(id, body)
@@ -140,12 +166,33 @@ export function GameScene({
     if (id === undefined) return
 
     const position = other.rigidBody.translation()
-    if (position.y - GROUND_Y > BASKET_HEIGHT + OBJECT_RADIUS + 0.05 ||
+    if (!isSnowLevel && (position.y - GROUND_Y > BASKET_HEIGHT + OBJECT_RADIUS + 0.05 ||
       (level.basket.style === 'champagne' && !isAboveChampagneBowlBottom(position.y - GROUND_Y)) ||
-      !isWithinBasket(position.x, position.z, game.current.basket, level.basket.style)) return
+      !isWithinBasket(position.x, position.z, game.current.basket, level.basket.style))) return
 
     const object = game.current.objects.find((entry) => entry.id === id)
     if (object && captureObject(game.current, id)) {
+      if (isSnowLevel) {
+        if (object.kind === 'snowball') {
+          setSnowballsCaught((count) => count + 1)
+        } else {
+          const currentRadius = getSnowballRadius(
+            game.current.caughtObjects.filter((caught) => caught.kind === 'snowball').length,
+          )
+          const direction = new Vector3(
+            position.x - game.current.basket.x,
+            position.y - GROUND_Y - currentRadius,
+            position.z - game.current.basket.z,
+          )
+          if (direction.lengthSq() < 0.0001) direction.set(0, 1, 0)
+          direction.normalize().applyQuaternion(snowballVisualRotation.current.clone().invert())
+          setSnowAccessories((current) => [...current, {
+            object,
+            direction: [direction.x, direction.y, direction.z],
+          }])
+        }
+        game.current.objects = game.current.objects.filter((entry) => entry.id !== id)
+      }
       setPickupBurst({
         id: pickupSequence.current++,
         color: object.color,
@@ -154,7 +201,7 @@ export function GameScene({
       setObjects([...game.current.objects])
       onScore(object)
     }
-  }, [active, level.basket.style, onScore])
+  }, [active, isSnowLevel, level.basket.style, onScore])
 
   useFrame(({ camera }, rawDelta) => {
     if (!active || completionReported.current) return
@@ -194,6 +241,8 @@ export function GameScene({
       level.objects,
       level.melody,
       level.spawnBurst,
+      isSnowLevel ? getSnowballRadius(game.current.caughtObjects.filter((object) => object.kind === 'snowball').length) : basketFootprint,
+      fieldShape,
     )
 
     basket.current?.setNextKinematicTranslation({
@@ -206,6 +255,7 @@ export function GameScene({
     const expiredIds = new Set<number>()
     const groundedIds = new Set<number>()
     const fallingOffIds = new Set<number>()
+    const depositedIds = new Set<number>()
 
     for (const object of game.current.objects) {
       const body = objectBodies.current.get(object.id)
@@ -215,10 +265,16 @@ export function GameScene({
       if (object.caught) {
         constrainCaughtObject(body, game.current.basket, level.basket.style)
       } else {
-        if (!object.grounded && position.y <= GROUND_Y + OBJECT_RADIUS + 0.03) groundedIds.add(object.id)
-        if (!object.fallingOff &&
-          (Math.abs(position.x) > FIELD_HALF_SIZE + OBJECT_RADIUS ||
-            Math.abs(position.z) > FIELD_HALF_SIZE + OBJECT_RADIUS)) {
+        if (!object.grounded && position.y <= GROUND_Y + OBJECT_RADIUS + 0.03) {
+          if (isSnowLevel && object.kind === 'snowball' &&
+            !isOutsideField(position.x, position.z, fieldShape)) {
+            snowMarks.current.push({ x: position.x, z: position.z, radius: 0.7, kind: 'deposit' })
+            depositedIds.add(object.id)
+          } else {
+            groundedIds.add(object.id)
+          }
+        }
+        if (!object.fallingOff && isOutsideField(position.x, position.z, fieldShape, OBJECT_RADIUS)) {
           fallingOffIds.add(object.id)
         }
       }
@@ -244,8 +300,8 @@ export function GameScene({
       }))
       objectsChanged = true
     }
-    if (expiredIds.size > 0) {
-      game.current.objects = game.current.objects.filter((object) => !expiredIds.has(object.id))
+    if (expiredIds.size > 0 || depositedIds.size > 0) {
+      game.current.objects = game.current.objects.filter((object) => !expiredIds.has(object.id) && !depositedIds.has(object.id))
       objectsChanged = true
     }
 
@@ -265,32 +321,52 @@ export function GameScene({
       <color attach="background" args={[level.scenery.background]} />
       <ambientLight intensity={1.2} />
       <directionalLight position={[5, 10, 4]} intensity={2} />
-      <gridHelper
-        args={[FIELD_HALF_SIZE * 2, 12, level.scenery.grid, level.scenery.gridFade]}
-        position={[0, GROUND_Y + 0.01, 0]}
-      />
-      <mesh position={[0, GROUND_Y, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[FIELD_HALF_SIZE * 2, FIELD_HALF_SIZE * 2]} />
-        <meshStandardMaterial color={level.scenery.ground} />
-      </mesh>
+      {isSnowLevel ? (
+        <SnowFloor game={game} consumeMarks={consumeSnowMarks} radius={snowballRadius} active={active} shape={fieldShape} />
+      ) : (
+        <>
+          {fieldShape === 'circle'
+            ? <CircularGrid color={level.scenery.grid} />
+            : <gridHelper
+              args={[FIELD_HALF_SIZE * 2, 12, level.scenery.grid, level.scenery.gridFade]}
+              position={[0, GROUND_Y + 0.01, 0]}
+            />}
+          <mesh position={[0, GROUND_Y, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            {fieldShape === 'circle'
+              ? <circleGeometry args={[FIELD_HALF_SIZE, 128]} />
+              : <planeGeometry args={[FIELD_HALF_SIZE * 2, FIELD_HALF_SIZE * 2]} />}
+            <meshStandardMaterial color={level.scenery.ground} />
+          </mesh>
+        </>
+      )}
       <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[FIELD_HALF_SIZE, 0.1, FIELD_HALF_SIZE]} position={[0, GROUND_Y - 0.1, 0]} friction={0.8} />
+        {fieldShape === 'circle'
+          ? <CylinderCollider args={[0.1, FIELD_HALF_SIZE]} position={[0, GROUND_Y - 0.1, 0]} friction={0.8} />
+          : <CuboidCollider args={[FIELD_HALF_SIZE, 0.1, FIELD_HALF_SIZE]} position={[0, GROUND_Y - 0.1, 0]} friction={0.8} />}
       </RigidBody>
-      <RigidBody ref={basket} type="kinematicPosition" colliders={false}>
-        <BasketDecoration level={level} />
-        {level.liquid && (
-          <BasketLiquid
-            game={game}
-            objectBodies={objectBodies}
-            dropFlatness={level.liquid.dropFlatness}
-            shape={getLiquidShape(level.basket.style)}
+      <RigidBody ref={basket} type="kinematicPosition" colliders={false} position={[0, GROUND_Y, 0]}>
+        {isSnowLevel
+          ? <SnowballBasket radius={snowballRadius} accessories={snowAccessories} game={game} rotation={snowballRotation} visualRotation={snowballVisualRotation} onIntersectionEnter={handleBasketIntersection} />
+          : (
+            <BasketTilt game={game}>
+              <BasketDecoration level={level} />
+              {level.liquid && (
+                <BasketLiquid
+                  game={game}
+                  objectBodies={objectBodies}
+                  dropFlatness={level.liquid.dropFlatness}
+                  shape={getLiquidShape(level.basket.style)}
+                />
+              )}
+            </BasketTilt>
+          )}
+        {!isSnowLevel && (
+          <BasketColliders
+            style={level.basket.style}
+            onIntersectionEnter={handleBasketIntersection}
+            debug={debug}
           />
         )}
-        <BasketColliders
-          style={level.basket.style}
-          onIntersectionEnter={handleBasketIntersection}
-          debug={debug}
-        />
       </RigidBody>
       {objects.map((object) => (
         <PhysicsObject
@@ -373,18 +449,27 @@ function FinaleRain({ level }: { level: LevelDefinition }) {
 
   return (
     <>
-      {Array.from({ length: 96 }, (_, index) => (
-        <group
-          key={index}
-          ref={(group) => { groups.current[index] = group }}
-          position={[((index * 37) % 120) / 10 - 6, 10, ((index * 53) % 120) / 10 - 6]}
-        >
-          <ObjectVisual
-            kind={level.objects[index % level.objects.length]}
-            color={colors[index % colors.length]}
-          />
-        </group>
-      ))}
+      {Array.from({ length: 96 }, (_, index) => {
+        let x = ((index * 37) % 120) / 10 - 6
+        let z = ((index * 53) % 120) / 10 - 6
+        const distance = Math.hypot(x, z)
+        if (level.fieldShape === 'circle' && distance > FIELD_HALF_SIZE) {
+          x *= FIELD_HALF_SIZE / distance
+          z *= FIELD_HALF_SIZE / distance
+        }
+        return (
+          <group
+            key={index}
+            ref={(group) => { groups.current[index] = group }}
+            position={[x, 10, z]}
+          >
+            <ObjectVisual
+              kind={level.objects[index % level.objects.length]}
+              color={colors[index % colors.length]}
+            />
+          </group>
+        )
+      })}
     </>
   )
 }

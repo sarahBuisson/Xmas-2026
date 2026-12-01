@@ -46,13 +46,13 @@ export function MainMenuThree({ keybinds }: MainMenuThreeProps) {
   const navigate = useNavigate()
 
   const positions = useMemo<[number, number, number][]>(
-    () => MENU_ITEMS.map((_, index) => [0, 1.2 - index * 0.95, 0]),
+    () => MENU_ITEMS.map((_, index) => [0, ((MENU_ITEMS.length - 1) / 2 - index) * 0.95, 0]),
     [],
   )
 
   return (
     <div className="menu-canvas-wrap">
-      <Canvas camera={{ position: [0, 0, 6], fov: 45 }} gl={{ antialias: true }}>
+      <Canvas camera={{ position: [0, 0, 7], fov: 45 }} gl={{ antialias: true }}>
 
         {MENU_ITEMS.map((item, index) => (
           <ThreeMenuButton

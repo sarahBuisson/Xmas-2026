@@ -9,8 +9,15 @@ export const OBJECT_SPAWN_HEIGHT = 12
 export type SpawnBurst = import('./levelTypes').SpawnBurst
 // A new object falls this fraction of the way from the previous one toward its random target.
 export const SPAWN_DISTANCE_FACTOR = 0.5
+export type FieldShape = 'square' | 'circle'
 
-const BASKET_LIMIT = FIELD_HALF_SIZE - BASKET_RADIUS
+export function isOutsideField(x: number, z: number, shape: FieldShape, margin = 0): boolean {
+  const limit = FIELD_HALF_SIZE + margin
+  return shape === 'circle'
+    ? Math.hypot(x, z) > limit
+    : Math.abs(x) > limit || Math.abs(z) > limit
+}
+
 const SPEED = 8
 const SPAWN_INTERVAL = 1
 const COLORS = ['#ffcc4d', '#ff6584', '#78dbff', '#a88bff', '#79e2a2']
@@ -86,19 +93,24 @@ export function stepGame(
   objectKinds: import('./levelTypes').FallingObjectKind[] = ['toyBlock', 'teddy', 'spinningTop'],
   melody: import('./levelTypes').MelodyEvent[] = [],
   spawnBurst?: SpawnBurst,
+  basketRadius = BASKET_RADIUS,
+  fieldShape: FieldShape = 'square',
 ): { objectsChanged: boolean } {
   const length = Math.hypot(movement.x, movement.z)
   if (length > 0) {
-    state.basket.x = clamp(
-      state.basket.x + movement.x / length * SPEED * delta,
-      -BASKET_LIMIT,
-      BASKET_LIMIT,
-    )
-    state.basket.z = clamp(
-      state.basket.z + movement.z / length * SPEED * delta,
-      -BASKET_LIMIT,
-      BASKET_LIMIT,
-    )
+    state.basket.x += movement.x / length * SPEED * delta
+    state.basket.z += movement.z / length * SPEED * delta
+  }
+  const basketLimit = FIELD_HALF_SIZE - basketRadius
+  if (fieldShape === 'circle') {
+    const distance = Math.hypot(state.basket.x, state.basket.z)
+    if (distance > basketLimit) {
+      state.basket.x *= basketLimit / distance
+      state.basket.z *= basketLimit / distance
+    }
+  } else {
+    state.basket.x = clamp(state.basket.x, -basketLimit, basketLimit)
+    state.basket.z = clamp(state.basket.z, -basketLimit, basketLimit)
   }
 
   let objectsChanged = false
@@ -113,9 +125,14 @@ export function stepGame(
       spawnPosition = state.lastSpawn
       state.burstRemaining--
     } else {
+      const targetX = melodyEvent.lane ?? (random() * 2 - 1) * (FIELD_HALF_SIZE - 1)
+      const x = fieldShape === 'circle' ? clamp(targetX, -basketLimit, basketLimit) : targetX
+      const zLimit = fieldShape === 'circle'
+        ? Math.sqrt(Math.max(0, basketLimit ** 2 - x ** 2))
+        : FIELD_HALF_SIZE - 1
       spawnPosition = getSpawnPosition(state.lastSpawn, {
-        x: melodyEvent.lane ?? (random() * 2 - 1) * (FIELD_HALF_SIZE - 1),
-        z: (random() * 2 - 1) * (FIELD_HALF_SIZE - 1),
+        x,
+        z: (random() * 2 - 1) * zLimit,
       })
       state.burstRemaining = spawnBurst ? getBurstSize(spawnBurst, random) - 1 : 0
     }

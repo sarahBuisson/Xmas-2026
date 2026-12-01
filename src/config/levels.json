@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "fieldShape": "square",
     "name": "Verre à remplir",
     "intro": "Des gouttes tombent du ciel ! Remplis le verre jusqu'en haut.",
     "durationSeconds": 40,
@@ -15,27 +16,18 @@
     },
     "objects": ["droplet"],
     "spawnBurst": { "min": 3, "max": 5 },
-    "melody": [
-      { "note": 523.25, "lane": -3 },
-      { "note": 587.33, "lane": -1 },
-      { "note": 659.25, "lane": 1 },
-      { "note": 587.33, "lane": 3 },
-      { "note": 783.99, "lane": 0 },
-      { "note": 659.25, "lane": -2 }
-    ],
+    "melodyLanes": [-3, -1, 1, 3, 0, -2],
     "scenery": {
       "background": "#0f2a3a",
       "ground": "#1f4a5c",
       "grid": "#6fb6cf",
       "gridFade": "#2f6277"
     },
-    "music": {
-      "bpm": 104,
-      "notes": [523.25, 587.33, 659.25, 587.33, 783.99, 659.25]
-    }
+    "music": { "song": "silentNight" }
   },
   {
     "id": 2,
+    "fieldShape": "circle",
     "name": "Coupe de champagne",
     "intro": "Les bulles de réveillon ! Remplis la flûte jusqu'au bord sans en perdre une goutte.",
     "durationSeconds": 40,
@@ -50,27 +42,18 @@
     },
     "objects": ["droplet"],
     "spawnBurst": { "min": 3, "max": 5 },
-    "melody": [
-      { "note": 659.25, "lane": -3 },
-      { "note": 783.99, "lane": -1 },
-      { "note": 987.77, "lane": 1 },
-      { "note": 783.99, "lane": 3 },
-      { "note": 880, "lane": 0 },
-      { "note": 739.99, "lane": -2 }
-    ],
+    "melodyLanes": [-3, -1, 1, 3, 0, -2],
     "scenery": {
       "background": "#2a1a2e",
       "ground": "#4a3044",
       "grid": "#c99ac0",
       "gridFade": "#6e4a68"
     },
-    "music": {
-      "bpm": 96,
-      "notes": [659.25, 783.99, 987.77, 783.99, 880, 739.99]
-    }
+    "music": { "song": "weWishYou" }
   },
   {
     "id": 3,
+    "fieldShape": "square",
     "name": "Atelier des jouets",
     "intro": "Les jouets s'envolent de l'atelier ! Attrape-les dans ton paquet cadeau.",
     "durationSeconds": 45,
@@ -81,29 +64,18 @@
       "trimColor": "#f2c14e"
     },
     "objects": ["toyBlock", "teddy", "spinningTop"],
-    "melody": [
-      { "note": 523.25, "lane": -4 },
-      { "note": 659.25, "lane": -2 },
-      { "note": 783.99, "lane": 0 },
-      { "note": 659.25, "lane": 2 },
-      { "note": 587.33, "lane": 4 },
-      { "note": 698.46, "lane": 2 },
-      { "note": 880, "lane": 0 },
-      { "note": 698.46, "lane": -2 }
-    ],
+    "melodyLanes": [-4, -2, 0, 2, 4, 2, 0, -2],
     "scenery": {
       "background": "#101a32",
       "ground": "#263b54",
       "grid": "#5e7aa3",
       "gridFade": "#344760"
     },
-    "music": {
-      "bpm": 116,
-      "notes": [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46]
-    }
+    "music": { "song": "jingleBells" }
   },
   {
     "id": 4,
+    "fieldShape": "circle",
     "name": "Chargement du traîneau",
     "intro": "Le traîneau du Père Noël attend ses cadeaux. Fais le plein avant le départ !",
     "durationSeconds": 45,
@@ -114,29 +86,18 @@
       "trimColor": "#e6b85c"
     },
     "objects": ["parcel", "bell", "star"],
-    "melody": [
-      { "note": 392, "lane": -4 },
-      { "note": 493.88, "lane": -2 },
-      { "note": 587.33, "lane": 0 },
-      { "note": 523.25, "lane": 2 },
-      { "note": 440, "lane": 4 },
-      { "note": 523.25, "lane": 2 },
-      { "note": 659.25, "lane": 0 },
-      { "note": 587.33, "lane": -2 }
-    ],
+    "melodyLanes": [-4, -2, 0, 2, 4, 2, 0, -2],
     "scenery": {
       "background": "#142b35",
       "ground": "#234b43",
       "grid": "#77aa88",
       "gridFade": "#365e50"
     },
-    "music": {
-      "bpm": 104,
-      "notes": [392, 493.88, 587.33, 523.25, 440, 523.25, 659.25, 587.33]
-    }
+    "music": { "song": "jingleBells" }
   },
   {
     "id": 5,
+    "fieldShape": "square",
     "name": "Chaussette de Noël",
     "intro": "La grande chaussette est accrochée. Remplis-la de friandises !",
     "durationSeconds": 45,
@@ -147,31 +108,20 @@
       "trimColor": "#f6e8cd"
     },
     "objects": ["gumdrop", "candyCane", "candy"],
-    "melody": [
-      { "note": 659.25, "lane": -4 },
-      { "note": 587.33, "lane": -2 },
-      { "note": 523.25, "lane": 0 },
-      { "note": 440, "lane": 2 },
-      { "note": 493.88, "lane": 4 },
-      { "note": 523.25, "lane": 2 },
-      { "note": 587.33, "lane": 0 },
-      { "note": 659.25, "lane": -2 }
-    ],
+    "melodyLanes": [-4, -2, 0, 2, 4, 2, 0, -2],
     "scenery": {
       "background": "#302039",
       "ground": "#53324b",
       "grid": "#bd7a9a",
       "gridFade": "#754d68"
     },
-    "music": {
-      "bpm": 124,
-      "notes": [659.25, 587.33, 523.25, 440, 493.88, 523.25, 587.33, 659.25]
-    }
+    "music": { "song": "weWishYou" }
 },
   {
     "id": 6,
+    "fieldShape": "circle",
     "name": "Four de Noël",
-    "intro": "La cuisinière est allumée. Fais tomber le repas par le grand trou du dessus !",
+    "intro": "La cuisinière est allumée. Fais tomber le repas par les quatre trous du dessus !",
     "durationSeconds": 45,
     "spawnInterval": 0.85,
     "basket": {
@@ -180,25 +130,35 @@
       "trimColor": "#8f969e"
     },
     "objects": ["cookie", "tomato", "bread"],
-    "melody": [
-      { "note": 523.25, "lane": -4 },
-      { "note": 659.25, "lane": -1 },
-      { "note": 783.99, "lane": 2 },
-      { "note": 659.25, "lane": 4 },
-      { "note": 587.33, "lane": 1 },
-      { "note": 493.88, "lane": -2 },
-      { "note": 587.33, "lane": -4 },
-      { "note": 523.25, "lane": 0 }
-    ],
+    "melodyLanes": [-4, -1, 2, 4, 1, -2, -4, 0],
     "scenery": {
       "background": "#3a2418",
       "ground": "#5e3b27",
       "grid": "#d79a5c",
       "gridFade": "#8a5a3a"
     },
-    "music": {
-      "bpm": 112,
-      "notes": [523.25, 659.25, 783.99, 659.25, 587.33, 493.88, 587.33, 523.25]
-    }
+    "music": { "song": "christmasTree" }
+  },
+  {
+    "id": 7,
+    "fieldShape": "square",
+    "name": "Boule de neige",
+    "intro": "Attrape les boules de neige pour grossir et décore ta boule avec les accessoires !",
+    "durationSeconds": 45,
+    "spawnInterval": 0.7,
+    "basket": {
+      "style": "snowball",
+      "color": "#f5fbff",
+      "trimColor": "#b9dbe9"
+    },
+    "objects": ["snowball", "snowball", "snowball", "carrot", "hat", "scarf"],
+    "melodyLanes": [-4, -2, 0, 2, 4, 1, -2],
+    "scenery": {
+      "background": "#b8d7e8",
+      "ground": "#e9f4f8",
+      "grid": "#d6ebf4",
+      "gridFade": "#e9f4f8"
+    },
+    "music": { "song": "christmasTree" }
   }
 ]

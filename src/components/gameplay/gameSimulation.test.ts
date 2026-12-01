@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { Quaternion, Vector3 } from 'three'
 import {
   BASKET_RADIUS,
   captureObject,
@@ -7,6 +8,7 @@ import {
   getBurstSize,
   getSpawnPosition,
   getWarningScale,
+  isOutsideField,
   OBJECT_SPAWN_HEIGHT,
   stepGame,
 } from './catch-game-components/gameSimulation'
@@ -18,6 +20,8 @@ import {
   getChampagneBowlProfile,
   isAboveChampagneBowlBottom,
 } from './catch-game-components/champagneGlass'
+import { applySnowMark, getSnowballRadius, getSnowVertexPosition, MAX_SNOW_HEIGHT, MAX_SNOWBALL_RADIUS, rollSnowball, SNOW_BASE_HEIGHT, SNOW_RESOLUTION, SNOW_TRACK_RADIUS_FACTOR } from './catch-game-components/snow'
+import { getBasketTilt } from './catch-game-components/basketTiltMath'
 
 describe('catch game simulation', () => {
   it('normalizes diagonal movement and keeps the basket inside the field', () => {
@@ -26,6 +30,44 @@ describe('catch game simulation', () => {
     expect(Math.hypot(state.basket.x, state.basket.z)).toBeCloseTo(4)
     stepGame(state, 10, { x: 1, z: 0 })
     expect(state.basket.x).toBeCloseTo(FIELD_HALF_SIZE - BASKET_RADIUS)
+  })
+
+  it('uses the configured shape for each field', () => {
+    expect(LEVELS.map((level) => level.fieldShape)).toEqual([
+      'square', 'circle', 'square', 'circle', 'square', 'circle', 'square',
+    ])
+    expect(isOutsideField(5, 5, 'square')).toBe(false)
+    expect(isOutsideField(5, 5, 'circle')).toBe(true)
+    expect(isOutsideField(6.2, 0, 'circle', 0.25)).toBe(false)
+    expect(isOutsideField(6.3, 0, 'circle', 0.25)).toBe(true)
+  })
+
+  it('keeps the basket and spawned objects inside a circular field', () => {
+    const state = createGameState()
+    const radius = 1.6
+    stepGame(state, 10, { x: 1, z: 1 }, () => 0.99, 1, ['toyBlock'], [
+      { note: 440, lane: 5 },
+      { note: 440, lane: -5 },
+    ], undefined, radius, 'circle')
+    const limit = FIELD_HALF_SIZE - radius
+    expect(Math.hypot(state.basket.x, state.basket.z)).toBeCloseTo(limit)
+    for (const object of state.objects) {
+      expect(Math.hypot(object.x, object.z)).toBeLessThanOrEqual(limit + 1e-10)
+    }
+
+    const square = createGameState()
+    stepGame(square, 10, { x: 1, z: 1 }, () => 0.99, 1, ['toyBlock'], [], undefined, radius)
+    expect(square.basket.x).toBeCloseTo(limit)
+    expect(square.basket.z).toBeCloseTo(limit)
+    expect(Math.hypot(square.basket.x, square.basket.z)).toBeGreaterThan(limit)
+  })
+
+  it('leans the basket in the direction of movement and stays upright at rest', () => {
+    expect(getBasketTilt(0, 0, 0.05)).toEqual({ x: 0, z: -0 })
+    expect(getBasketTilt(0.4, 0, 0.05).z).toBeCloseTo(-0.12)
+    expect(getBasketTilt(0, 0.4, 0.05).x).toBeCloseTo(0.12)
+    expect(getBasketTilt(-10, 0, 0.05).z).toBe(0.12)
+    expect(getBasketTilt(1, 1, 0)).toEqual({ x: 0, z: 0 })
   })
 
   it('spawns physical objects at the configured interval', () => {
@@ -142,14 +184,100 @@ describe('catch game simulation', () => {
     })
   })
 
-  it('loads six hand-authored levels with distinct environments, baskets, objects, and music', () => {
-    expect(LEVELS).toHaveLength(6)
-    expect(LEVELS.map((level) => level.basket.style)).toEqual(['glass', 'champagne', 'gift', 'sleigh', 'stocking', 'oven'])
-    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(6)
-    expect(new Set(LEVELS.map((level) => level.music.notes.join(','))).size).toBe(6)
-    expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6])
+  it('loads seven hand-authored levels with distinct environments and baskets', () => {
+    expect(LEVELS).toHaveLength(7)
+    expect(LEVELS.map((level) => level.basket.style)).toEqual(['glass', 'champagne', 'gift', 'sleigh', 'stocking', 'oven', 'snowball'])
+    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(7)
+    expect(new Set(LEVELS.map((level) => level.music.title)).size).toBeGreaterThanOrEqual(4)
+    expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6, 7])
     expect(LEVELS.every((level) => level.melody.length > 0)).toBe(true)
     expect(LEVELS.every((level) => level.intro.length > 0 && level.objects.length > 0)).toBe(true)
+  })
+
+  it('assigns Christmas melodies to background music and captured objects', () => {
+    const titles = LEVELS.map((level) => level.music.title)
+    expect(titles).toContain('Vive le vent')
+    expect(titles).toContain('Mon beau sapin')
+    expect(titles).toContain('Douce nuit')
+    expect(LEVELS.every((level) =>
+      level.music.bpm > 0 &&
+      level.music.notes.every((note) => note.frequency > 0 && note.beats > 0) &&
+      level.melody.length === level.music.notes.length &&
+      level.melody.every((event, index) => event.note === level.music.notes[index].frequency),
+    )).toBe(true)
+    expect(LEVELS.find((level) => level.music.title === 'Vive le vent')?.music.notes.slice(0, 3))
+      .toEqual([{ frequency: 659.25, beats: 1 }, { frequency: 659.25, beats: 1 }, { frequency: 659.25, beats: 2 }])
+  })
+
+  it('grows the snowball for snowball catches and keeps its full radius inside the field', () => {
+    const level = LEVELS[6]
+    expect(level.objects).toEqual(['snowball', 'snowball', 'snowball', 'carrot', 'hat', 'scarf'])
+    expect(getSnowballRadius(0)).toBeCloseTo(BASKET_RADIUS)
+    expect(getSnowballRadius(1)).toBeGreaterThan(getSnowballRadius(0))
+    expect(getSnowballRadius(1000)).toBe(MAX_SNOWBALL_RADIUS)
+
+    const state = createGameState()
+    state.basket.x = FIELD_HALF_SIZE - BASKET_RADIUS
+    stepGame(state, 0, { x: 0, z: 0 }, Math.random, 1, level.objects, level.melody, undefined, MAX_SNOWBALL_RADIUS)
+    expect(state.basket.x).toBeCloseTo(FIELD_HALF_SIZE - MAX_SNOWBALL_RADIUS)
+  })
+
+  it('rolls the snowball and its accessories in proportion to movement and radius', () => {
+    const rotation = new Quaternion()
+    rollSnowball(rotation, Math.PI / 2, 0, 1)
+    const top = new Vector3(0, 1, 0).applyQuaternion(rotation)
+    expect(top.x).toBeCloseTo(1)
+    expect(top.y).toBeCloseTo(0)
+    rollSnowball(rotation, -Math.PI / 2, 0, 1)
+    expect(new Vector3(0, 1, 0).applyQuaternion(rotation).y).toBeCloseTo(1)
+
+    const largerBall = new Quaternion()
+    rollSnowball(largerBall, Math.PI / 2, 0, 2)
+    expect(new Vector3(0, 1, 0).applyQuaternion(largerBall).y).toBeCloseTo(Math.SQRT1_2)
+  })
+
+  it('leaves persistent tracks and accumulates missed snow on the ground', () => {
+    const heights = new Float32Array((SNOW_RESOLUTION + 1) ** 2).fill(SNOW_BASE_HEIGHT)
+    const center = (SNOW_RESOLUTION / 2) * (SNOW_RESOLUTION + 1) + SNOW_RESOLUTION / 2
+    applySnowMark(heights, { x: 0, z: 0, radius: 0.7, kind: 'track' })
+    const trackHeight = heights[center]
+    expect(trackHeight).toBeLessThan(SNOW_BASE_HEIGHT)
+    applySnowMark(heights, { x: 4, z: 4, radius: 0.48, kind: 'deposit' })
+    expect(heights[center]).toBe(trackHeight)
+    applySnowMark(heights, { x: 0, z: 0, radius: 0.48, kind: 'deposit' })
+    expect(heights[center]).toBeGreaterThan(trackHeight)
+    const firstDepositHeight = heights[center]
+    applySnowMark(heights, { x: 0, z: 0, radius: 0.48, kind: 'deposit' })
+    expect(heights[center]).toBeGreaterThan(firstDepositHeight)
+    for (let i = 0; i < 10; i++) {
+      applySnowMark(heights, { x: 0, z: 0, radius: 0.48, kind: 'deposit' })
+    }
+    expect(heights[center]).toBeCloseTo(MAX_SNOW_HEIGHT)
+  })
+
+  it('supports tracks and accumulation on circular snow fields', () => {
+    const corner = getSnowVertexPosition(0, 0, 'circle')
+    expect(Math.hypot(corner.x, corner.z)).toBeCloseTo(FIELD_HALF_SIZE)
+    const edge = getSnowVertexPosition(SNOW_RESOLUTION, SNOW_RESOLUTION / 2, 'circle')
+    expect(edge.x).toBeCloseTo(FIELD_HALF_SIZE)
+    const heights = new Float32Array((SNOW_RESOLUTION + 1) ** 2).fill(SNOW_BASE_HEIGHT)
+    const center = (SNOW_RESOLUTION / 2) * (SNOW_RESOLUTION + 1) + SNOW_RESOLUTION / 2
+    applySnowMark(heights, { x: 0, z: 0, radius: 0.7, kind: 'deposit' }, 'circle')
+    expect(heights[center]).toBeGreaterThan(SNOW_BASE_HEIGHT)
+  })
+
+  it('deposits three times as much snow and clears a wider, deeper track', () => {
+    for (const shape of ['square', 'circle'] as const) {
+      const heights = new Float32Array((SNOW_RESOLUTION + 1) ** 2).fill(SNOW_BASE_HEIGHT)
+      const center = (SNOW_RESOLUTION / 2) * (SNOW_RESOLUTION + 1) + SNOW_RESOLUTION / 2
+      applySnowMark(heights, { x: 0, z: 0, radius: 0.7, kind: 'deposit' }, shape)
+      expect(heights[center] - SNOW_BASE_HEIGHT).toBeCloseTo(0.18 * 3)
+      applySnowMark(heights, { x: 0, z: 0, radius: BASKET_RADIUS * SNOW_TRACK_RADIUS_FACTOR, kind: 'track' }, shape)
+      expect(heights[center]).toBeCloseTo(0)
+      const point = getSnowVertexPosition(SNOW_RESOLUTION / 2 + 7, SNOW_RESOLUTION / 2, shape)
+      expect(point.x).toBeGreaterThan(BASKET_RADIUS * 0.72)
+      expect(heights[center + 7]).toBeLessThan(SNOW_BASE_HEIGHT)
+    }
   })
 
   it('fills the liquid proportionally to caught drops and caps it at full', () => {

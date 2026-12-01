@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Routes, Route, useNavigate, useLocation } from 'r
 import { CatchGame } from '@components/gameplay/CatchGame'
 import { RulesOverlay } from '@components/ui/RulesOverlay'
 import { TitleScreen } from '@components/ui/TitleScreen'
+import { LevelSelect } from '@components/menu/LevelSelect'
 import { storageService } from '@services/storage/storageService'
 import { loggerService } from '@services/utils/loggerService'
 import './App.css'
@@ -61,6 +62,7 @@ function App() {
       <Routes>
         <Route path="/" element={<TitleScreenPage />} />
         <Route path="/menu" element={<MenuPage />} />
+        <Route path="/menu/levels" element={<LevelSelect />} />
         <Route path="/menu/new-game" element={<Navigate to="/menu/new-game/1" replace />} />
         <Route path="/menu/new-game/:levelId" element={<CatchGame />} />
         <Route path="/menu/rules" element={<MenuPage />} />

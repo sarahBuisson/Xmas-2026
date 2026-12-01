@@ -1,4 +1,4 @@
-export type BasketStyle = 'gift' | 'sleigh' | 'stocking' | 'glass' | 'champagne' | 'oven'
+export type BasketStyle = 'gift' | 'sleigh' | 'stocking' | 'glass' | 'champagne' | 'oven' | 'snowball'
 export type FallingObjectKind =
   | 'droplet'
   | 'toyBlock'
@@ -13,6 +13,10 @@ export type FallingObjectKind =
   | 'cookie'
   | 'tomato'
   | 'bread'
+  | 'snowball'
+  | 'carrot'
+  | 'hat'
+  | 'scarf'
 
 export interface MelodyEvent {
   note: number
@@ -26,6 +30,7 @@ export interface SpawnBurst {
 
 export interface LevelDefinition {
   id: number
+  fieldShape: import('./gameSimulation').FieldShape
   name: string
   intro: string
   durationSeconds: number
@@ -49,8 +54,5 @@ export interface LevelDefinition {
     grid: string
     gridFade: string
   }
-  music: {
-    bpm: number
-    notes: number[]
-  }
+  music: import('../../../config/christmasMusic').LevelMusic
 }

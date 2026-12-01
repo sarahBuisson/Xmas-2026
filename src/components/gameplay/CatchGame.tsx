@@ -6,7 +6,6 @@ import { GameScene } from './catch-game-components/GameScene'
 import { LEVELS } from '@config/levels.ts'
 import { startLevelMusic } from '@services/game/levelMusic.ts'
 import type { LevelMusicPlayer } from '@services/game/levelMusic.ts'
-import type { GameObject } from './catch-game-components/gameSimulation'
 import { calculateCatchScore } from './catch-game-components/scoring'
 
 type GamePhase = 'intro' | 'playing' | 'finale' | 'results'
@@ -48,7 +47,7 @@ export function CatchGame() {
   const isFinalLevel = levelIndex === LEVELS.length - 1
 
   const toggleDebug = useCallback(() => setDebug((visible) => !visible), [])
-  const handleScore = useCallback((object: GameObject) => {
+  const handleScore = useCallback((note: number) => {
     const now = performance.now() / 1000
     const secondsSincePreviousCatch = lastCatchAt.current === null
       ? Number.POSITIVE_INFINITY
@@ -65,7 +64,7 @@ export function CatchGame() {
     setCombo(catchScore.combo)
     setHighestCombo((current) => Math.max(current, catchScore.combo))
     setScreenShake((current) => current + 1)
-    musicPlayer.current?.playNote(object.melodyNote)
+    musicPlayer.current?.playNote(note)
     if (nextScore > bestScore) setBestScore(nextScore)
 
     if (comboTimeout.current !== null) window.clearTimeout(comboTimeout.current)
@@ -94,7 +93,7 @@ export function CatchGame() {
     if (comboTimeout.current !== null) window.clearTimeout(comboTimeout.current)
     try {
       musicPlayer.current?.stop()
-      musicPlayer.current = await startLevelMusic(level.music)
+      musicPlayer.current = await startLevelMusic()
     } catch (error) {
       setMusicError(error instanceof Error ? `Musique indisponible : ${error.message}` : 'Musique indisponible.')
     }

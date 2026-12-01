@@ -7,7 +7,7 @@ describe('level music', () => {
     vi.unstubAllGlobals()
   })
 
-  it('plays each note for its configured number of beats and stops the loop', async () => {
+  it('stays silent until a note is played and stops all active voices', async () => {
     vi.useFakeTimers()
     const frequencies: number[] = []
     const peaks: number[] = []
@@ -40,23 +40,16 @@ describe('level music', () => {
     vi.stubGlobal('AudioContext', FakeAudioContext)
     vi.stubGlobal('window', globalThis)
 
-    const player = await startLevelMusic({
-      title: 'Test',
-      bpm: 120,
-      notes: [{ frequency: 440, beats: 2 }, { frequency: 523.25, beats: 0.5 }],
-    })
-    expect(frequencies).toEqual([440])
-    await vi.advanceTimersByTimeAsync(999)
-    expect(frequencies).toEqual([440])
-    await vi.advanceTimersByTimeAsync(1)
-    expect(frequencies).toEqual([440, 523.25])
-    await vi.advanceTimersByTimeAsync(250)
-    expect(frequencies).toEqual([440, 523.25, 440])
+    const player = await startLevelMusic()
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(frequencies).toEqual([])
     player.playNote(659.25)
-    expect(peaks).toEqual([0.03, 0.0001, 0.03, 0.0001, 0.03, 0.0001, 0.1, 0.0001])
+    expect(frequencies).toEqual([659.25])
+    expect(peaks).toEqual([0.1, 0.0001])
     player.stop()
     await vi.advanceTimersByTimeAsync(2000)
-    expect(frequencies).toHaveLength(4)
+    expect(frequencies).toHaveLength(1)
+    expect(stop).toHaveBeenCalledTimes(2)
     expect(close).toHaveBeenCalledOnce()
   })
 })

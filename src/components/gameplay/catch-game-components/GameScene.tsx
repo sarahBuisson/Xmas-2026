@@ -30,6 +30,7 @@ import {
   BASKET_RADIUS,
   captureObject,
   createGameState,
+  getCatchNote,
   FIELD_HALF_SIZE,
   MAX_GROUND_OBJECTS,
   OBJECT_RADIUS,
@@ -53,7 +54,7 @@ interface GameSceneProps {
   active: boolean
   finale: boolean
   debug: boolean
-  onScore: (object: GameObject) => void
+  onScore: (note: number) => void
   onToggleDebug: () => void
   onLevelComplete: () => void
   onFinaleComplete: () => void
@@ -199,9 +200,9 @@ export function GameScene({
         position: new Vector3(position.x, position.y, position.z),
       })
       setObjects([...game.current.objects])
-      onScore(object)
+      onScore(getCatchNote(game.current, level.melody))
     }
-  }, [active, isSnowLevel, level.basket.style, onScore])
+  }, [active, isSnowLevel, level.basket.style, level.melody, onScore])
 
   useFrame(({ camera }, rawDelta) => {
     if (!active || completionReported.current) return

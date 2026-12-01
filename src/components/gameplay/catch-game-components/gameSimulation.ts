@@ -30,7 +30,6 @@ export interface GameObject {
   rotation: [number, number, number]
   kind: import('./levelTypes').FallingObjectKind
   color: string
-  melodyNote: number
   grounded: boolean
   caught: boolean
   fallingOff: boolean
@@ -42,7 +41,7 @@ export interface GameState {
   caughtObjects: GameObject[]
   score: number
   nextId: number
-  nextMelodyIndex: number
+  nextSpawnIndex: number
   spawnTimer: number
   lastSpawn: { x: number; z: number } | null
   burstRemaining: number
@@ -55,7 +54,7 @@ export function createGameState(): GameState {
     caughtObjects: [],
     score: 0,
     nextId: 0,
-    nextMelodyIndex: 0,
+    nextSpawnIndex: 0,
     spawnTimer: 0,
     lastSpawn: null,
     burstRemaining: 0,
@@ -118,7 +117,7 @@ export function stepGame(
   while (state.spawnTimer >= spawnInterval) {
     state.spawnTimer -= spawnInterval
     const melodyEvent = melody.length > 0
-      ? melody[state.nextMelodyIndex++ % melody.length]
+      ? melody[state.nextSpawnIndex++ % melody.length]
       : { note: 440 }
     let spawnPosition: { x: number; z: number }
     if (state.burstRemaining > 0 && state.lastSpawn) {
@@ -145,7 +144,6 @@ export function stepGame(
       rotation: [random() * Math.PI * 2, random() * Math.PI * 2, random() * Math.PI * 2],
       kind: objectKinds[Math.floor(random() * objectKinds.length)],
       color: COLORS[Math.floor(random() * COLORS.length)],
-      melodyNote: melodyEvent.note,
       grounded: false,
       caught: false,
       fallingOff: false,
@@ -164,6 +162,13 @@ export function captureObject(state: GameState, id: number): boolean {
   state.caughtObjects.push(object)
   state.score++
   return true
+}
+
+export function getCatchNote(state: GameState, melody: import('./levelTypes').MelodyEvent[]): number {
+  if (state.score < 1 || melody.length === 0) {
+    throw new Error('A captured object and a non-empty melody are required to play a note.')
+  }
+  return melody[(state.score - 1) % melody.length].note
 }
 
 function clamp(value: number, min: number, max: number): number {

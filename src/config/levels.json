@@ -23,7 +23,7 @@
       "grid": "#6fb6cf",
       "gridFade": "#2f6277"
     },
-    "music": { "song": "silentNight" }
+    "music": { "song": "silentNight", "instrument": "flute" }
   },
   {
     "id": 2,
@@ -49,7 +49,7 @@
       "grid": "#c99ac0",
       "gridFade": "#6e4a68"
     },
-    "music": { "song": "weWishYou" }
+    "music": { "song": "weWishYou", "instrument": "bell" }
   },
   {
     "id": 3,
@@ -71,7 +71,7 @@
       "grid": "#5e7aa3",
       "gridFade": "#344760"
     },
-    "music": { "song": "jingleBells" }
+    "music": { "song": "jingleBells", "instrument": "musicBox" }
   },
   {
     "id": 4,
@@ -93,7 +93,7 @@
       "grid": "#77aa88",
       "gridFade": "#365e50"
     },
-    "music": { "song": "jingleBells" }
+    "music": { "song": "jingleBells", "instrument": "trumpet" }
   },
   {
     "id": 5,
@@ -115,7 +115,7 @@
       "grid": "#bd7a9a",
       "gridFade": "#754d68"
     },
-    "music": { "song": "weWishYou" }
+    "music": { "song": "weWishYou", "instrument": "clarinet" }
 },
   {
     "id": 6,
@@ -137,7 +137,7 @@
       "grid": "#d79a5c",
       "gridFade": "#8a5a3a"
     },
-    "music": { "song": "christmasTree" }
+    "music": { "song": "christmasTree", "instrument": "guitar" }
   },
   {
     "id": 7,
@@ -159,6 +159,6 @@
       "grid": "#d6ebf4",
       "gridFade": "#e9f4f8"
     },
-    "music": { "song": "christmasTree" }
+    "music": { "song": "christmasTree", "instrument": "celesta" }
   }
 ]

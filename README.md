@@ -45,6 +45,7 @@ Chaque niveau choisit la forme de son terrain dans `src/config/levels.json` avec
 Le paquet cadeau possède deux rabats ouverts. Le four possède quatre ouvertures rondes par lesquelles les objets peuvent entrer.
 
 Les niveaux utilisent des airs de Noël traditionnels, dont « Vive le vent », « Mon beau sapin » et « Douce nuit ». Chaque objet ramassé joue la note suivante ; si un objet est manqué, la note attend le prochain ramassage.
+Chaque niveau choisit aussi son instrument synthétisé avec `music.instrument` dans `src/config/levels.json` : `flute`, `bell`, `musicBox`, `trumpet`, `clarinet`, `guitar` ou `celesta`.
 
 ## Commandes
 

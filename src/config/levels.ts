@@ -1,5 +1,7 @@
 import rawLevels from './levels.json'
 import { CHRISTMAS_MUSIC } from './christmasMusic'
+import { isInstrumentName } from './instruments'
+import type { InstrumentName } from './instruments'
 import type { LevelDefinition } from './levelTypes'
 
 const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass', 'champagne', 'oven', 'snowball'])
@@ -32,7 +34,7 @@ function isStringRecord(value: unknown, keys: string[]): boolean {
 }
 
 type RawLevelDefinition = Omit<LevelDefinition, 'music' | 'melody'> & {
-  music: { song: string }
+  music: { song: string; instrument: InstrumentName }
   melodyLanes: number[]
 }
 
@@ -64,6 +66,7 @@ function isLevelDefinition(value: unknown): value is RawLevelDefinition {
     isRecord(value.music) &&
     typeof value.music.song === 'string' &&
     Object.hasOwn(CHRISTMAS_MUSIC, value.music.song) &&
+    isInstrumentName(value.music.instrument) &&
     Array.isArray(value.melodyLanes) &&
     value.melodyLanes.length > 0 &&
     value.melodyLanes.every((lane) => typeof lane === 'number' && Math.abs(lane) <= 5)
@@ -77,7 +80,7 @@ export const LEVELS: LevelDefinition[] = rawLevels.map((value, index) => {
   const { melodyLanes, ...level } = value
   return {
     ...level,
-    music,
+    music: { ...music, instrument: value.music.instrument },
     melody: music.notes.map((note, noteIndex) => ({
       note: note.frequency,
       lane: melodyLanes[noteIndex % melodyLanes.length],

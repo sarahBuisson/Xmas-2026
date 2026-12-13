@@ -3,32 +3,46 @@ export interface LevelMusicPlayer {
   stop: () => void
 }
 
-export async function startLevelMusic(): Promise<LevelMusicPlayer> {
+export async function startLevelMusic(instrumentName: InstrumentName): Promise<LevelMusicPlayer> {
   const context = new AudioContext()
-  await context.resume()
+  try {
+    await context.resume()
+  } catch (error) {
+    void context.close()
+    throw error
+  }
 
   const voices = new Set<OscillatorNode>()
-  const playFrequency = (frequency: number, duration: number, volume: number) => {
-    const oscillator = context.createOscillator()
-    const gain = context.createGain()
+  const instrument = INSTRUMENTS[instrumentName]
+  const playFrequency = (frequency: number) => {
     const now = context.currentTime
-    oscillator.type = 'triangle'
-    oscillator.frequency.value = frequency
-    gain.gain.setValueAtTime(0.0001, now)
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.025)
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration)
-    oscillator.connect(gain)
-    gain.connect(context.destination)
-    voices.add(oscillator)
-    oscillator.addEventListener('ended', () => voices.delete(oscillator), { once: true })
-    oscillator.start(now)
-    oscillator.stop(now + duration + 0.02)
+    for (const partial of instrument.partials) {
+      const oscillator = context.createOscillator()
+      const gain = context.createGain()
+      oscillator.type = partial.type
+      oscillator.frequency.value = frequency * partial.ratio
+      gain.gain.setValueAtTime(0.0001, now)
+      gain.gain.exponentialRampToValueAtTime(instrument.volume * partial.gain, now + instrument.attack)
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + instrument.decay)
+      oscillator.connect(gain)
+      gain.connect(context.destination)
+      voices.add(oscillator)
+      oscillator.addEventListener('ended', () => {
+        voices.delete(oscillator)
+        oscillator.disconnect()
+        gain.disconnect()
+      }, { once: true })
+      oscillator.start(now)
+      oscillator.stop(now + instrument.decay + 0.02)
+    }
   }
   return {
-    playNote: (frequency) => playFrequency(frequency, 0.3, 0.1),
+    playNote: playFrequency,
     stop: () => {
       for (const voice of voices) voice.stop()
       void context.close()
     },
   }
 }
+import { INSTRUMENTS } from '../../config/instruments'
+import type { InstrumentName } from '../../config/instruments'

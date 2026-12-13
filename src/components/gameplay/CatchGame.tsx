@@ -93,7 +93,7 @@ export function CatchGame() {
     if (comboTimeout.current !== null) window.clearTimeout(comboTimeout.current)
     try {
       musicPlayer.current?.stop()
-      musicPlayer.current = await startLevelMusic()
+      musicPlayer.current = await startLevelMusic(level.music.instrument)
     } catch (error) {
       setMusicError(error instanceof Error ? `Musique indisponible : ${error.message}` : 'Musique indisponible.')
     }

@@ -200,6 +200,7 @@ describe('catch game simulation', () => {
     expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(7)
     expect(new Set(LEVELS.map((level) => level.music.title)).size).toBeGreaterThanOrEqual(4)
     expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6, 7])
+    expect(new Set(LEVELS.map((level) => level.music.instrument)).size).toBe(LEVELS.length)
     expect(LEVELS.every((level) => level.melody.length > 0)).toBe(true)
     expect(LEVELS.every((level) => level.intro.length > 0 && level.objects.length > 0)).toBe(true)
   })

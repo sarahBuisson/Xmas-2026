@@ -54,5 +54,7 @@ export interface LevelDefinition {
     grid: string
     gridFade: string
   }
-  music: import('../../../config/christmasMusic').LevelMusic
+  music: import('../../../config/christmasMusic').LevelMusic & {
+    instrument: import('../../../config/instruments').InstrumentName
+  }
 }

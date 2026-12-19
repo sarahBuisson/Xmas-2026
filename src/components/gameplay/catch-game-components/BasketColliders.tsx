@@ -2,7 +2,7 @@ import {
   CuboidCollider,
   CylinderCollider,
 } from '@react-three/rapier'
-import type { ReactNode } from 'react'
+import type { ReactNode, RefObject } from 'react'
 import { BASKET_HEIGHT, BASKET_OPENING_RADIUS, BASKET_RADIUS, OBJECT_RADIUS } from './gameSimulation'
 import {
   BASKET_INTERIOR_RADIUS,
@@ -16,33 +16,32 @@ import {
 import type { BasketStyle } from './levelTypes'
 import { ChampagneGlassColliders } from './ChampagneGlassColliders'
 import { OvenColliders } from './OvenColliders'
+import { HingeCollider } from './HingeCollider'
+import { PlateColliders } from './PlateColliders'
 import type { IntersectionEnterPayload } from '@react-three/rapier'
-import {
-  GIFT_FLAP_ANGLE,
-  GIFT_FLAP_CENTER_X,
-  GIFT_FLAP_CENTER_Y,
-  GIFT_FLAP_HALF_WIDTH,
-  GIFT_FLAP_LENGTH,
-  GIFT_FLAP_THICKNESS,
-} from './giftDimensions'
 
 interface BasketCollidersProps {
   style: BasketStyle
   onIntersectionEnter: (payload: IntersectionEnterPayload) => void
   debug: boolean
+  hingeMotion: RefObject<number>
 }
 
 export function BasketColliders({
   style,
   onIntersectionEnter,
   debug,
+  hingeMotion,
 }: BasketCollidersProps): ReactNode {
+  if (style === 'plate') {
+    return <PlateColliders onIntersectionEnter={onIntersectionEnter} debug={debug} />
+  }
   if (style === 'champagne') {
     return <ChampagneGlassColliders onIntersectionEnter={onIntersectionEnter} />
   }
 
   if (style === 'oven') {
-    return <OvenColliders onIntersectionEnter={onIntersectionEnter} />
+    return <OvenColliders onIntersectionEnter={onIntersectionEnter} hingeMotion={hingeMotion} />
   }
 
   if (style === 'gift') {
@@ -73,13 +72,10 @@ export function BasketColliders({
           restitution={0.05}
         />
         {[-1, 1].map((side) => (
-          <CuboidCollider
+          <HingeCollider
             key={`flap-${side}`}
-            args={[GIFT_FLAP_LENGTH / 2, GIFT_FLAP_THICKNESS / 2, GIFT_FLAP_HALF_WIDTH]}
-            position={[side * GIFT_FLAP_CENTER_X, GIFT_FLAP_CENTER_Y, 0]}
-            rotation={[0, 0, -side * GIFT_FLAP_ANGLE]}
-            friction={0.8}
-            restitution={0.05}
+            side={side}
+            motion={hingeMotion}
           />
         ))}
         <CuboidCollider

@@ -19,7 +19,7 @@ export function ShadowProjection({
     // The outer group flattens the shadow along the world Y axis; the inner group carries the object's rotation.
     <group ref={setGroupRef} position={[object.x, GROUND_Y + 0.025, object.z]} visible={!object.caught && !object.fallingOff}>
       <group>
-        <ObjectVisual kind={object.kind} color={object.color} silhouette />
+        <ObjectVisual kind={object.kind} color={object.color} variant={object.id} silhouette />
       </group>
     </group>
   )

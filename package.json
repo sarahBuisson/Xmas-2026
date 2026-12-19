@@ -20,6 +20,7 @@
     "build": "tsc -b && npm run build:main && npm run build:preload && npm run build:renderer",
     "build:web": "tsc -b && vite build",
     "build:libs": "npm run build --workspaces --if-present",
+    "test:relief": "vitest run --config vitest.relief.config.ts",
     "lint": "eslint .",
     "preview": "vite preview",
     "dist:win": "npm run build && electron-builder --win",

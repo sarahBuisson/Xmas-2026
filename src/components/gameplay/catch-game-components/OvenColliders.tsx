@@ -1,13 +1,14 @@
 import { CuboidCollider, TrimeshCollider } from '@react-three/rapier'
 import { useMemo } from 'react'
 import type { IntersectionEnterPayload } from '@react-three/rapier'
-import type { ReactNode } from 'react'
+import type { ReactNode, RefObject } from 'react'
 import { BASKET_HEIGHT, BASKET_RADIUS, OBJECT_RADIUS } from './gameSimulation'
 import { BASKET_INTERIOR_RADIUS, WALL_CENTER_Y, WALL_HALF_HEIGHT } from './basketDimensions'
 import {
   createOvenTopGeometry,
   OVEN_WALL_THICKNESS,
 } from './ovenDimensions'
+import { HingeCollider } from './HingeCollider'
 
 const WALLS: { position: [number, number, number]; halfSize: [number, number, number] }[] = [
   {
@@ -22,17 +23,14 @@ const WALLS: { position: [number, number, number]; halfSize: [number, number, nu
     position: [-BASKET_RADIUS, WALL_CENTER_Y, 0],
     halfSize: [OVEN_WALL_THICKNESS / 2, WALL_HALF_HEIGHT, BASKET_RADIUS],
   },
-  // The glass door is transparent but solid
-  {
-    position: [BASKET_RADIUS, WALL_CENTER_Y, 0],
-    halfSize: [OVEN_WALL_THICKNESS / 2, WALL_HALF_HEIGHT, BASKET_RADIUS],
-  },
 ]
 
 export function OvenColliders({
   onIntersectionEnter,
+  hingeMotion,
 }: {
   onIntersectionEnter: (payload: IntersectionEnterPayload) => void
+  hingeMotion: RefObject<number>
 }): ReactNode {
   const topCollider = useMemo((): [Float32Array, Uint32Array] => {
     const geometry = createOvenTopGeometry()
@@ -54,6 +52,7 @@ export function OvenColliders({
       {WALLS.map(({ position, halfSize }, index) => (
         <CuboidCollider key={index} args={halfSize} position={position} friction={0.8} restitution={0.05} />
       ))}
+      <HingeCollider motion={hingeMotion} />
       <TrimeshCollider args={topCollider} friction={0.8} restitution={0.05} />
       <CuboidCollider
         args={[BASKET_INTERIOR_RADIUS, sensorTop / 2, BASKET_INTERIOR_RADIUS]}

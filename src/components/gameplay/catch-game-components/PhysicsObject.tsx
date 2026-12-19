@@ -5,6 +5,7 @@ import {
 import { useCallback } from 'react'
 import { ObjectVisual } from './ObjectVisual'
 import { OBJECT_RADIUS } from './gameSimulation'
+import { OBJECT_ANGULAR_DAMPING, OBJECT_LINEAR_DAMPING } from './groundRoll'
 import type { GameObject } from './gameSimulation'
 import type { RapierRigidBody } from '@react-three/rapier'
 
@@ -30,12 +31,12 @@ export function PhysicsObject({
       type="dynamic"
       userData={{ gameObjectId: object.id }}
       ccd
-      linearDamping={0.15}
-      angularDamping={0.2}
+      linearDamping={OBJECT_LINEAR_DAMPING}
+      angularDamping={OBJECT_ANGULAR_DAMPING}
     >
       <BallCollider args={[OBJECT_RADIUS]} restitution={0.55} friction={0.45} />
       <group visible={visible}>
-        <ObjectVisual kind={object.kind} color={object.color} />
+        <ObjectVisual kind={object.kind} color={object.color} variant={object.id} />
       </group>
     </RigidBody>
   )

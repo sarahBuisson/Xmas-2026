@@ -4,7 +4,7 @@ import { isInstrumentName } from './instruments'
 import type { InstrumentName } from './instruments'
 import type { LevelDefinition } from './levelTypes'
 
-const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass', 'champagne', 'oven', 'snowball'])
+const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass', 'champagne', 'oven', 'snowball', 'plate'])
 const objectKinds = new Set<string>([
   'droplet',
   'toyBlock',
@@ -31,6 +31,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isStringRecord(value: unknown, keys: string[]): boolean {
   return isRecord(value) && keys.every((key) => typeof value[key] === 'string')
+}
+
+function isKindArray(value: unknown, kinds: string[]): boolean {
+  return Array.isArray(value) && value.every((kind) => typeof kind === 'string' && kinds.includes(kind))
 }
 
 type RawLevelDefinition = Omit<LevelDefinition, 'music' | 'melody'> & {
@@ -63,6 +67,12 @@ function isLevelDefinition(value: unknown): value is RawLevelDefinition {
     value.objects.length > 0 &&
     value.objects.every((kind) => typeof kind === 'string' && objectKinds.has(kind)) &&
     isStringRecord(value.scenery, ['background', 'ground', 'grid', 'gridFade']) &&
+    isRecord(value.scenery) &&
+    typeof value.scenery.floor === 'string' &&
+    ['default', 'tablecloth', 'snow'].includes(value.scenery.floor) &&
+    isKindArray(value.scenery.wall, ['silhouette', 'tree', 'house']) &&
+    isKindArray(value.scenery.sky, ['star', 'moon']) &&
+    isKindArray(value.scenery.obstacles, ['champagneGlass']) &&
     isRecord(value.music) &&
     typeof value.music.song === 'string' &&
     Object.hasOwn(CHRISTMAS_MUSIC, value.music.song) &&

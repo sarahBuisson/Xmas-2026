@@ -94,7 +94,10 @@ export function stepGame(
   spawnBurst?: SpawnBurst,
   basketRadius = BASKET_RADIUS,
   fieldShape: FieldShape = 'square',
+  obstacles: ReadonlyArray<{ x: number; z: number; radius: number }> = [],
 ): { objectsChanged: boolean } {
+  const startX = state.basket.x
+  const startZ = state.basket.z
   const length = Math.hypot(movement.x, movement.z)
   if (length > 0) {
     state.basket.x += movement.x / length * SPEED * delta
@@ -111,6 +114,27 @@ export function stepGame(
     state.basket.x = clamp(state.basket.x, -basketLimit, basketLimit)
     state.basket.z = clamp(state.basket.z, -basketLimit, basketLimit)
   }
+
+  const moveX = state.basket.x - startX
+  const moveZ = state.basket.z - startZ
+  const moveLengthSquared = moveX * moveX + moveZ * moveZ
+  let allowedFraction = 1
+  if (moveLengthSquared > 0) {
+    for (const obstacle of obstacles) {
+      const offsetX = startX - obstacle.x
+      const offsetZ = startZ - obstacle.z
+      const approach = offsetX * moveX + offsetZ * moveZ
+      if (approach >= 0) continue
+      const radius = basketRadius + obstacle.radius
+      const discriminant = approach * approach - moveLengthSquared *
+        (offsetX * offsetX + offsetZ * offsetZ - radius * radius)
+      if (discriminant < 0) continue
+      const fraction = (-approach - Math.sqrt(discriminant)) / moveLengthSquared
+      if (fraction < allowedFraction) allowedFraction = Math.max(0, fraction)
+    }
+  }
+  state.basket.x = startX + moveX * allowedFraction
+  state.basket.z = startZ + moveZ * allowedFraction
 
   let objectsChanged = false
   state.spawnTimer += delta

@@ -1,4 +1,4 @@
-export type BasketStyle = 'gift' | 'sleigh' | 'stocking' | 'glass' | 'champagne' | 'oven' | 'snowball'
+export type BasketStyle = 'gift' | 'sleigh' | 'stocking' | 'glass' | 'champagne' | 'oven' | 'snowball' | 'plate'
 export type FallingObjectKind =
   | 'droplet'
   | 'toyBlock'
@@ -28,6 +28,11 @@ export interface SpawnBurst {
   max: number
 }
 
+export type WallObjectKind = 'silhouette' | 'tree' | 'house'
+export type SkyObjectKind = 'star' | 'moon'
+export type ObstacleKind = 'champagneGlass'
+export type GroundStyle = 'default' | 'tablecloth' | 'snow'
+
 export interface LevelDefinition {
   id: number
   fieldShape: import('./gameSimulation').FieldShape
@@ -53,6 +58,10 @@ export interface LevelDefinition {
     ground: string
     grid: string
     gridFade: string
+    floor: GroundStyle
+    wall: WallObjectKind[]
+    sky: SkyObjectKind[]
+    obstacles: ObstacleKind[]
   }
   music: import('../../../config/christmasMusic').LevelMusic & {
     instrument: import('../../../config/instruments').InstrumentName

@@ -6,22 +6,27 @@ import {
   CylinderCollider,
   RigidBody,
 } from '@react-three/rapier'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Group, Mesh, Quaternion, Vector3 } from 'three'
 import { BasketColliders } from './BasketColliders'
 import { BasketDecoration } from './BasketDecoration'
 import { BasketLiquid } from './BasketLiquid'
 import { BasketTilt } from './BasketTilt'
+import { OVEN_DOOR_OUTER_EDGE } from './basketHingeMotion'
+import { useBasketHingeMotion } from './useBasketHingeMotion'
 import { CircularGrid } from './CircularGrid'
 import { GIFT_FLAP_OUTER_EDGE } from './giftDimensions'
 import { isAboveChampagneBowlBottom } from './champagneGlass'
 import { getLiquidShape } from './liquid'
 import { constrainCaughtObject, isWithinBasket } from './basketPhysics'
+import { resetObjectDamping, startGroundRoll } from './groundRoll'
 import { PhysicsObject } from './PhysicsObject'
 import { ShadowProjection } from './ShadowProjection'
 import { ObjectVisual } from './ObjectVisual'
 import { SnowballBasket } from './SnowballBasket'
 import { SnowFloor } from './SnowFloor'
+import { LevelScenery, ThemedFloor } from './LevelScenery'
+import { createObstacles } from './sceneryLayout'
 import { getSnowballRadius } from './snow'
 import type { SnowAccessory } from './SnowballBasket'
 import type { SnowMark } from './snow'
@@ -73,6 +78,7 @@ export function GameScene({
   onTimeLeft,
 }: GameSceneProps) {
   const game = useRef(createGameState())
+  const hingeMotion = useBasketHingeMotion(game)
   const keys = useRef(new Set<string>())
   const basket = useRef<RapierRigidBody>(null)
   const objectBodies = useRef(new Map<number, RapierRigidBody>())
@@ -92,11 +98,12 @@ export function GameScene({
   const [shadowSelection, setShadowSelection] = useState<Mesh[]>([])
   const [pickupBurst, setPickupBurst] = useState<{ id: number; color: string; position: Vector3 } | null>(null)
   const isSnowLevel = level.basket.style === 'snowball'
+  const obstacles = useMemo(() => createObstacles(level.scenery.obstacles, Math.random), [level.scenery.obstacles])
   const fieldShape = level.fieldShape
   const basketFootprint = level.basket.style === 'gift'
     ? (fieldShape === 'circle' ? Math.hypot(GIFT_FLAP_OUTER_EDGE, BASKET_RADIUS) : GIFT_FLAP_OUTER_EDGE)
-    : fieldShape === 'circle' && level.basket.style === 'oven'
-      ? Math.hypot(BASKET_RADIUS + 0.06, BASKET_RADIUS)
+    : level.basket.style === 'oven'
+      ? (fieldShape === 'circle' ? Math.hypot(OVEN_DOOR_OUTER_EDGE, BASKET_RADIUS) : OVEN_DOOR_OUTER_EDGE)
       : BASKET_RADIUS
   const snowballRadius = getSnowballRadius(snowballsCaught)
 
@@ -173,6 +180,7 @@ export function GameScene({
 
     const object = game.current.objects.find((entry) => entry.id === id)
     if (object && captureObject(game.current, id)) {
+      if (object.grounded) resetObjectDamping(other.rigidBody)
       if (isSnowLevel) {
         if (object.kind === 'snowball') {
           setSnowballsCaught((count) => count + 1)
@@ -244,6 +252,7 @@ export function GameScene({
       level.spawnBurst,
       isSnowLevel ? getSnowballRadius(game.current.caughtObjects.filter((object) => object.kind === 'snowball').length) : basketFootprint,
       fieldShape,
+      obstacles,
     )
 
     basket.current?.setNextKinematicTranslation({
@@ -273,6 +282,9 @@ export function GameScene({
             depositedIds.add(object.id)
           } else {
             groundedIds.add(object.id)
+            if (!object.fallingOff && !isOutsideField(position.x, position.z, fieldShape)) {
+              startGroundRoll(body)
+            }
           }
         }
         if (!object.fallingOff && isOutsideField(position.x, position.z, fieldShape, OBJECT_RADIUS)) {
@@ -322,8 +334,11 @@ export function GameScene({
       <color attach="background" args={[level.scenery.background]} />
       <ambientLight intensity={1.2} />
       <directionalLight position={[5, 10, 4]} intensity={2} />
+      <LevelScenery scenery={level.scenery} obstacles={obstacles} />
       {isSnowLevel ? (
         <SnowFloor game={game} consumeMarks={consumeSnowMarks} radius={snowballRadius} active={active} shape={fieldShape} />
+      ) : level.scenery.floor !== 'default' ? (
+        <ThemedFloor style={level.scenery.floor} shape={fieldShape} />
       ) : (
         <>
           {fieldShape === 'circle'
@@ -350,7 +365,7 @@ export function GameScene({
           ? <SnowballBasket radius={snowballRadius} accessories={snowAccessories} game={game} rotation={snowballRotation} visualRotation={snowballVisualRotation} onIntersectionEnter={handleBasketIntersection} />
           : (
             <BasketTilt game={game}>
-              <BasketDecoration level={level} />
+              <BasketDecoration level={level} hingeMotion={hingeMotion} />
               {level.liquid && (
                 <BasketLiquid
                   game={game}
@@ -363,6 +378,7 @@ export function GameScene({
           )}
         {!isSnowLevel && (
           <BasketColliders
+            hingeMotion={hingeMotion}
             style={level.basket.style}
             onIntersectionEnter={handleBasketIntersection}
             debug={debug}

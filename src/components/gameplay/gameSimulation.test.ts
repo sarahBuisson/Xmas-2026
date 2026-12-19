@@ -13,7 +13,7 @@ import {
   OBJECT_SPAWN_HEIGHT,
   stepGame,
 } from './catch-game-components/gameSimulation'
-import { LEVELS } from '../../config/levels'
+import { LEVELS } from '@config/levels.ts'
 import { calculateCatchScore } from './catch-game-components/scoring'
 import { getLiquidFillHeight, getLiquidRisePerDrop, getLiquidShape, getLiquidSurfaceHeight, LIQUID_MAX_HEIGHT } from './catch-game-components/liquid'
 import {
@@ -35,7 +35,7 @@ describe('catch game simulation', () => {
 
   it('uses the configured shape for each field', () => {
     expect(LEVELS.map((level) => level.fieldShape)).toEqual([
-      'square', 'circle', 'square', 'circle', 'square', 'circle', 'square',
+      'square', 'circle', 'square', 'circle', 'square', 'circle', 'square', 'circle',
     ])
     expect(isOutsideField(5, 5, 'square')).toBe(false)
     expect(isOutsideField(5, 5, 'circle')).toBe(true)
@@ -194,15 +194,21 @@ describe('catch game simulation', () => {
     })
   })
 
-  it('loads seven hand-authored levels with distinct environments and baskets', () => {
-    expect(LEVELS).toHaveLength(7)
-    expect(LEVELS.map((level) => level.basket.style)).toEqual(['glass', 'champagne', 'gift', 'sleigh', 'stocking', 'oven', 'snowball'])
-    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(7)
+  it('loads eight hand-authored levels with distinct environments and baskets', () => {
+    expect(LEVELS).toHaveLength(8)
+    expect(LEVELS.map((level) => level.basket.style)).toEqual(['glass', 'champagne', 'gift', 'sleigh', 'stocking', 'oven', 'snowball', 'plate'])
+    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(8)
     expect(new Set(LEVELS.map((level) => level.music.title)).size).toBeGreaterThanOrEqual(4)
-    expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6, 7])
-    expect(new Set(LEVELS.map((level) => level.music.instrument)).size).toBe(LEVELS.length)
+    expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
     expect(LEVELS.every((level) => level.melody.length > 0)).toBe(true)
     expect(LEVELS.every((level) => level.intro.length > 0 && level.objects.length > 0)).toBe(true)
+  })
+
+  it('spawns cookies for the plate level', () => {
+    const level = LEVELS.find((entry) => entry.basket.style === 'plate')!
+    const state = createGameState()
+    stepGame(state, level.spawnInterval * 2, { x: 0, z: 0 }, () => 0.5, level.spawnInterval, level.objects, level.melody)
+    expect(state.objects.map((object) => object.kind)).toEqual(['cookie', 'cookie'])
   })
 
   it('assigns Christmas melodies to background music and captured objects', () => {

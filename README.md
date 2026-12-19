@@ -42,6 +42,8 @@ Depuis le menu, « Choisir un niveau » permet de commencer directement au nivea
 
 Chaque niveau choisit la forme de son terrain dans `src/config/levels.json` avec `fieldShape` : `square` pour un carré ou `circle` pour un cercle.
 
+Le décor de chaque niveau est défini dans `scenery` : `floor` choisit le sol (`default`, `tablecloth` ou `snow`), `wall` les objets disposés sur deux cercles (`silhouette`, `tree`, `house`), et `sky` les objets du ciel (`star`, `moon`). `obstacles` contient les types d'obstacles placés aléatoirement avant le départ (actuellement `champagneGlass`) ; une liste vide désactive les obstacles. Ils bloquent le panier et interagissent avec les objets en chute.
+
 Le paquet cadeau possède deux rabats ouverts. Le four possède quatre ouvertures rondes par lesquelles les objets peuvent entrer.
 
 Les niveaux utilisent des airs de Noël traditionnels, dont « Vive le vent », « Mon beau sapin » et « Douce nuit ». Chaque objet ramassé joue la note suivante ; si un objet est manqué, la note attend le prochain ramassage.
@@ -54,7 +56,10 @@ npm install
 npm run dev
 npm run build:web
 npm run dist:win
+npm run test:relief
 ```
+
+Les tests du relief SVG et des biscuits utilisent Chromium via Playwright. Si le navigateur est absent, installez-le avec `npx playwright install chromium`.
 
 ## CI/CD
 

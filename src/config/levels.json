@@ -21,7 +21,11 @@
       "background": "#0f2a3a",
       "ground": "#1f4a5c",
       "grid": "#6fb6cf",
-      "gridFade": "#2f6277"
+      "gridFade": "#2f6277",
+      "floor": "default",
+      "wall": ["silhouette"],
+      "sky": ["star"],
+      "obstacles": []
     },
     "music": { "song": "silentNight", "instrument": "flute" }
   },
@@ -47,7 +51,11 @@
       "background": "#2a1a2e",
       "ground": "#4a3044",
       "grid": "#c99ac0",
-      "gridFade": "#6e4a68"
+      "gridFade": "#6e4a68",
+      "floor": "tablecloth",
+      "wall": ["silhouette"],
+      "sky": ["star"],
+      "obstacles": ["champagneGlass"]
     },
     "music": { "song": "weWishYou", "instrument": "bell" }
   },
@@ -69,7 +77,11 @@
       "background": "#101a32",
       "ground": "#263b54",
       "grid": "#5e7aa3",
-      "gridFade": "#344760"
+      "gridFade": "#344760",
+      "floor": "default",
+      "wall": ["silhouette"],
+      "sky": ["star"],
+      "obstacles": []
     },
     "music": { "song": "jingleBells", "instrument": "musicBox" }
   },
@@ -91,7 +103,11 @@
       "background": "#142b35",
       "ground": "#234b43",
       "grid": "#77aa88",
-      "gridFade": "#365e50"
+      "gridFade": "#365e50",
+      "floor": "snow",
+      "wall": ["tree", "house"],
+      "sky": ["star", "moon"],
+      "obstacles": []
     },
     "music": { "song": "jingleBells", "instrument": "trumpet" }
   },
@@ -113,7 +129,11 @@
       "background": "#302039",
       "ground": "#53324b",
       "grid": "#bd7a9a",
-      "gridFade": "#754d68"
+      "gridFade": "#754d68",
+      "floor": "default",
+      "wall": ["silhouette"],
+      "sky": ["star"],
+      "obstacles": []
     },
     "music": { "song": "weWishYou", "instrument": "clarinet" }
 },
@@ -135,7 +155,11 @@
       "background": "#3a2418",
       "ground": "#5e3b27",
       "grid": "#d79a5c",
-      "gridFade": "#8a5a3a"
+      "gridFade": "#8a5a3a",
+      "floor": "default",
+      "wall": ["silhouette"],
+      "sky": ["star"],
+      "obstacles": []
     },
     "music": { "song": "christmasTree", "instrument": "guitar" }
   },
@@ -157,8 +181,38 @@
       "background": "#b8d7e8",
       "ground": "#e9f4f8",
       "grid": "#d6ebf4",
-      "gridFade": "#e9f4f8"
+      "gridFade": "#e9f4f8",
+      "floor": "default",
+      "wall": ["tree"],
+      "sky": ["star"],
+      "obstacles": []
     },
     "music": { "song": "christmasTree", "instrument": "celesta" }
+  },
+  {
+    "id": 8,
+    "fieldShape": "circle",
+    "name": "Assiette de biscuits",
+    "intro": "Les biscuits de Noël tombent du ciel ! Attrape-les dans ton assiette.",
+    "durationSeconds": 45,
+    "spawnInterval": 0.85,
+    "basket": {
+      "style": "plate",
+      "color": "#fff5e3",
+      "trimColor": "#c74843"
+    },
+    "objects": ["cookie"],
+    "melodyLanes": [-4, -2, 0, 2, 4, 1, -2],
+    "scenery": {
+      "background": "#402c36",
+      "ground": "#72504a",
+      "grid": "#e6b38d",
+      "gridFade": "#987266",
+      "floor": "default",
+      "wall": ["silhouette"],
+      "sky": ["star"],
+      "obstacles": []
+    },
+    "music": { "song": "weWishYou", "instrument": "guitar" }
   }
 ]

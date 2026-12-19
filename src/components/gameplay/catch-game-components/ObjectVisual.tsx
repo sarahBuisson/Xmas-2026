@@ -2,17 +2,20 @@ import type { ReactNode } from 'react'
 import type { FallingObjectKind } from './levelTypes'
 import { ObjectMaterial } from './ObjectMaterial'
 import { DROPLET_RADIUS, LIQUID_COLOR } from './liquid'
+import { CookieVisual } from './CookieVisual'
 
 export interface ObjectVisualProps {
   kind: FallingObjectKind
   color: string
   silhouette?: boolean
+  variant?: number
 }
 
 export function ObjectVisual({
   kind,
   color,
   silhouette = false,
+  variant = 0,
 }: ObjectVisualProps): ReactNode {
   if (kind === 'snowball') {
     return (
@@ -184,12 +187,7 @@ export function ObjectVisual({
   }
 
   if (kind === 'cookie') {
-    return (
-      <mesh>
-        <cylinderGeometry args={[0.24, 0.24, 0.08, 20]} />
-        <ObjectMaterial color="#c68a4a" silhouette={silhouette} />
-      </mesh>
-    )
+    return <CookieVisual variant={variant} silhouette={silhouette} />
   }
 
   if (kind === 'tomato') {

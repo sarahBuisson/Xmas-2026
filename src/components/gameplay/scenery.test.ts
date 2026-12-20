@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { LEVELS } from '../../config/levels'
 import { BASKET_RADIUS, createGameState, FIELD_HALF_SIZE, stepGame } from './catch-game-components/gameSimulation'
 import { createObstacles, createSkyLayout, createWallLayout } from './catch-game-components/sceneryLayout'
+import { SVG_SCENERY_KINDS } from './catch-game-components/svgSceneryAtlas'
 
 describe('level scenery', () => {
   it('configures walls and skies on every level and the requested themed scenery', () => {
@@ -13,8 +14,23 @@ describe('level scenery', () => {
       floor: 'tablecloth', wall: ['silhouette'], obstacles: ['champagneGlass'],
     })
     expect(LEVELS.find((level) => level.basket.style === 'sleigh')?.scenery).toMatchObject({
-      floor: 'snow', wall: ['tree', 'house'], sky: ['star', 'moon'],
+      floor: 'snow',
+      wall: ['tree', 'house', 'svgHouse', 'svgSantaHouse', 'svgTree', 'svgChristmasTree'],
+      sky: ['svgStar', 'svgMoon', 'svgCloud'],
     })
+  })
+
+  it('accepts and places every SVG illustration in walls and skies', () => {
+    for (const kind of SVG_SCENERY_KINDS) {
+      expect(createWallLayout([kind]).every((item) => item.kind === kind)).toBe(true)
+      const sky = createSkyLayout([kind])
+      expect(sky.length).toBeGreaterThan(0)
+      expect(sky.every((item) => item.kind === kind && item.y > 0)).toBe(true)
+      for (const item of sky) expect(Math.hypot(item.x, item.y, item.z)).toBeCloseTo(65)
+    }
+    const configured = LEVELS.flatMap((level) => [...level.scenery.wall, ...level.scenery.sky])
+    for (const kind of SVG_SCENERY_KINDS) expect(configured).toContain(kind)
+    expect(createSkyLayout(['svgMoon', 'svgMoon'])).toHaveLength(1)
   })
 
   it('places walls on two rings facing the center and the sky on a hemisphere', () => {

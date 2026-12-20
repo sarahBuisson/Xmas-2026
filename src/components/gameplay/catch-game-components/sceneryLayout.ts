@@ -1,4 +1,5 @@
 import { BASKET_RADIUS, FIELD_HALF_SIZE } from './gameSimulation'
+import { isSvgSceneryKind } from './svgSceneryAtlas'
 import type { ObstacleKind, SkyObjectKind, WallObjectKind } from './levelTypes'
 
 export interface ObstaclePlacement {
@@ -50,7 +51,18 @@ export function createSkyLayout(kinds: SkyObjectKind[]) {
       return { kind: 'star' as const, x: 65 * horizontal * Math.cos(angle), y: 65 * height, z: 65 * horizontal * Math.sin(angle) }
     })
     : []
-  return kinds.includes('moon')
+  const traditional = kinds.includes('moon')
     ? [...stars, { kind: 'moon' as const, x: -30, y: 40, z: -Math.sqrt(65 ** 2 - 30 ** 2 - 40 ** 2) }]
     : stars
+  const svgKinds = [...new Set(kinds.filter(isSvgSceneryKind))]
+  const illustrations = svgKinds.flatMap((kind, kindIndex) => {
+    const count = kind === 'svgMoon' ? 1 : kind === 'svgStar' ? 24 : 8
+    return Array.from({ length: count }, (_, index) => {
+      const height = count === 1 ? 0.62 : 0.25 + 0.6 * (index + 0.5) / count
+      const angle = (index + kindIndex / Math.max(1, svgKinds.length)) * Math.PI * (3 - Math.sqrt(5))
+      const horizontal = Math.sqrt(1 - height * height)
+      return { kind, x: 65 * horizontal * Math.cos(angle), y: 65 * height, z: 65 * horizontal * Math.sin(angle) }
+    })
+  })
+  return [...traditional, ...illustrations]
 }

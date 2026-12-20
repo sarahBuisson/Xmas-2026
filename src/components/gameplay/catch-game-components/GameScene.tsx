@@ -7,7 +7,8 @@ import {
   RigidBody,
 } from '@react-three/rapier'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Group, Mesh, Quaternion, Vector3 } from 'three'
+import { Group, Mesh, Plane, Quaternion, Raycaster, Spherical, Vector2, Vector3 } from 'three'
+import { useThree } from '@react-three/fiber'
 import { BasketColliders } from './BasketColliders'
 import { BasketDecoration } from './BasketDecoration'
 import { BasketLiquid } from './BasketLiquid'
@@ -39,6 +40,7 @@ import {
   FIELD_HALF_SIZE,
   MAX_GROUND_OBJECTS,
   OBJECT_RADIUS,
+  BASKET_SPEED,
   getWarningScale,
   GROUND_Y,
   isOutsideField,
@@ -50,6 +52,8 @@ import type { IntersectionEnterPayload, RapierRigidBody } from '@react-three/rap
 
 const SHADOW_FLATNESS = 0.01
 
+export type GameControlMode = 'keyboard' | 'mouse' | 'mobile'
+
 function isTypingTarget(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && ['BUTTON', 'INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
 }
@@ -59,6 +63,7 @@ interface GameSceneProps {
   active: boolean
   finale: boolean
   debug: boolean
+  controlMode: GameControlMode
   onScore: (note: number) => void
   onToggleDebug: () => void
   onLevelComplete: () => void
@@ -71,6 +76,7 @@ export function GameScene({
   active,
   finale,
   debug,
+  controlMode,
   onScore,
   onToggleDebug,
   onLevelComplete,
@@ -80,6 +86,13 @@ export function GameScene({
   const game = useRef(createGameState())
   const hingeMotion = useBasketHingeMotion(game)
   const keys = useRef(new Set<string>())
+  const mouseTarget = useRef(new Vector3())
+  const hasMouseTarget = useRef(false)
+  const pointerIsOverCanvas = useRef(false)
+  const pointer = useRef(new Vector2())
+  const raycaster = useRef(new Raycaster())
+  const cameraOrbit = useRef(new Spherical())
+  const groundPlane = useRef(new Plane(new Vector3(0, 1, 0), -GROUND_Y))
   const basket = useRef<RapierRigidBody>(null)
   const objectBodies = useRef(new Map<number, RapierRigidBody>())
   const shadowGroups = useRef(new Map<number, Group>())
@@ -106,6 +119,7 @@ export function GameScene({
       ? (fieldShape === 'circle' ? Math.hypot(OVEN_DOOR_OUTER_EDGE, BASKET_RADIUS) : OVEN_DOOR_OUTER_EDGE)
       : BASKET_RADIUS
   const snowballRadius = getSnowballRadius(snowballsCaught)
+  const { camera, gl } = useThree()
 
   const consumeSnowMarks = useCallback(() => snowMarks.current.splice(0), [])
 
@@ -145,6 +159,8 @@ export function GameScene({
         return
       }
 
+      if (controlMode === 'mobile') return
+
       const key = event.key.toLowerCase()
       if (!supported.has(key) || event.altKey || event.ctrlKey || event.metaKey) return
       if (event.target instanceof HTMLElement && ['BUTTON', 'INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return
@@ -164,7 +180,46 @@ export function GameScene({
       window.removeEventListener('blur', clearKeys)
       clearKeys()
     }
-  }, [onToggleDebug, clearGroundObjects])
+  }, [controlMode, onToggleDebug, clearGroundObjects])
+
+  useEffect(() => {
+    const canvas = gl.domElement
+    const updatePointer = (event: PointerEvent) => {
+      const bounds = canvas.getBoundingClientRect()
+      if (bounds.width === 0 || bounds.height === 0) return false
+      pointer.current.set(
+        ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
+        -((event.clientY - bounds.top) / bounds.height) * 2 + 1,
+      )
+      return true
+    }
+    const onPointerMove = (event: PointerEvent) => {
+      if (controlMode !== 'mouse' || !updatePointer(event)) return
+      pointerIsOverCanvas.current = true
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      if (controlMode !== 'mobile' || !updatePointer(event)) return
+      raycaster.current.setFromCamera(pointer.current, camera)
+      hasMouseTarget.current = raycaster.current.ray.intersectPlane(groundPlane.current, mouseTarget.current) !== null
+    }
+    const clearPointerTarget = () => {
+      pointerIsOverCanvas.current = false
+      hasMouseTarget.current = false
+    }
+    const onPointerLeave = () => {
+      if (controlMode === 'mouse') clearPointerTarget()
+    }
+
+    canvas.addEventListener('pointermove', onPointerMove)
+    canvas.addEventListener('pointerdown', onPointerDown)
+    canvas.addEventListener('pointerleave', onPointerLeave)
+    clearPointerTarget()
+    return () => {
+      canvas.removeEventListener('pointermove', onPointerMove)
+      canvas.removeEventListener('pointerdown', onPointerDown)
+      canvas.removeEventListener('pointerleave', onPointerLeave)
+    }
+  }, [camera, controlMode, gl])
 
   const handleBasketIntersection = useCallback(({ other }: IntersectionEnterPayload) => {
     if (!active || !other.rigidBody) return
@@ -238,13 +293,48 @@ export function GameScene({
     forward.current.y = 0
     forward.current.normalize()
 
+    let movement = { x: 0, z: 0 }
+    if (controlMode === 'keyboard') {
+      movement = {
+        x: forward.current.x * vertical - forward.current.z * horizontal,
+        z: forward.current.z * vertical + forward.current.x * horizontal,
+      }
+    } else if (controlMode === 'mouse') {
+      const orbit = cameraOrbit.current.setFromVector3(camera.position)
+      orbit.theta -= horizontal * delta * 1.5
+      orbit.phi = Math.max(0.2, Math.min(Math.PI / 2.1, orbit.phi - vertical * delta * 1.2))
+      camera.position.setFromSpherical(orbit)
+      camera.lookAt(0, 0, 0)
+
+      if (pointerIsOverCanvas.current) {
+        raycaster.current.setFromCamera(pointer.current, camera)
+        hasMouseTarget.current = raycaster.current.ray.intersectPlane(groundPlane.current, mouseTarget.current) !== null
+      }
+
+      if (hasMouseTarget.current) {
+        const target = mouseTarget.current
+        const x = target.x - game.current.basket.x
+        const z = target.z - game.current.basket.z
+        const distance = Math.hypot(x, z)
+        if (distance > BASKET_SPEED * delta) {
+          movement = { x: x / distance, z: z / distance }
+        }
+      }
+    } else if (hasMouseTarget.current) {
+      const x = mouseTarget.current.x - game.current.basket.x
+      const z = mouseTarget.current.z - game.current.basket.z
+      const distance = Math.hypot(x, z)
+      if (distance > BASKET_SPEED * delta) {
+        movement = { x: x / distance, z: z / distance }
+      } else {
+        hasMouseTarget.current = false
+      }
+    }
+
     const result = stepGame(
       game.current,
       delta,
-      {
-        x: forward.current.x * vertical - forward.current.z * horizontal,
-        z: forward.current.z * vertical + forward.current.x * horizontal,
-      },
+      movement,
       Math.random,
       level.spawnInterval,
       level.objects,
@@ -396,7 +486,17 @@ export function GameScene({
       {objects.filter((object) => !object.grounded && !object.caught).map((object) => (
         <ShadowProjection key={`shadow-${object.id}`} object={object} onGroupRef={registerShadowGroup} />
       ))}
-      <OrbitControls target={[0, 0, 0]} enablePan={false} minDistance={8} maxDistance={25} minPolarAngle={0.2} maxPolarAngle={Math.PI / 2.1} />
+      <OrbitControls
+        target={[0, 0, 0]}
+        enablePan={false}
+        enableRotate={controlMode === 'keyboard'}
+        autoRotate
+        autoRotateSpeed={0.25}
+        minDistance={8}
+        maxDistance={25}
+        minPolarAngle={0.2}
+        maxPolarAngle={Math.PI / 2.1}
+      />
       {pickupBurst && <PickupBurst key={pickupBurst.id} burst={pickupBurst} />}
       {finale && <FinaleRain level={level} />}
       <EffectComposer autoClear={false}>

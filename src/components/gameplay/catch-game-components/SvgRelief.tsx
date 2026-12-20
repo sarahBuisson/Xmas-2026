@@ -71,7 +71,7 @@ function getModel(
     const geometry = new ExtrudeGeometry(shapes, {
       depth,
       bevelEnabled: false,
-      curveSegments: 6,
+      curveSegments: 12,
     })
     geometry.computeBoundingBox()
     if (geometry.boundingBox) bounds.union(geometry.boundingBox)

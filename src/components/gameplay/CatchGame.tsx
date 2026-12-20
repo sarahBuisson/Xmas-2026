@@ -2,7 +2,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
-import { GameScene } from './catch-game-components/GameScene'
+import { GameScene, type GameControlMode } from './catch-game-components/GameScene'
 import { LEVELS } from '@config/levels.ts'
 import { startLevelMusic } from '@services/game/levelMusic.ts'
 import type { LevelMusicPlayer } from '@services/game/levelMusic.ts'
@@ -38,6 +38,7 @@ export function CatchGame() {
   const [timeLeft, setTimeLeft] = useState(level.durationSeconds)
   const [isStarting, setIsStarting] = useState(false)
   const [musicError, setMusicError] = useState('')
+  const [controlMode, setControlMode] = useState<GameControlMode>('keyboard')
   const navigate = useNavigate()
   const musicPlayer = useRef<LevelMusicPlayer | null>(null)
   const comboRef = useRef(0)
@@ -158,6 +159,7 @@ export function CatchGame() {
               active={phase === 'playing'}
               finale={phase === 'finale'}
               debug={debug}
+              controlMode={controlMode}
               onScore={handleScore}
               onToggleDebug={toggleDebug}
               onLevelComplete={finishLevel}
@@ -176,7 +178,15 @@ export function CatchGame() {
               Combo x{combo} · multiplicateur x{Math.floor(combo / 5) + 1}
             </p>
           )}
-          <p>Flèches ou ZQSD : déplacer · F3 ou X : collisions · Souris : tourner la vue</p>
+          <p>
+            {controlMode === 'keyboard'
+              ? 'Flèches ou ZQSD : déplacer le panier · Souris : tourner la vue'
+              : controlMode === 'mouse'
+                ? 'Souris : déplacer le panier · Flèches ou ZQSD : orienter la caméra'
+                : 'Clique ou touche l’écran : le panier se déplace à cet endroit'}
+            {' · F3 ou X : collisions'}
+          </p>
+          <ControlModePicker value={controlMode} onChange={setControlMode} />
           {debug && (
             <div className="debug-controls">
               <p>FPS : {fps}</p>
@@ -204,6 +214,7 @@ export function CatchGame() {
                 <p className="level-eyebrow">Niveau {level.id} / {LEVELS.length}</p>
                 <h1>{level.name}</h1>
                 <p>{level.intro}</p>
+                <ControlModePicker value={controlMode} onChange={setControlMode} />
                 <button type="button" onClick={() => void startLevel()} disabled={isStarting}>
                   {isStarting ? 'Préparation…' : 'Commencer le niveau'}
                 </button>
@@ -239,6 +250,28 @@ export function CatchGame() {
         </div>
       )}
     </main>
+  )
+}
+
+function ControlModePicker({
+  value,
+  onChange,
+}: {
+  value: GameControlMode
+  onChange: (mode: GameControlMode) => void
+}) {
+  return (
+    <div className="game-control-switch" role="group" aria-label="Mode de contrôle">
+      <button type="button" aria-pressed={value === 'keyboard'} onClick={() => onChange('keyboard')}>
+        Panier au clavier
+      </button>
+      <button type="button" aria-pressed={value === 'mouse'} onClick={() => onChange('mouse')}>
+        Panier à la souris
+      </button>
+      <button type="button" aria-pressed={value === 'mobile'} onClick={() => onChange('mobile')}>
+        Mode mobile
+      </button>
+    </div>
   )
 }
 

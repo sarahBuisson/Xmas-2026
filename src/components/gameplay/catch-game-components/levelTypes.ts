@@ -28,8 +28,8 @@ export interface SpawnBurst {
   max: number
 }
 
-export type WallObjectKind = 'silhouette' | 'tree' | 'house'
-export type SkyObjectKind = 'star' | 'moon'
+export type WallObjectKind = 'silhouette' | 'tree' | 'house' | import('./svgSceneryAtlas').SvgSceneryKind
+export type SkyObjectKind = 'star' | 'moon' | import('./svgSceneryAtlas').SvgSceneryKind
 export type ObstacleKind = 'champagneGlass'
 export type GroundStyle = 'default' | 'tablecloth' | 'snow'
 

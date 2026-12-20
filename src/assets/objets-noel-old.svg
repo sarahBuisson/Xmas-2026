@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+  <title>Objets de Noël et de maison</title>
+
+  <g id="etoile" transform="translate(75 60)">
+    <path d="M125 14 L155 96 L242 98 L173 151 L198 235 L125 185 L52 235 L77 151 L8 98 L95 96 Z"
+      fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+  </g>
+
+  <g id="lune" transform="translate(475 60)">
+    <path d="M154 24 C99 28 57 73 57 128 C57 190 107 239 168 239 C196 239 221 229 240 211 C175 216 122 165 122 103 C122 73 134 45 154 24 Z"
+      fill="#FFFFFF"/>
+  </g>
+
+  <g id="nuage" transform="translate(875 60)">
+    <path d="M51 194 C27 194 12 178 12 157 C12 135 28 119 50 118 C53 85 77 63 108 63 C132 63 151 75 161 95 C168 91 177 89 186 89 C214 89 234 110 234 137 C249 142 257 153 257 167 C257 183 244 194 226 194 Z"
+      fill="#F7FAFC"/>
+  </g>
+
+  <g id="maison" transform="translate(75 460)">
+    <path d="M48 109 L48 232 L206 232 L206 109 L127 44 Z"
+      fill="#E8C495"/>
+    <path d="M26 112 L127 29 L228 112 L214 126 L127 55 L40 126 Z"
+      fill="#A85B4A"/>
+    <path d="M108 232 V169 Q127 151 146 169 V232 Z"
+      fill="#986746"/>
+    <circle cx="136" cy="199" r="3" fill="#F4D783"/>
+    <rect x="61" y="130" width="32" height="32" rx="2" fill="#BCE3E9"/>
+    <rect x="161" y="130" width="32" height="32" rx="2" fill="#BCE3E9"/>
+    <path d="M77 130 V162 M61 146 H93 M177 130 V162 M161 146 H193"
+      fill="none" stroke="#805D4C" stroke-width="4"/>
+  </g>
+
+  <g id="maison-pere-noel" transform="translate(475 460)">
+    <path d="M50 110 L50 232 L207 232 L207 110 L128 48 Z"
+      fill="#B94E47"/>
+    <path d="M174 70 V31 H200 V90 Z" fill="#A94B42"/>
+    <path d="M165 31 Q183 19 209 29 L209 39 H165 Z" fill="#F5FAF8"/>
+    <path d="M25 111 L128 26 L231 111 L219 128 L128 55 L37 128 Z"
+      fill="#733D3B"/>
+    <path d="M25 111 L128 26 L231 111 L219 128 L199 118 L187 121 L168 105 L155 106 L128 75 L102 106 L89 105 L69 121 L57 118 L37 128 Z"
+      fill="#F5FAF8"/>
+    <path d="M108 232 V167 Q128 145 148 167 V232 Z"
+      fill="#588068"/>
+    <circle cx="138" cy="197" r="3" fill="#F6D779"/>
+    <rect x="63" y="141" width="30" height="34" rx="2" fill="#F6D779"/>
+    <rect x="165" y="141" width="30" height="34" rx="2" fill="#F6D779"/>
+    <path d="M78 141 V175 M63 158 H93 M180 141 V175 M165 158 H195"
+      fill="none" stroke="#733D3B" stroke-width="4"/>
+    <circle cx="128" cy="122" r="13" fill="none" stroke="#4F8059" stroke-width="7"/>
+    <path d="M122 134 L128 128 L134 134 L131 139 L128 135 L125 139 Z" fill="#F3C65F"/>
+  </g>
+
+  <g id="sapin" transform="translate(875 460)">
+    <rect x="108" y="196" width="38" height="39" rx="3" fill="#916448"/>
+    <path d="M127 18 L70 102 H93 L52 160 H79 L31 211 H223 L175 160 H202 L161 102 H184 Z"
+      fill="#4D8060"/>
+  </g>
+
+  <g id="sapin-noel" transform="translate(75 860)">
+    <rect x="108" y="196" width="38" height="39" rx="3" fill="#916448"/>
+    <path d="M127 31 L70 107 H93 L52 164 H79 L31 214 H223 L175 164 H202 L161 107 H184 Z"
+      fill="#397A55"/>
+    <path d="M127 4 L133 18 L148 19 L136 29 L140 44 L127 36 L114 44 L118 29 L106 19 L121 18 Z"
+      fill="#F1C55F"/>
+    <path d="M86 109 Q127 137 168 109 M65 165 Q127 198 189 165"
+      fill="none" stroke="#F0C96A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="106" cy="91" r="7" fill="#E77869"/>
+    <circle cx="148" cy="97" r="7" fill="#EED171"/>
+    <circle cx="89" cy="149" r="7" fill="#EED171"/>
+    <circle cx="128" cy="154" r="7" fill="#E77869"/>
+    <circle cx="164" cy="147" r="7" fill="#A9DCE2"/>
+    <circle cx="74" cy="193" r="7" fill="#A9DCE2"/>
+    <circle cx="119" cy="193" r="7" fill="#EED171"/>
+    <circle cx="171" cy="193" r="7" fill="#E77869"/>
+  </g>
+
+  <g id="placard" transform="translate(475 860)">
+    <rect x="48" y="37" width="158" height="185" rx="5" fill="#C79567"/>
+    <path d="M39 37 H215 V22 H39 Z M41 222 H213 V235 H41 Z"
+      fill="#A77452"/>
+    <rect x="61" y="53" width="55" height="154" rx="3" fill="#D9AB7D"/>
+    <rect x="138" y="53" width="55" height="154" rx="3" fill="#D9AB7D"/>
+    <circle cx="105" cy="131" r="4" fill="#79533F"/>
+    <circle cx="149" cy="131" r="4" fill="#79533F"/>
+    <path d="M58 235 V243 M196 235 V243" fill="none" stroke="#79533F" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g id="fenetre" transform="translate(875 860)">
+    <rect x="38" y="25" width="178" height="202" rx="4" fill="#E9D1A8"/>
+    <rect x="53" y="40" width="148" height="172" fill="#B9DCE6"/>
+    <path d="M127 40 V212 M53 126 H201" fill="none" stroke="#805D4C" stroke-width="8"/>
+    <path d="M25 228 H229 V241 H25 Z" fill="#C9976F"/>
+    <path d="M67 71 L95 49 M158 166 L183 146" fill="none" stroke="#F3FAFA" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g id="silhouette" transform="translate(75 1260)">
+    <circle cx="127" cy="51" r="30" fill="#242031"/>
+    <path d="M92 89 Q127 77 162 89 L179 151 L164 158 L153 125 L158 174 L169 235 H137 L127 184 L117 235 H85 L96 174 L101 125 L90 158 L75 151 Z"
+      fill="#242031"/>
+  </g>
+
+  <g id="table" transform="translate(475 1260)">
+    <path d="M52 105 H75 L68 227 H51 Z M179 105 H202 L203 227 H186 Z" fill="#876044"/>
+    <rect x="30" y="89" width="194" height="22" rx="4" fill="#A87955"/>
+    <path d="M39 89 L56 76 H198 L215 89 Z" fill="#C4956B"/>
+  </g>
+
+  <g id="fauteuil" transform="translate(875 1260)">
+    <path d="M62 192 H81 L76 234 H58 Z M173 192 H192 L196 234 H178 Z" fill="#79533F"/>
+    <rect x="57" y="38" width="140" height="143" rx="30" fill="#A74E4C"/>
+    <rect x="70" y="53" width="114" height="108" rx="22" fill="#C76C64"/>
+    <path d="M39 119 Q39 100 58 100 Q77 100 77 119 V162 H177 V119 Q177 100 196 100 Q215 100 215 119 V183 Q215 201 197 201 H57 Q39 201 39 183 Z"
+      fill="#AF5651"/>
+    <rect x="77" y="157" width="100" height="27" rx="9" fill="#D27D6F"/>
+  </g>
+</svg>

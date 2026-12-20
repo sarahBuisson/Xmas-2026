@@ -1,6 +1,7 @@
 import rawLevels from './levels.json'
 import { CHRISTMAS_MUSIC } from './christmasMusic'
 import { isInstrumentName } from './instruments'
+import { SVG_SCENERY_KINDS } from '../components/gameplay/catch-game-components/svgSceneryAtlas'
 import type { InstrumentName } from './instruments'
 import type { LevelDefinition } from './levelTypes'
 
@@ -70,8 +71,8 @@ function isLevelDefinition(value: unknown): value is RawLevelDefinition {
     isRecord(value.scenery) &&
     typeof value.scenery.floor === 'string' &&
     ['default', 'tablecloth', 'snow'].includes(value.scenery.floor) &&
-    isKindArray(value.scenery.wall, ['silhouette', 'tree', 'house']) &&
-    isKindArray(value.scenery.sky, ['star', 'moon']) &&
+    isKindArray(value.scenery.wall, ['silhouette', 'tree', 'house', ...SVG_SCENERY_KINDS]) &&
+    isKindArray(value.scenery.sky, ['star', 'moon', ...SVG_SCENERY_KINDS]) &&
     isKindArray(value.scenery.obstacles, ['champagneGlass']) &&
     isRecord(value.music) &&
     typeof value.music.song === 'string' &&

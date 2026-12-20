@@ -150,8 +150,12 @@
 }
 
 .game-canvas {
-  width: 100%;
-  height: 100svh;
+  width: 90%;
+  height: 90svh;
+}
+
+.game-canvas canvas {
+  touch-action: none;
 }
 
 .game-hud {
@@ -176,6 +180,28 @@
 .game-hud p {
   margin: 6px 0 0;
   font-size: 0.875rem;
+}
+
+.game-control-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.game-control-switch button {
+  pointer-events: auto;
+  border: 1px solid rgba(220, 230, 255, 0.28);
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: #111a30;
+  color: inherit;
+  cursor: pointer;
+}
+
+.game-control-switch button[aria-pressed="true"] {
+  border-color: #f2c14e;
+  background: #28385f;
 }
 
 .game-hud .combo-feedback {
@@ -276,11 +302,13 @@
   font-size: 0.875rem;
 }
 
-.screen-shake-odd {
+.screen-shake-odd .game-canvas,
+.screen-shake-odd .game-hud {
   animation: screenShakeOdd 180ms ease-out;
 }
 
-.screen-shake-even {
+.screen-shake-even .game-canvas,
+.screen-shake-even .game-hud {
   animation: screenShakeEven 180ms ease-out;
 }
 

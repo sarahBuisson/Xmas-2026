@@ -1,11 +1,15 @@
 import { CylinderCollider, RigidBody } from '@react-three/rapier'
 import { useMemo } from 'react'
+import { Object3D } from 'three'
 import { ChampagneGlassDecoration } from './ChampagneGlassDecoration'
+import { SvgScenery } from './SvgScenery'
+import { isSvgSceneryKind } from './svgSceneryAtlas'
 import { FIELD_HALF_SIZE, GROUND_Y } from './gameSimulation'
 import { createSkyLayout, createWallLayout } from './sceneryLayout'
 import type { ObstaclePlacement } from './sceneryLayout'
 import type { LevelDefinition, WallObjectKind } from './levelTypes'
 import type { FieldShape } from './gameSimulation'
+import type { SvgSceneryKind } from './svgSceneryAtlas'
 
 export function LevelScenery({ scenery, obstacles }: {
   scenery: LevelDefinition['scenery']
@@ -21,7 +25,9 @@ export function LevelScenery({ scenery, obstacles }: {
           <WallObject kind={item.kind} />
         </group>
       ))}
-      {sky.map((item, index) => (
+      {sky.map((item, index) => isSvgSceneryKind(item.kind) ? (
+        <SkyIllustration key={index} kind={item.kind} x={item.x} y={item.y} z={item.z} />
+      ) : (
         <mesh key={index} position={[item.x, GROUND_Y + item.y, item.z]}>
           {item.kind === 'moon' ? <sphereGeometry args={[3, 24, 16]} /> : <octahedronGeometry args={[0.55, 0]} />}
           <meshBasicMaterial color={item.kind === 'moon' ? '#fff2bd' : '#fff8df'} />
@@ -39,7 +45,25 @@ export function LevelScenery({ scenery, obstacles }: {
   )
 }
 
+function SkyIllustration({ kind, x, y, z }: { kind: SvgSceneryKind; x: number; y: number; z: number }) {
+  const rotation = useMemo(() => {
+    const object = new Object3D()
+    object.position.set(x, y, z)
+    object.lookAt(0, 0, 0)
+    return object.rotation
+  }, [x, y, z])
+  const size = kind === 'svgStar' ? 2.5 : kind === 'svgMoon' ? 9 : 8
+  return (
+    <group position={[x, GROUND_Y + y, z]} rotation={rotation}>
+      <SvgScenery kind={kind} size={size} />
+    </group>
+  )
+}
+
 function WallObject({ kind }: { kind: WallObjectKind }) {
+  if (isSvgSceneryKind(kind)) {
+    return <group position={[0, 2, 0]}><SvgScenery kind={kind} size={4} /></group>
+  }
   if (kind === 'tree') {
     return (
       <group>

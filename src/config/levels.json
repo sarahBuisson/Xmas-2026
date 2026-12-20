@@ -24,7 +24,7 @@
       "gridFade": "#2f6277",
       "floor": "default",
       "wall": ["silhouette"],
-      "sky": ["star"],
+      "sky": ["svgStar", "svgCloud"],
       "obstacles": []
     },
     "music": { "song": "silentNight", "instrument": "flute" }
@@ -79,8 +79,8 @@
       "grid": "#5e7aa3",
       "gridFade": "#344760",
       "floor": "default",
-      "wall": ["silhouette"],
-      "sky": ["star"],
+      "wall": ["silhouette", "svgSantaHouse", "svgWindow"],
+      "sky": ["svgStar"],
       "obstacles": []
     },
     "music": { "song": "jingleBells", "instrument": "musicBox" }
@@ -105,8 +105,8 @@
       "grid": "#77aa88",
       "gridFade": "#365e50",
       "floor": "snow",
-      "wall": ["tree", "house"],
-      "sky": ["star", "moon"],
+      "wall": ["tree", "house", "svgHouse", "svgSantaHouse", "svgTree", "svgChristmasTree"],
+      "sky": ["svgStar", "svgMoon", "svgCloud"],
       "obstacles": []
     },
     "music": { "song": "jingleBells", "instrument": "trumpet" }
@@ -131,7 +131,7 @@
       "grid": "#bd7a9a",
       "gridFade": "#754d68",
       "floor": "default",
-      "wall": ["silhouette"],
+      "wall": ["silhouette", "svgChristmasTree", "svgWindow", "svgSilhouette", "svgArmchair", "svgFireplace"],
       "sky": ["star"],
       "obstacles": []
     },
@@ -157,7 +157,7 @@
       "grid": "#d79a5c",
       "gridFade": "#8a5a3a",
       "floor": "default",
-      "wall": ["silhouette"],
+      "wall": ["silhouette", "svgCupboard", "svgWindow", "svgTable"],
       "sky": ["star"],
       "obstacles": []
     },
@@ -183,8 +183,8 @@
       "grid": "#d6ebf4",
       "gridFade": "#e9f4f8",
       "floor": "default",
-      "wall": ["tree"],
-      "sky": ["star"],
+      "wall": ["tree", "svgTree", "svgChristmasTree"],
+      "sky": ["star", "svgCloud"],
       "obstacles": []
     },
     "music": { "song": "christmasTree", "instrument": "celesta" }

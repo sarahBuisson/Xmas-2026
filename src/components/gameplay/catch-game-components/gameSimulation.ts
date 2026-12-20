@@ -18,7 +18,7 @@ export function isOutsideField(x: number, z: number, shape: FieldShape, margin =
     : Math.abs(x) > limit || Math.abs(z) > limit
 }
 
-const SPEED = 8
+export const BASKET_SPEED = 8
 const SPAWN_INTERVAL = 1
 const COLORS = ['#ffcc4d', '#ff6584', '#78dbff', '#a88bff', '#79e2a2']
 
@@ -100,8 +100,8 @@ export function stepGame(
   const startZ = state.basket.z
   const length = Math.hypot(movement.x, movement.z)
   if (length > 0) {
-    state.basket.x += movement.x / length * SPEED * delta
-    state.basket.z += movement.z / length * SPEED * delta
+    state.basket.x += movement.x / length * BASKET_SPEED * delta
+    state.basket.z += movement.z / length * BASKET_SPEED * delta
   }
   const basketLimit = FIELD_HALF_SIZE - basketRadius
   if (fieldShape === 'circle') {

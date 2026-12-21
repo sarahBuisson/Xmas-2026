@@ -24,6 +24,8 @@ import { resetObjectDamping, startGroundRoll } from './groundRoll'
 import { PhysicsObject } from './PhysicsObject'
 import { ShadowProjection } from './ShadowProjection'
 import { ObjectVisual } from './ObjectVisual'
+import { PickupFlash } from './PickupFlash'
+import type { PickupFlashData } from './PickupFlash'
 import { SnowballBasket } from './SnowballBasket'
 import { SnowFloor } from './SnowFloor'
 import { LevelScenery, ThemedFloor } from './LevelScenery'
@@ -110,6 +112,7 @@ export function GameScene({
   const [snowballsCaught, setSnowballsCaught] = useState(0)
   const [shadowSelection, setShadowSelection] = useState<Mesh[]>([])
   const [pickupBurst, setPickupBurst] = useState<{ id: number; color: string; position: Vector3 } | null>(null)
+  const [pickupFlashes, setPickupFlashes] = useState<PickupFlashData[]>([])
   const isSnowLevel = level.basket.style === 'snowball'
   const obstacles = useMemo(() => createObstacles(level.scenery.obstacles, Math.random), [level.scenery.obstacles])
   const fieldShape = level.fieldShape
@@ -122,6 +125,9 @@ export function GameScene({
   const { camera, gl } = useThree()
 
   const consumeSnowMarks = useCallback(() => snowMarks.current.splice(0), [])
+  const removePickupFlash = useCallback((id: number) => {
+    setPickupFlashes((flashes) => flashes.filter((flash) => flash.id !== id))
+  }, [])
 
   const registerObjectBody = useCallback((id: number, body: RapierRigidBody | null) => {
     if (body) objectBodies.current.set(id, body)
@@ -257,8 +263,16 @@ export function GameScene({
         }
         game.current.objects = game.current.objects.filter((entry) => entry.id !== id)
       }
+      const pickupId = pickupSequence.current++
+      const rotation = other.rigidBody.rotation()
+      setPickupFlashes((flashes) => [...flashes, {
+        id: pickupId,
+        object,
+        position: new Vector3(position.x, position.y, position.z),
+        rotation: new Quaternion(rotation.x, rotation.y, rotation.z, rotation.w),
+      }])
       setPickupBurst({
-        id: pickupSequence.current++,
+        id: pickupId,
         color: object.color,
         position: new Vector3(position.x, position.y, position.z),
       })
@@ -498,6 +512,9 @@ export function GameScene({
         maxPolarAngle={Math.PI / 2.1}
       />
       {pickupBurst && <PickupBurst key={pickupBurst.id} burst={pickupBurst} />}
+      {pickupFlashes.map((flash) => (
+        <PickupFlash key={flash.id} flash={flash} onComplete={removePickupFlash} />
+      ))}
       {finale && <FinaleRain level={level} />}
       <EffectComposer autoClear={false}>
         <Outline

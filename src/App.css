@@ -302,16 +302,6 @@
   font-size: 0.875rem;
 }
 
-.screen-shake-odd .game-canvas,
-.screen-shake-odd .game-hud {
-  animation: screenShakeOdd 180ms ease-out;
-}
-
-.screen-shake-even .game-canvas,
-.screen-shake-even .game-hud {
-  animation: screenShakeEven 180ms ease-out;
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -327,29 +317,5 @@
   }
   100% {
     transform: scale(1);
-  }
-}
-
-@keyframes screenShakeOdd {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  30% {
-    transform: translateX(-3px);
-  }
-  65% {
-    transform: translateX(2px);
-  }
-}
-
-@keyframes screenShakeEven {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  30% {
-    transform: translateX(3px);
-  }
-  65% {
-    transform: translateX(-2px);
   }
 }

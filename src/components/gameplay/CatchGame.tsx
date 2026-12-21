@@ -29,7 +29,6 @@ export function CatchGame() {
   const [debug, setDebug] = useState(false)
   const [gravity, setGravity] = useState(9.81)
   const [fps, setFps] = useState(0)
-  const [screenShake, setScreenShake] = useState(0)
   const [runId, setRunId] = useState(0)
   // The phase belongs to a level: when the URL changes level, the new level starts at its intro.
   const [phaseState, setPhaseState] = useState<{ levelId: number; phase: GamePhase }>({ levelId: level.id, phase: 'intro' })
@@ -64,7 +63,6 @@ export function CatchGame() {
     setCaughtObjects((current) => current + 1)
     setCombo(catchScore.combo)
     setHighestCombo((current) => Math.max(current, catchScore.combo))
-    setScreenShake((current) => current + 1)
     musicPlayer.current?.playNote(note)
     if (nextScore > bestScore) setBestScore(nextScore)
 
@@ -141,14 +139,10 @@ export function CatchGame() {
     navigate(getLevelRoute(LEVELS[levelIndex + 1].id))
   }
 
-  const shakeClass = screenShake > 0
-    ? ` screen-shake-${screenShake % 2 === 0 ? 'even' : 'odd'}`
-    : ''
-
   if (requestedLevelIndex === -1) return <Navigate to={getLevelRoute(LEVELS[0].id)} replace />
 
   return (
-    <main className={`app-shell is-game${shakeClass}`}>
+    <main className="app-shell is-game">
       <div className="game-canvas">
         <Canvas camera={{ position: [9, 10, 12], fov: 50 }} gl={{ antialias: true }}>
           <Physics debug={debug} gravity={[0, -gravity, 0]} maxCcdSubsteps={2}>

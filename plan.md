@@ -73,9 +73,9 @@ Selon le niveau atteint, tout change :
 - Idées :
 
 ### 9. Feedback visuel ☑
-- Particules et screen shake au ramassage
+- Particules et flash en forme de l'objet au ramassage
 - Effet visuel sur les combos
-- Éclat de particules, secousse d'écran et animation du combo au ramassage
+- Éclat de particules, halo de l'objet attrapé et animation du combo au ramassage
 - Idées :
 
 ### 10. Score ☑

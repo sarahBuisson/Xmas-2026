@@ -31,16 +31,16 @@ export function RulesOverlay({ open, keybinds, onClose }: RulesOverlayProps) {
   return (
     <div className="rules-overlay" role="dialog" aria-modal="true">
       <div className="rules-panel">
-        <h2>Regles</h2>
+        <h2>Rules</h2>
         <ul>
-          <li>Entree/Espace: valider un bouton.</li>
-          <li>Fleches ou W/S: naviguer dans le menu.</li>
-          <li>Dans le jeu : fleches ou ZQSD pour deplacer le panier, souris pour tourner la vue.</li>
-          <li>Attrapez les objets en chute pour marquer des points. Les objets rates peuvent etre pousses hors du terrain.</li>
-          <li>Echap: fermer cette fenetre.</li>
+          <li>Enter/Space: activate a button.</li>
+          <li>Arrow keys or W/S: navigate the menu.</li>
+          <li>Choose a control mode: use the keyboard to move the basket, the mouse to move it and steer the camera with the keyboard, or tap/click to send it to a spot.</li>
+          <li>Catch falling objects to score points. Missed objects can be pushed off the field.</li>
+          <li>Escape: close this window.</li>
         </ul>
         <button type="button" onClick={onClose}>
-          Fermer
+          Close
         </button>
       </div>
     </div>

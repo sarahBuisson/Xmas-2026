@@ -18,9 +18,8 @@ export function TitleScreen({ onStart }: TitleScreenProps) {
 
   return (
     <section className="title-screen" onClick={onStart}>
-      <h1>Prototype Gameplay</h1>
-      <p>Appuyez sur ENTREE, ESPACE ou cliquez pour continuer</p>
+      <h1>Gameplay Prototype</h1>
+      <p>Press ENTER, SPACE, or click to continue</p>
     </section>
   )
 }
-

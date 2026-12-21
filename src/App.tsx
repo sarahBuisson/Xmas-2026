@@ -43,8 +43,8 @@ function MenuPage() {
       <Suspense
         fallback={
           <div className="menu-loading" role="status" aria-live="polite">
-            <span className="menu-loading__title">Chargement du menu 3D...</span>
-            <span className="menu-loading__text">Preparation de la scene, des effets et des assets.</span>
+            <span className="menu-loading__title">Loading 3D menu...</span>
+            <span className="menu-loading__text">Preparing the scene, effects, and assets.</span>
           </div>
         }
       >

@@ -2,8 +2,8 @@
   {
     "id": 1,
     "fieldShape": "square",
-    "name": "Verre à remplir",
-    "intro": "Des gouttes tombent du ciel ! Remplis le verre jusqu'en haut.",
+    "name": "Fill the Glass",
+    "intro": "Drops are falling from the sky! Fill the glass to the top.",
     "durationSeconds": 40,
     "spawnInterval": 0.6,
     "basket": {
@@ -32,8 +32,8 @@
   {
     "id": 2,
     "fieldShape": "circle",
-    "name": "Coupe de champagne",
-    "intro": "Les bulles de réveillon ! Remplis la flûte jusqu'au bord sans en perdre une goutte.",
+    "name": "Champagne Flute",
+    "intro": "New Year's bubbles! Fill the flute to the brim without spilling a drop.",
     "durationSeconds": 40,
     "spawnInterval": 0.6,
     "basket": {
@@ -62,8 +62,8 @@
   {
     "id": 3,
     "fieldShape": "square",
-    "name": "Atelier des jouets",
-    "intro": "Les jouets s'envolent de l'atelier ! Attrape-les dans ton paquet cadeau.",
+    "name": "Toy Workshop",
+    "intro": "Toys are flying out of the workshop! Catch them in your gift box.",
     "durationSeconds": 45,
     "spawnInterval": 1,
     "basket": {
@@ -88,8 +88,8 @@
   {
     "id": 4,
     "fieldShape": "circle",
-    "name": "Chargement du traîneau",
-    "intro": "Le traîneau du Père Noël attend ses cadeaux. Fais le plein avant le départ !",
+    "name": "Santa's Sleigh",
+    "intro": "Santa's sleigh is waiting for its presents. Load it up before takeoff!",
     "durationSeconds": 45,
     "spawnInterval": 0.9,
     "basket": {
@@ -114,8 +114,8 @@
   {
     "id": 5,
     "fieldShape": "square",
-    "name": "Chaussette de Noël",
-    "intro": "La grande chaussette est accrochée. Remplis-la de friandises !",
+    "name": "Christmas Stocking",
+    "intro": "The big stocking is hung up. Fill it with treats!",
     "durationSeconds": 45,
     "spawnInterval": 0.8,
     "basket": {
@@ -140,8 +140,8 @@
   {
     "id": 6,
     "fieldShape": "circle",
-    "name": "Four de Noël",
-    "intro": "La cuisinière est allumée. Fais tomber le repas par les quatre trous du dessus !",
+    "name": "Christmas Oven",
+    "intro": "The oven is on. Drop the food through the four holes on top!",
     "durationSeconds": 45,
     "spawnInterval": 0.85,
     "basket": {
@@ -166,8 +166,8 @@
   {
     "id": 7,
     "fieldShape": "square",
-    "name": "Boule de neige",
-    "intro": "Attrape les boules de neige pour grossir et décore ta boule avec les accessoires !",
+    "name": "Snowball",
+    "intro": "Catch snowballs to grow bigger, then decorate your snowball with accessories!",
     "durationSeconds": 45,
     "spawnInterval": 0.7,
     "basket": {
@@ -192,8 +192,8 @@
   {
     "id": 8,
     "fieldShape": "circle",
-    "name": "Assiette de biscuits",
-    "intro": "Les biscuits de Noël tombent du ciel ! Attrape-les dans ton assiette.",
+    "name": "Cookie Plate",
+    "intro": "Christmas cookies are falling from the sky! Catch them on your plate.",
     "durationSeconds": 45,
     "spawnInterval": 0.85,
     "basket": {

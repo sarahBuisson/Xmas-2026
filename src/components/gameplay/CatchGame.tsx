@@ -84,7 +84,7 @@ export function CatchGame() {
     try {
       window.localStorage.setItem(BEST_SCORE_KEY, String(bestScore))
     } catch (error) {
-      console.warn('Impossible de sauvegarder le meilleur score.', error)
+      console.warn('Unable to save the best score.', error)
     }
   }, [bestScore])
 
@@ -96,7 +96,7 @@ export function CatchGame() {
       musicPlayer.current?.stop()
       musicPlayer.current = await startLevelMusic(level.music.instrument)
     } catch (error) {
-      setMusicError(error instanceof Error ? `Musique indisponible : ${error.message}` : 'Musique indisponible.')
+      setMusicError(error instanceof Error ? `Music unavailable: ${error.message}` : 'Music unavailable.')
     }
     setTimeLeft(level.durationSeconds)
     setLevelScore(0)
@@ -171,27 +171,27 @@ export function CatchGame() {
       </div>
       <div className="game-hud">
         <div>
-          <strong>Niveau {level.id}/{LEVELS.length} · {level.name}</strong>
-          <p>Score : {score} · Meilleur : {bestScore} · Temps : {phase === 'intro' ? level.durationSeconds : timeLeft}s</p>
+          <strong>Level {level.id}/{LEVELS.length} · {level.name}</strong>
+          <p>Score: {score} · Best: {bestScore} · Time: {phase === 'intro' ? level.durationSeconds : timeLeft}s</p>
           {combo > 0 && (
             <p className="combo-feedback">
-              Combo x{combo} · multiplicateur x{Math.floor(combo / 5) + 1}
+              Combo x{combo} · multiplier x{Math.floor(combo / 5) + 1}
             </p>
           )}
           <p>
             {controlMode === 'keyboard'
-              ? 'Flèches ou ZQSD : déplacer le panier · Souris : tourner la vue'
+              ? 'Arrow keys, WASD, or ZQSD: move the basket · Mouse: rotate the view'
               : controlMode === 'mouse'
-                ? 'Souris : déplacer le panier · Flèches ou ZQSD : orienter la caméra'
-                : 'Clique ou touche l’écran : le panier se déplace à cet endroit'}
-            {' · F3 ou X : collisions'}
+                ? 'Mouse: move the basket · Arrow keys, WASD, or ZQSD: steer the camera'
+                : 'Tap or click the screen to move the basket there'}
+            {' · F3 or X: toggle collision debug'}
           </p>
           <ControlModePicker value={controlMode} onChange={setControlMode} />
           {debug && (
             <div className="debug-controls">
               <p>FPS : {fps}</p>
               <label>
-                Gravité : {gravity.toFixed(1)}
+                Gravity: {gravity.toFixed(1)}
                 <input
                   type="range"
                   min="1"
@@ -204,45 +204,45 @@ export function CatchGame() {
             </div>
           )}
         </div>
-        <button type="button" onClick={() => navigate('/menu')}>Retour au menu</button>
+        <button type="button" onClick={() => navigate('/menu')}>Back to Menu</button>
       </div>
       {phase !== 'playing' && phase !== 'finale' && (
         <div className="level-overlay">
           <section className="level-panel" aria-live="polite">
             {phase === 'intro' ? (
               <>
-                <p className="level-eyebrow">Niveau {level.id} / {LEVELS.length}</p>
+                <p className="level-eyebrow">Level {level.id} / {LEVELS.length}</p>
                 <h1>{level.name}</h1>
                 <p>{level.intro}</p>
                 <ControlModePicker value={controlMode} onChange={setControlMode} />
                 <button type="button" onClick={() => void startLevel()} disabled={isStarting}>
-                  {isStarting ? 'Préparation…' : 'Commencer le niveau'}
+                  {isStarting ? 'Getting ready…' : 'Start Level'}
                 </button>
                 {musicError && <p className="level-error" role="status">{musicError}</p>}
               </>
             ) : (
               <>
-                <p className="level-eyebrow">{isFinalLevel ? 'Partie terminée' : 'Résultats du niveau'}</p>
-                <h1>{isFinalLevel ? 'Bravo !' : level.name}</h1>
-                <p>Objets attrapés : {caughtObjects}</p>
-                <p>Score du niveau : {levelScore} points</p>
-                <p>Meilleur combo : x{highestCombo} · meilleur score : {bestScore}</p>
+                <p className="level-eyebrow">{isFinalLevel ? 'Game Complete' : 'Level Results'}</p>
+                <h1>{isFinalLevel ? 'Well Done!' : level.name}</h1>
+                <p>Objects caught: {caughtObjects}</p>
+                <p>Level score: {levelScore} points</p>
+                <p>Best combo: x{highestCombo} · best score: {bestScore}</p>
                 <p>
-                  Détail : {caughtObjects} × 100 = {caughtObjects * 100} points de base,
-                  + {levelScore - caughtObjects * 100} points de multiplicateur
+                  Breakdown: {caughtObjects} × 100 = {caughtObjects * 100} base points,
+                  + {levelScore - caughtObjects * 100} multiplier points
                   = {levelScore} points.
                 </p>
                 <p>
-                  Le combo continue si l’objet suivant est attrapé en moins de 3 secondes;
-                  le multiplicateur augmente de 1 tous les 5 objets consécutifs.
+                  Keep your combo going by catching the next object within 3 seconds.
+                  The multiplier increases by 1 for every 5 consecutive catches.
                 </p>
                 {isFinalLevel ? (
                   <>
-                    <button type="button" onClick={continueAfterResults}>Retour au menu</button>
-                    <button type="button" onClick={restartGame}>Rejouer</button>
+                    <button type="button" onClick={continueAfterResults}>Back to Menu</button>
+                    <button type="button" onClick={restartGame}>Play Again</button>
                   </>
                 ) : (
-                  <button type="button" onClick={continueAfterResults}>Niveau suivant</button>
+                  <button type="button" onClick={continueAfterResults}>Next Level</button>
                 )}
               </>
             )}
@@ -261,15 +261,15 @@ function ControlModePicker({
   onChange: (mode: GameControlMode) => void
 }) {
   return (
-    <div className="game-control-switch" role="group" aria-label="Mode de contrôle">
+    <div className="game-control-switch" role="group" aria-label="Control mode">
       <button type="button" aria-pressed={value === 'keyboard'} onClick={() => onChange('keyboard')}>
-        Panier au clavier
+        Keyboard Basket
       </button>
       <button type="button" aria-pressed={value === 'mouse'} onClick={() => onChange('mouse')}>
-        Panier à la souris
+        Mouse Basket
       </button>
       <button type="button" aria-pressed={value === 'mobile'} onClick={() => onChange('mobile')}>
-        Mode mobile
+        Mobile Mode
       </button>
     </div>
   )
@@ -280,7 +280,7 @@ function loadBestScore(): number {
     const savedScore = Number(window.localStorage.getItem(BEST_SCORE_KEY) ?? 0)
     return Number.isFinite(savedScore) && savedScore >= 0 ? savedScore : 0
   } catch (error) {
-    console.warn('Impossible de lire le meilleur score sauvegardé.', error)
+    console.warn('Unable to read the saved best score.', error)
     return 0
   }
 }

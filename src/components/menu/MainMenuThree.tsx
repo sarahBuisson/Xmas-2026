@@ -57,7 +57,7 @@ export function MainMenuThree({ keybinds }: MainMenuThreeProps) {
         {MENU_ITEMS.map((item, index) => (
           <ThreeMenuButton
             key={item.id}
-            label={`${item.label} three`}
+            label={item.label}
             position={positions[index]}
             active={activeIndex === index}
             onHover={() => setActiveIndex(index)}

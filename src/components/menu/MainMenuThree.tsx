@@ -18,15 +18,42 @@ interface ThreeMenuButtonProps {
 }
 
 function ThreeMenuButton({ label, position, active, onHover, onClick }: ThreeMenuButtonProps) {
+  const wrappingColor = active ? '#348fc2' : '#1a5882'
+  const ribbonColor = active ? '#fff1be' : '#bce9f5'
+
   return (
     <group position={position} onPointerEnter={onHover} onPointerMove={onHover} onClick={onClick}>
       <mesh>
-        <boxGeometry args={[3.2, 0.65, 0.2]} />
-        <meshStandardMaterial color={active ? '#4f63ff' : '#1a2338'} emissive={active ? '#283cff' : '#0a1221'} />
+        <boxGeometry args={[3.2, 0.6, 0.25]} />
+        <meshStandardMaterial color={wrappingColor} emissive={active ? '#10406a' : '#061525'} roughness={0.55} />
+      </mesh>
+      <mesh position={[0, 0.25, 0.015]}>
+        <boxGeometry args={[3.3, 0.16, 0.3]} />
+        <meshStandardMaterial color={wrappingColor} roughness={0.45} />
+      </mesh>
+      <mesh position={[-1.18, 0, 0.13]}>
+        <boxGeometry args={[0.22, 0.6, 0.02]} />
+        <meshStandardMaterial color={ribbonColor} metalness={0.15} roughness={0.4} />
+      </mesh>
+      <mesh position={[-1.18, 0.25, 0.17]}>
+        <boxGeometry args={[0.22, 0.16, 0.02]} />
+        <meshStandardMaterial color={ribbonColor} metalness={0.15} roughness={0.4} />
+      </mesh>
+      <mesh position={[-1.32, 0.37, 0.17]} rotation={[0, 0, -0.5]} scale={[1.3, 0.65, 1]}>
+        <torusGeometry args={[0.12, 0.035, 8, 24]} />
+        <meshStandardMaterial color={ribbonColor} metalness={0.15} roughness={0.4} />
+      </mesh>
+      <mesh position={[-1.04, 0.37, 0.17]} rotation={[0, 0, 0.5]} scale={[1.3, 0.65, 1]}>
+        <torusGeometry args={[0.12, 0.035, 8, 24]} />
+        <meshStandardMaterial color={ribbonColor} metalness={0.15} roughness={0.4} />
+      </mesh>
+      <mesh position={[-1.18, 0.32, 0.2]}>
+        <sphereGeometry args={[0.065, 12, 8]} />
+        <meshStandardMaterial color={ribbonColor} metalness={0.15} roughness={0.4} />
       </mesh>
       <Suspense>
         <Text
-            position={[0, 0, 0.12]}
+            position={[0.16, -0.025, 0.15]}
             fontSize={0.26}
             color="#ffffff"
             anchorX="center"
@@ -52,8 +79,8 @@ export function MainMenuThree({ keybinds }: MainMenuThreeProps) {
 
   return (
     <div className="menu-canvas-wrap">
-      <Canvas camera={{ position: [0, 0, 7], fov: 45 }} gl={{ antialias: true }}>
-
+      <Canvas camera={{ position: [0, 0, 7], fov: 45 }} gl={{ antialias: true }} frameloop="demand">
+        <ambientLight intensity={1} />
         {MENU_ITEMS.map((item, index) => (
           <ThreeMenuButton
             key={item.id}

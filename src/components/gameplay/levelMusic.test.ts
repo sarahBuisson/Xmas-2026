@@ -1,12 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createLevelMusic, startLevelMusic } from '../../services/game/levelMusic'
-import { INSTRUMENTS } from '../../config/instruments'
+import { INSTRUMENTS, isInstrumentName } from '../../config/instruments'
 import type { InstrumentName } from '../../config/instruments'
 
 describe('level music', () => {
   afterEach(() => {
     vi.useRealTimers()
     vi.unstubAllGlobals()
+  })
+
+  it('accepts violin as a configured instrument', () => {
+    expect(isInstrumentName('violin')).toBe(true)
+    expect(INSTRUMENTS.violin.attack).toBeLessThan(INSTRUMENTS.violin.decay)
+  })
+
+  it('accepts carillon as a configured instrument', () => {
+    expect(isInstrumentName('carillon')).toBe(true)
+    expect(INSTRUMENTS.carillon.attack).toBeLessThan(INSTRUMENTS.carillon.decay)
   })
 
   it('uses the configured timbre only when playing a note and stops all active voices', async () => {

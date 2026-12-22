@@ -7,6 +7,7 @@ import { ChampagneGlassDecoration } from './ChampagneGlassDecoration'
 import { OvenDecoration } from './OvenDecoration'
 import { GiftFlap } from './GiftFlap'
 import { PlateDecoration } from './PlateDecoration'
+import { SleighDecoration } from './SleighDecoration'
 
 export function BasketDecoration({ level, hingeMotion }: { level: LevelDefinition; hingeMotion: RefObject<number> }): ReactNode {
   const { style, color, trimColor } = level.basket
@@ -70,28 +71,7 @@ export function BasketDecoration({ level, hingeMotion }: { level: LevelDefinitio
   }
 
   if (style === 'sleigh') {
-    return (
-      <group>
-        <mesh position={[0, 0.12, 0]}>
-          <cylinderGeometry args={[BASKET_RADIUS, BASKET_RADIUS * 0.84, 0.24, 32]} />
-          <meshStandardMaterial color={color} />
-        </mesh>
-        <mesh position={[0, WALL_CENTER_Y, 0]}>
-          <cylinderGeometry args={[BASKET_RADIUS, BASKET_RADIUS * 0.84, BASKET_HEIGHT - 0.2, 32, 1, true]} />
-          <meshStandardMaterial color={color} side={DoubleSide} />
-        </mesh>
-        <mesh position={[0, 0.12, -BASKET_RADIUS * 0.82]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.38, 0.07, 8, 24, Math.PI]} />
-          <meshStandardMaterial color={trimColor} />
-        </mesh>
-        {[-0.66, 0.66].map((x) => (
-          <mesh key={x} position={[x, -0.06, 0]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.045, 0.045, BASKET_RADIUS * 2.2, 12]} />
-            <meshStandardMaterial color={trimColor} metalness={0.35} />
-          </mesh>
-        ))}
-      </group>
-    )
+    return <SleighDecoration color={color} trimColor={trimColor} />
   }
 
   return (

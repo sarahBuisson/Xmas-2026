@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import titleLogo from '../../assets/christmas-panic-title.svg'
 
 interface TitleScreenProps {
   onStart: () => void
@@ -18,7 +19,7 @@ export function TitleScreen({ onStart }: TitleScreenProps) {
 
   return (
     <section className="title-screen" onClick={onStart}>
-      <h1>Gameplay Prototype</h1>
+      <h1><img className="title-logo" src={titleLogo} alt="Christmas Panic" /></h1>
       <p>Press ENTER, SPACE, or click to continue</p>
     </section>
   )

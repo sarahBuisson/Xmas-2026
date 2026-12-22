@@ -33,6 +33,7 @@ export interface GameObject {
   grounded: boolean
   caught: boolean
   fallingOff: boolean
+  notePlayed?: boolean
 }
 
 export interface GameState {
@@ -42,6 +43,7 @@ export interface GameState {
   score: number
   nextId: number
   nextSpawnIndex: number
+  nextNoteIndex: number
   spawnTimer: number
   lastSpawn: { x: number; z: number } | null
   burstRemaining: number
@@ -55,6 +57,7 @@ export function createGameState(): GameState {
     score: 0,
     nextId: 0,
     nextSpawnIndex: 0,
+    nextNoteIndex: 0,
     spawnTimer: 0,
     lastSpawn: null,
     burstRemaining: 0,
@@ -188,11 +191,12 @@ export function captureObject(state: GameState, id: number): boolean {
   return true
 }
 
-export function getCatchNote(state: GameState, melody: import('./levelTypes').MelodyEvent[]): number {
-  if (state.score < 1 || melody.length === 0) {
-    throw new Error('A captured object and a non-empty melody are required to play a note.')
-  }
-  return melody[(state.score - 1) % melody.length].note
+export function resolveObjectNote(state: GameState, object: GameObject, melody: import('./levelTypes').MelodyEvent[]): number | null {
+  if (object.notePlayed) return null
+  if (melody.length === 0) throw new Error('A non-empty melody is required to play a note.')
+
+  object.notePlayed = true
+  return melody[state.nextNoteIndex++ % melody.length].note
 }
 
 function clamp(value: number, min: number, max: number): number {

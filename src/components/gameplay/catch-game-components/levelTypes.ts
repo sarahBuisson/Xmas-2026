@@ -53,6 +53,7 @@ export interface LevelDefinition {
     dropFlatness: number
   }
   melody: MelodyEvent[]
+  ambience: import('../../../config/ambience').AmbienceName
   scenery: {
     background: string
     ground: string

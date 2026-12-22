@@ -6,7 +6,7 @@ import {
   createGameState,
   FIELD_HALF_SIZE,
   getBurstSize,
-  getCatchNote,
+  resolveObjectNote,
   getSpawnPosition,
   getWarningScale,
   isOutsideField,
@@ -114,7 +114,7 @@ describe('catch game simulation', () => {
     expect(new Set(positions.slice(3, 6)).size).toBe(1)
   })
 
-  it('advances the melody on catches, not spawns or misses', () => {
+  it('advances the melody once for each catch or missed landing', () => {
     const state = createGameState()
     const melody = [
       { note: 523.25, lane: -2 },
@@ -124,17 +124,18 @@ describe('catch game simulation', () => {
     stepGame(state, 4, { x: 0, z: 0 }, () => 0.5, 1, ['toyBlock'], melody)
     expect(state.nextSpawnIndex).toBe(4)
     state.objects[0].grounded = true
+    expect(resolveObjectNote(state, state.objects[0], melody)).toBe(523.25)
     state.objects[1].fallingOff = true
     expect(captureObject(state, 1)).toBe(false)
     expect(captureObject(state, 2)).toBe(true)
-    expect(getCatchNote(state, melody)).toBe(523.25)
+    expect(resolveObjectNote(state, state.objects[2], melody)).toBe(659.25)
     expect(captureObject(state, 2)).toBe(false)
     expect(captureObject(state, 3)).toBe(true)
-    expect(getCatchNote(state, melody)).toBe(659.25)
+    expect(resolveObjectNote(state, state.objects[3], melody)).toBe(523.25)
     expect(captureObject(state, 0)).toBe(true)
-    expect(getCatchNote(state, melody)).toBe(523.25)
-    expect(() => getCatchNote(createGameState(), melody)).toThrow()
-    expect(() => getCatchNote(state, [])).toThrow()
+    expect(resolveObjectNote(state, state.objects[0], melody)).toBeNull()
+    expect(state.nextNoteIndex).toBe(3)
+    expect(() => resolveObjectNote(state, state.objects[1], [])).toThrow()
   })
 
   it('spawns each object 50% closer to the previous one than its target position', () => {

@@ -48,8 +48,15 @@ Les illustrations de `src/assets/objets-noel.svg` sont aussi disponibles dans `w
 
 Le paquet cadeau possède deux rabats ouverts. Le four possède quatre ouvertures rondes par lesquelles les objets peuvent entrer.
 
-Les niveaux utilisent des airs de Noël traditionnels, dont « Vive le vent », « Mon beau sapin » et « Douce nuit ». Chaque objet ramassé joue la note suivante ; si un objet est manqué, la note attend le prochain ramassage.
+Les niveaux utilisent des airs de Noël traditionnels, dont « Vive le vent », « Mon beau sapin » et « Douce nuit ». La mélodie commence sur l'écran de présentation et la partie peut démarrer sans attendre sa fin. Si le navigateur bloque la lecture automatique, elle commence à la prochaine interaction avec le bouton de démarrage. Chaque objet attrapé ou tombé au sol joue la note suivante : les notes manquées utilisent un autre instrument. Un objet ramassé après être tombé ne rejoue pas sa note.
 Chaque niveau choisit aussi son instrument synthétisé avec `music.instrument` dans `src/config/levels.json` : `flute`, `bell`, `musicBox`, `trumpet`, `clarinet`, `guitar` ou `celesta`.
+
+Le champ `ambience` choisit le fond sonore du niveau : `water`, `crowd`, `fire` ou `wind`. Il commence au démarrage de la partie et s'arrête à la fin du niveau ou lorsqu'on quitte la partie. Les enregistrements distribués avec le jeu sont sous [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) :
+
+- `crowd.mp3` : [Busy Room Ambience](https://freesound.org/people/Breviceps/sounds/457043/), Breviceps.
+- `fire.mp3` : [Fireplace Fire Crackling](https://freesound.org/people/RyanKingArt/sounds/717579/), RyanKingArt.
+- `wind.mp3` : [Winter wind](https://freesound.org/people/Elanor1995/sounds/688841/), Elanor1995.
+- `water.mp3` : [Relaxing, Mountains, Rivers, Streams, Running Water](https://freesound.org/people/INNORECORDS/sounds/469009/), INNORECORDS.
 
 ## Commandes
 

@@ -1,6 +1,7 @@
 import rawLevels from './levels.json'
 import { CHRISTMAS_MUSIC } from './christmasMusic'
 import { isInstrumentName } from './instruments'
+import { isAmbienceName } from './ambience'
 import { SVG_SCENERY_KINDS } from '../components/gameplay/catch-game-components/svgSceneryAtlas'
 import type { InstrumentName } from './instruments'
 import type { LevelDefinition } from './levelTypes'
@@ -49,6 +50,7 @@ function isLevelDefinition(value: unknown): value is RawLevelDefinition {
     (value.fieldShape === 'square' || value.fieldShape === 'circle') &&
     typeof value.name === 'string' &&
     typeof value.intro === 'string' &&
+    isAmbienceName(value.ambience) &&
     typeof value.durationSeconds === 'number' &&
     value.durationSeconds > 0 &&
     typeof value.spawnInterval === 'number' &&

@@ -4,8 +4,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { GameScene, type GameControlMode } from './catch-game-components/GameScene'
 import { LEVELS } from '@config/levels.ts'
-import { startLevelMusic } from '@services/game/levelMusic.ts'
+import { createLevelMusic } from '@services/game/levelMusic.ts'
 import type { LevelMusicPlayer } from '@services/game/levelMusic.ts'
+import { startLevelAmbience } from '@services/game/levelAmbience.ts'
+import type { LevelAmbiencePlayer } from '@services/game/levelAmbience.ts'
 import { calculateCatchScore } from './catch-game-components/scoring'
 
 type GamePhase = 'intro' | 'playing' | 'finale' | 'results'
@@ -35,11 +37,14 @@ export function CatchGame() {
   const phase: GamePhase = phaseState.levelId === level.id ? phaseState.phase : 'intro'
   const setPhase = (nextPhase: GamePhase) => setPhaseState({ levelId: level.id, phase: nextPhase })
   const [timeLeft, setTimeLeft] = useState(level.durationSeconds)
-  const [isStarting, setIsStarting] = useState(false)
   const [musicError, setMusicError] = useState('')
+  const [ambienceError, setAmbienceError] = useState('')
   const [controlMode, setControlMode] = useState<GameControlMode>('keyboard')
   const navigate = useNavigate()
   const musicPlayer = useRef<LevelMusicPlayer | null>(null)
+  const resumeIntroMusic = useRef<(() => void) | null>(null)
+  const ambiencePlayer = useRef<LevelAmbiencePlayer | null>(null)
+  const audioSession = useRef(0)
   const comboRef = useRef(0)
   const lastCatchAt = useRef<number | null>(null)
   const scoreRef = useRef(0)
@@ -47,7 +52,7 @@ export function CatchGame() {
   const isFinalLevel = levelIndex === LEVELS.length - 1
 
   const toggleDebug = useCallback(() => setDebug((visible) => !visible), [])
-  const handleScore = useCallback((note: number) => {
+  const handleScore = useCallback((note: number | null) => {
     const now = performance.now() / 1000
     const secondsSincePreviousCatch = lastCatchAt.current === null
       ? Number.POSITIVE_INFINITY
@@ -63,7 +68,7 @@ export function CatchGame() {
     setCaughtObjects((current) => current + 1)
     setCombo(catchScore.combo)
     setHighestCombo((current) => Math.max(current, catchScore.combo))
-    musicPlayer.current?.playNote(note)
+    if (note !== null) musicPlayer.current?.playNote(note)
     if (nextScore > bestScore) setBestScore(nextScore)
 
     if (comboTimeout.current !== null) window.clearTimeout(comboTimeout.current)
@@ -73,10 +78,49 @@ export function CatchGame() {
     }, 3000)
   }, [bestScore])
 
-  useEffect(() => () => {
-    musicPlayer.current?.stop()
-    if (comboTimeout.current !== null) window.clearTimeout(comboTimeout.current)
+  const handleMiss = useCallback((note: number) => {
+    musicPlayer.current?.playMissedNote(note)
   }, [])
+
+  useEffect(() => {
+    let active = true
+    let melodyStarted = false
+    let player: LevelMusicPlayer | null = null
+    const sessionRef = audioSession
+    try {
+      player = createLevelMusic(level.music.instrument)
+      const currentPlayer = player
+      musicPlayer.current = currentPlayer
+      const resume = () => {
+        void currentPlayer.resume().then(() => {
+          if (!active || melodyStarted) return
+          melodyStarted = true
+          setMusicError('')
+          void currentPlayer.playMelody(level.music)
+        }).catch((error: unknown) => {
+          if (!active) return
+          setMusicError(error instanceof Error ? `Music unavailable: ${error.message}` : 'Music unavailable.')
+        })
+      }
+      resumeIntroMusic.current = resume
+      resume()
+    } catch (error) {
+      queueMicrotask(() => {
+        if (active) setMusicError(error instanceof Error ? `Music unavailable: ${error.message}` : 'Music unavailable.')
+      })
+    }
+
+    return () => {
+      active = false
+      sessionRef.current++
+      resumeIntroMusic.current = null
+      player?.stop()
+      if (musicPlayer.current === player) musicPlayer.current = null
+      ambiencePlayer.current?.stop()
+      ambiencePlayer.current = null
+      if (comboTimeout.current !== null) window.clearTimeout(comboTimeout.current)
+    }
+  }, [level.id, level.music, runId])
 
   useEffect(() => {
     try {
@@ -86,15 +130,23 @@ export function CatchGame() {
     }
   }, [bestScore])
 
-  const startLevel = async () => {
-    setIsStarting(true)
-    setMusicError('')
+  const startLevel = () => {
+    setAmbienceError('')
     if (comboTimeout.current !== null) window.clearTimeout(comboTimeout.current)
+    const session = ++audioSession.current
+    resumeIntroMusic.current?.()
+    ambiencePlayer.current?.stop()
+    ambiencePlayer.current = null
+    const reportAmbienceError = () => {
+      if (audioSession.current === session) setAmbienceError('Background sound unavailable.')
+    }
     try {
-      musicPlayer.current?.stop()
-      musicPlayer.current = await startLevelMusic(level.music.instrument)
+      const ambience = startLevelAmbience(level.ambience, reportAmbienceError)
+      ambiencePlayer.current = ambience
+      void ambience.ready.catch(reportAmbienceError)
     } catch (error) {
-      setMusicError(error instanceof Error ? `Music unavailable: ${error.message}` : 'Music unavailable.')
+      console.warn('Unable to start background sound.', error)
+      reportAmbienceError()
     }
     setTimeLeft(level.durationSeconds)
     setLevelScore(0)
@@ -104,18 +156,23 @@ export function CatchGame() {
     lastCatchAt.current = null
     setCombo(0)
     setPhase('playing')
-    setIsStarting(false)
   }
 
   const finishLevel = () => {
+    audioSession.current++
     musicPlayer.current?.stop()
     musicPlayer.current = null
+    ambiencePlayer.current?.stop()
+    ambiencePlayer.current = null
     setPhase('finale')
   }
 
   const restartGame = () => {
+    audioSession.current++
     musicPlayer.current?.stop()
     musicPlayer.current = null
+    ambiencePlayer.current?.stop()
+    ambiencePlayer.current = null
     scoreRef.current = 0
     setScore(0)
     setLevelScore(0)
@@ -155,6 +212,7 @@ export function CatchGame() {
               debug={debug}
               controlMode={controlMode}
               onScore={handleScore}
+              onMiss={handleMiss}
               onToggleDebug={toggleDebug}
               onLevelComplete={finishLevel}
               onFinaleComplete={() => setPhase('results')}
@@ -167,6 +225,9 @@ export function CatchGame() {
         <div>
           <strong>Level {level.id}/{LEVELS.length} · {level.name}</strong>
           <p>Score: {score} · Best: {bestScore} · Time: {phase === 'intro' ? level.durationSeconds : timeLeft}s</p>
+          {(musicError || ambienceError) && (
+            <p role="status">{[musicError, ambienceError].filter(Boolean).join(' ')}</p>
+          )}
           {combo > 0 && (
             <p className="combo-feedback">
               Combo x{combo} · multiplier x{Math.floor(combo / 5) + 1}
@@ -209,10 +270,9 @@ export function CatchGame() {
                 <h1>{level.name}</h1>
                 <p>{level.intro}</p>
                 <ControlModePicker value={controlMode} onChange={setControlMode} />
-                <button type="button" onClick={() => void startLevel()} disabled={isStarting}>
-                  {isStarting ? 'Getting ready…' : 'Start Level'}
-                </button>
+                <button type="button" onClick={startLevel}>Start Level</button>
                 {musicError && <p className="level-error" role="status">{musicError}</p>}
+                {ambienceError && <p className="level-error" role="status">{ambienceError}</p>}
               </>
             ) : (
               <>

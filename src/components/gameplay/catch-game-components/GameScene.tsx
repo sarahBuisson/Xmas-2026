@@ -38,7 +38,7 @@ import {
   BASKET_RADIUS,
   captureObject,
   createGameState,
-  getCatchNote,
+  resolveObjectNote,
   FIELD_HALF_SIZE,
   MAX_GROUND_OBJECTS,
   OBJECT_RADIUS,
@@ -66,7 +66,8 @@ interface GameSceneProps {
   finale: boolean
   debug: boolean
   controlMode: GameControlMode
-  onScore: (note: number) => void
+  onScore: (note: number | null) => void
+  onMiss: (note: number) => void
   onToggleDebug: () => void
   onLevelComplete: () => void
   onFinaleComplete: () => void
@@ -80,6 +81,7 @@ export function GameScene({
   debug,
   controlMode,
   onScore,
+  onMiss,
   onToggleDebug,
   onLevelComplete,
   onFinaleComplete,
@@ -277,7 +279,7 @@ export function GameScene({
         position: new Vector3(position.x, position.y, position.z),
       })
       setObjects([...game.current.objects])
-      onScore(getCatchNote(game.current, level.melody))
+      onScore(resolveObjectNote(game.current, object, level.melody))
     }
   }, [active, isSnowLevel, level.basket.style, level.melody, onScore])
 
@@ -380,6 +382,10 @@ export function GameScene({
         constrainCaughtObject(body, game.current.basket, level.basket.style)
       } else {
         if (!object.grounded && position.y <= GROUND_Y + OBJECT_RADIUS + 0.03) {
+          if (!object.fallingOff && !isOutsideField(position.x, position.z, fieldShape)) {
+            const note = resolveObjectNote(game.current, object, level.melody)
+            if (note !== null) onMiss(note)
+          }
           if (isSnowLevel && object.kind === 'snowball' &&
             !isOutsideField(position.x, position.z, fieldShape)) {
             snowMarks.current.push({ x: position.x, z: position.z, radius: 0.7, kind: 'deposit' })

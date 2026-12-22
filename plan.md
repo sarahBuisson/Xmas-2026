@@ -33,15 +33,11 @@ Selon le niveau atteint, tout change :
 
 ### 3. Chute selon une mélodie ☑
 - Les objets apparaissent selon une mélodie stockée dans les données du niveau
-- La note correspondante est jouée quand l'objet est ramassé
-- Chaque niveau définit les notes et les couloirs d'apparition; une note manquée est sautée
+- Chaque niveau définit les notes et les couloirs d'apparition
 - Lien avec l'incrément 1 (niveaux)
 - Format suggéré : JSON `[{ "time": 0.5, "note": "C4", "duration": 0.25, "lane": 2 }, ...]` (`lane` optionnelle = position d'apparition), éditable à la main et versionné dans chaque niveau
-- Alternative : importer un fichier MIDI et le convertir en JSON avec `@tonejs/midi`
-- Lecture des notes avec Tone.js
-- À EXPÉRIMENTER (2 variantes pour une note non ramassée, à comparer) :
-  - A : la note est sautée (silence)
-  - B : la note est jouée à la place de la suivante
+- La mélodie commence sur l'écran de présentation, sans retarder le début du niveau
+- Chaque objet attrapé ou tombé au sol joue la note suivante ; une note manquée utilise un autre instrument
 - Idées :
 
 ### 4. Panier complexe (2 parties) ☑

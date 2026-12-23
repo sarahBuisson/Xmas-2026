@@ -3,8 +3,8 @@
   width: 100%;
   min-height: 100svh;
   overflow: hidden;
-  background: radial-gradient(circle at top, #172347 0%, #090d1c 50%, #05070d 100%);
-  color: #f7f7ff;
+  background: radial-gradient(circle at top, #5b9668 0%, var(--color-green) 48%, var(--color-green-dark) 100%);
+  color: var(--color-white);
 }
 
 .title-screen {
@@ -32,7 +32,7 @@
 
 .title-screen p {
   margin: 0;
-  color: #b9c5ff;
+  color: var(--color-white);
   font-size: 1rem;
 }
 
@@ -58,10 +58,11 @@
   width: min(800px, 100%);
   margin: 0 auto;
   padding: clamp(24px, 5vw, 40px);
-  border: 1px solid rgba(220, 230, 255, 0.28);
+  border: 1px solid var(--color-border);
   border-radius: 18px;
-  background: rgba(13, 20, 39, 0.95);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  background: rgba(255, 253, 248, 0.97);
+  color: var(--color-ink);
+  box-shadow: 0 24px 80px rgba(23, 75, 50, 0.14);
 }
 
 .level-select-panel h1 {
@@ -70,12 +71,12 @@
 }
 
 .level-select-panel > p {
-  color: #d3dcf8;
+  color: var(--color-muted);
 }
 
 .level-select-panel .level-select-eyebrow {
   margin: 0;
-  color: #f2c14e;
+  color: var(--color-gold);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -93,31 +94,31 @@
   display: grid;
   gap: 6px;
   padding: 16px;
-  border: 1px solid rgba(129, 145, 255, 0.4);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: #1a2338;
+  background: var(--color-snow);
   color: inherit;
   text-decoration: none;
 }
 
 .level-select-item:hover,
 .level-select-item:focus-visible {
-  border-color: #b9c5ff;
-  background: #28385f;
+  border-color: var(--color-green);
+  background: var(--color-green-soft);
 }
 
 .level-select-item span {
-  color: #b9c5ff;
+  color: var(--color-green-dark);
   font-size: 0.8rem;
 }
 
 .level-select-back {
   display: inline-block;
   padding: 10px 14px;
-  border: 1px solid rgba(220, 230, 255, 0.28);
+  border: 1px solid var(--color-red);
   border-radius: 9px;
-  background: #b73549;
-  color: #fff;
+  background: var(--color-white);
+  color: var(--color-red);
   text-decoration: none;
 }
 
@@ -127,19 +128,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(4, 8, 18, 0.75);
+  background: rgba(15, 54, 34, 0.58);
   backdrop-filter: blur(4px);
   z-index: 20;
 }
 
 .rules-panel {
   width: min(600px, 90vw);
-  border: 1px solid rgba(124, 141, 255, 0.35);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
-  background: #111a30;
-  color: #f4f6ff;
+  background: var(--color-white);
+  color: var(--color-ink);
   padding: 24px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 60px rgba(23, 75, 50, 0.18);
 }
 
 .rules-panel h2 {
@@ -155,8 +156,8 @@
   border: none;
   border-radius: 8px;
   padding: 10px 14px;
-  color: #ffffff;
-  background: #4155ff;
+  color: var(--color-white);
+  background: var(--color-green);
   cursor: pointer;
 }
 
@@ -182,10 +183,12 @@
 }
 
 .game-hud > div {
-  background: rgba(10, 16, 33, 0.85);
-  border: 1px solid rgba(129, 145, 255, 0.4);
+  background: rgba(255, 253, 248, 0.96);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   padding: 10px 14px;
+  color: var(--color-ink);
+  box-shadow: 0 8px 28px rgba(23, 75, 50, 0.12);
 }
 
 .game-hud p {
@@ -202,21 +205,21 @@
 
 .game-control-switch button {
   pointer-events: auto;
-  border: 1px solid rgba(220, 230, 255, 0.28);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 7px 10px;
-  background: #111a30;
+  background: var(--color-white);
   color: inherit;
   cursor: pointer;
 }
 
 .game-control-switch button[aria-pressed="true"] {
-  border-color: #f2c14e;
-  background: #28385f;
+  border-color: var(--color-gold);
+  background: var(--color-green-soft);
 }
 
 .game-hud .combo-feedback {
-  color: #ffe29a;
+  color: var(--color-gold);
   font-weight: 700;
   animation: comboPulse 450ms ease-out;
 }
@@ -224,7 +227,7 @@
 .debug-controls {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid rgba(129, 145, 255, 0.25);
+  border-top: 1px solid var(--color-border);
 }
 
 .debug-controls p {
@@ -240,16 +243,16 @@
 .debug-controls input {
   width: 180px;
   pointer-events: auto;
-  accent-color: #65f0c3;
+  accent-color: var(--color-green);
 }
 
-.game-hud button {
+.game-hud > button {
   pointer-events: auto;
-  border: 1px solid rgba(129, 145, 255, 0.4);
+  border: 1px solid var(--color-red);
   border-radius: 10px;
   padding: 10px 14px;
-  background: #111a30;
-  color: inherit;
+  background: var(--color-white);
+  color: var(--color-red);
   cursor: pointer;
 }
 
@@ -260,17 +263,18 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(5, 9, 20, 0.62);
+  background: rgba(15, 54, 34, 0.58);
   backdrop-filter: blur(5px);
 }
 
 .level-panel {
   width: min(520px, 94vw);
   padding: clamp(24px, 5vw, 40px);
-  border: 1px solid rgba(220, 230, 255, 0.28);
+  border: 1px solid var(--color-border);
   border-radius: 18px;
-  background: rgba(13, 20, 39, 0.95);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  background: rgba(255, 253, 248, 0.98);
+  color: var(--color-ink);
+  box-shadow: 0 24px 80px rgba(23, 75, 50, 0.16);
   text-align: center;
 }
 
@@ -280,13 +284,13 @@
 }
 
 .level-panel p {
-  color: #d3dcf8;
+  color: var(--color-muted);
   line-height: 1.55;
 }
 
 .level-panel .level-eyebrow {
   margin: 0;
-  color: #f2c14e;
+  color: var(--color-gold);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -295,11 +299,11 @@
 
 .level-panel button {
   margin: 10px 6px 0;
-  border: 1px solid rgba(220, 230, 255, 0.28);
+  border: 1px solid var(--color-green);
   border-radius: 9px;
   padding: 11px 16px;
-  background: #b73549;
-  color: #fff;
+  background: var(--color-green);
+  color: var(--color-white);
   cursor: pointer;
 }
 
@@ -309,7 +313,7 @@
 }
 
 .level-panel .level-error {
-  color: #ffb4a8;
+  color: var(--color-red);
   font-size: 0.875rem;
 }
 

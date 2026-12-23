@@ -1,7 +1,17 @@
 :root {
+  --color-white: #fffdf8;
+  --color-snow: #f0f5ef;
+  --color-green: #397d56;
+  --color-green-dark: #174b32;
+  --color-green-soft: #dcebdd;
+  --color-gold: #c7a34b;
+  --color-red: #a8323e;
+  --color-ink: #1d3427;
+  --color-muted: #53695b;
+  --color-border: rgba(23, 75, 50, 0.24);
   font-family: Inter, 'Segoe UI', Roboto, Arial, sans-serif;
-  color: #f7f8ff;
-  background-color: #05070d;
+  color: var(--color-ink);
+  background-color: var(--color-white);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -21,7 +31,7 @@ body,
 
 body {
   min-height: 100svh;
-  background: #05070d;
+  background: var(--color-white);
 }
 
 button,

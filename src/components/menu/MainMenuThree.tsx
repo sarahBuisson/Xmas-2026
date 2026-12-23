@@ -18,14 +18,14 @@ interface ThreeMenuButtonProps {
 }
 
 function ThreeMenuButton({ label, position, active, onHover, onClick }: ThreeMenuButtonProps) {
-  const wrappingColor = active ? '#348fc2' : '#1a5882'
-  const ribbonColor = active ? '#fff1be' : '#bce9f5'
+  const wrappingColor = active ? '#5b9668' : '#397d56'
+  const ribbonColor = active ? '#c7a34b' : '#fffdf8'
 
   return (
     <group position={position} onPointerEnter={onHover} onPointerMove={onHover} onClick={onClick}>
       <mesh>
         <boxGeometry args={[3.2, 0.6, 0.25]} />
-        <meshStandardMaterial color={wrappingColor} emissive={active ? '#10406a' : '#061525'} roughness={0.55} />
+        <meshStandardMaterial color={wrappingColor} emissive={active ? '#256b45' : '#174b32'} roughness={0.55} />
       </mesh>
       <mesh position={[0, 0.25, 0.015]}>
         <boxGeometry args={[3.3, 0.16, 0.3]} />

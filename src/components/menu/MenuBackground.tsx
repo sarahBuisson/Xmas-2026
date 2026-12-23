@@ -18,7 +18,7 @@ export function MenuBackground({ blurEnabled = false }: { blurEnabled?: boolean 
         frameloop="demand"
       >
         <BackgroundFrameLoop />
-        <color attach="background" args={['#101a2d']} />
+        <color attach="background" args={['#174b32']} />
         <ambientLight intensity={1.6} />
         <directionalLight position={[2, 10, 5]} intensity={3} />
         <Suspense fallback={null}>

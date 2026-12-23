@@ -6,7 +6,7 @@ import { SVG_SCENERY_KINDS } from '../components/gameplay/catch-game-components/
 import type { InstrumentName } from './instruments'
 import type { LevelDefinition } from './levelTypes'
 
-const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass', 'champagne', 'oven', 'snowball', 'plate'])
+const basketStyles = new Set(['gift', 'sleigh', 'stocking', 'glass', 'champagne', 'oven', 'snowball', 'plate', 'tree', 'mug'])
 const objectKinds = new Set<string>([
   'droplet',
   'toyBlock',
@@ -25,6 +25,7 @@ const objectKinds = new Set<string>([
   'carrot',
   'hat',
   'scarf',
+  'marshmallow',
 ])
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -66,7 +67,10 @@ function isLevelDefinition(value: unknown): value is RawLevelDefinition {
         Number.isInteger(value.spawnBurst.min) && Number.isInteger(value.spawnBurst.max) &&
         (value.spawnBurst.min as number) >= 1 && (value.spawnBurst.max as number) >= (value.spawnBurst.min as number))) &&
     (value.liquid === undefined ||
-      (isRecord(value.liquid) && typeof value.liquid.dropFlatness === 'number' && value.liquid.dropFlatness > 0)) &&
+      (isRecord(value.liquid) &&
+        typeof value.liquid.dropFlatness === 'number' && value.liquid.dropFlatness > 0 &&
+        typeof value.liquid.color === 'string' &&
+        typeof value.liquid.opacity === 'number' && value.liquid.opacity > 0 && value.liquid.opacity <= 1)) &&
     value.objects.length > 0 &&
     value.objects.every((kind) => typeof kind === 'string' && objectKinds.has(kind)) &&
     isStringRecord(value.scenery, ['background', 'ground', 'grid', 'gridFade']) &&

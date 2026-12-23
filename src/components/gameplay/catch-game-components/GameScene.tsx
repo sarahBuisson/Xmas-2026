@@ -481,6 +481,8 @@ export function GameScene({
                   game={game}
                   objectBodies={objectBodies}
                   dropFlatness={level.liquid.dropFlatness}
+                  color={level.liquid.color}
+                  opacity={level.liquid.opacity}
                   shape={getLiquidShape(level.basket.style)}
                 />
               )}
@@ -500,6 +502,8 @@ export function GameScene({
           key={object.id}
           object={object}
           onBodyRef={registerObjectBody}
+          liquidColor={level.liquid?.color}
+          liquidOpacity={level.liquid?.opacity}
           visible={debug || !(level.liquid && object.caught)}
         />
       ))}

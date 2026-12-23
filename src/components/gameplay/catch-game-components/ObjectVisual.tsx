@@ -7,6 +7,8 @@ import { CookieVisual } from './CookieVisual'
 export interface ObjectVisualProps {
   kind: FallingObjectKind
   color: string
+  liquidColor?: string
+  liquidOpacity?: number
   silhouette?: boolean
   variant?: number
 }
@@ -14,6 +16,8 @@ export interface ObjectVisualProps {
 export function ObjectVisual({
   kind,
   color,
+  liquidColor = LIQUID_COLOR,
+  liquidOpacity = 0.85,
   silhouette = false,
   variant = 0,
 }: ObjectVisualProps): ReactNode {
@@ -83,7 +87,7 @@ export function ObjectVisual({
         <sphereGeometry args={[DROPLET_RADIUS, 20, 16]} />
         {silhouette
           ? <ObjectMaterial color={color} silhouette />
-          : <meshStandardMaterial color={LIQUID_COLOR} transparent opacity={0.85} roughness={0.1} />}
+          : <meshStandardMaterial color={liquidColor} transparent opacity={liquidOpacity} roughness={0.1} />}
       </mesh>
     )
   }
@@ -204,6 +208,15 @@ export function ObjectVisual({
       <mesh rotation={[0, 0, Math.PI / 2]}>
         <capsuleGeometry args={[0.13, 0.3, 4, 12]} />
         <ObjectMaterial color="#d9a066" silhouette={silhouette} />
+      </mesh>
+    )
+  }
+
+  if (kind === 'marshmallow') {
+    return (
+      <mesh rotation={[0.2, 0.3, 0.15]} scale={[1, 0.8, 1]}>
+        <boxGeometry args={[0.34, 0.34, 0.34]} />
+        <ObjectMaterial color="#fff8e8" silhouette={silhouette} />
       </mesh>
     )
   }

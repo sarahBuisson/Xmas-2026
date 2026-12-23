@@ -9,7 +9,6 @@ import {
   getLiquidFillHeight,
   getLiquidProfile,
   getLiquidSurfaceHeight,
-  LIQUID_COLOR,
 } from './liquid'
 import type { LiquidShape, SphereObstacle } from './liquid'
 
@@ -22,6 +21,8 @@ interface BasketLiquidProps {
   game: { current: GameState }
   objectBodies: { current: Map<number, RapierRigidBody> }
   dropFlatness: number
+  color: string
+  opacity: number
   shape: LiquidShape
 }
 
@@ -45,7 +46,7 @@ function createBodyGeometry(shape: LiquidShape, height: number): LatheGeometry {
   return new LatheGeometry(points, BODY_SEGMENTS)
 }
 
-export function BasketLiquid({ game, objectBodies, dropFlatness, shape }: BasketLiquidProps) {
+export function BasketLiquid({ game, objectBodies, dropFlatness, color, opacity, shape }: BasketLiquidProps) {
   const body = useRef<Mesh>(null)
   const surface = useRef<Mesh>(null)
   const surfaceGeometry = useMemo(() => createSurfaceGeometry(), [])
@@ -106,10 +107,10 @@ export function BasketLiquid({ game, objectBodies, dropFlatness, shape }: Basket
     <>
       <mesh ref={body} visible={false}>
         <bufferGeometry />
-        <meshStandardMaterial color={LIQUID_COLOR} transparent opacity={0.8} roughness={0.1} side={DoubleSide} />
+        <meshStandardMaterial color={color} transparent opacity={opacity} roughness={0.1} side={DoubleSide} />
       </mesh>
       <mesh ref={surface} geometry={surfaceGeometry} visible={false}>
-        <meshStandardMaterial color={LIQUID_COLOR} transparent opacity={0.8} roughness={0.1} side={DoubleSide} />
+        <meshStandardMaterial color={color} transparent opacity={opacity} roughness={0.1} side={DoubleSide} />
       </mesh>
     </>
   )

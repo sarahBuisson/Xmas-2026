@@ -1,4 +1,4 @@
-export type BasketStyle = 'gift' | 'sleigh' | 'stocking' | 'glass' | 'champagne' | 'oven' | 'snowball' | 'plate'
+export type BasketStyle = 'gift' | 'sleigh' | 'stocking' | 'glass' | 'champagne' | 'oven' | 'snowball' | 'plate' | 'tree' | 'mug'
 export type FallingObjectKind =
   | 'droplet'
   | 'toyBlock'
@@ -17,6 +17,7 @@ export type FallingObjectKind =
   | 'carrot'
   | 'hat'
   | 'scarf'
+  | 'marshmallow'
 
 export interface MelodyEvent {
   note: number
@@ -51,6 +52,8 @@ export interface LevelDefinition {
   // Present on levels where caught objects fill the basket with liquid instead of piling up
   liquid?: {
     dropFlatness: number
+    color: string
+    opacity: number
   }
   melody: MelodyEvent[]
   ambience: import('../../../config/ambience').AmbienceName

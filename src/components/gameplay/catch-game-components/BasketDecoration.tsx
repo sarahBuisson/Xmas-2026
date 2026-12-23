@@ -8,6 +8,8 @@ import { OvenDecoration } from './OvenDecoration'
 import { GiftFlap } from './GiftFlap'
 import { PlateDecoration } from './PlateDecoration'
 import { SleighDecoration } from './SleighDecoration'
+import { TreeDecoration } from './TreeDecoration'
+import { MugDecoration } from './MugDecoration'
 
 export function BasketDecoration({ level, hingeMotion }: { level: LevelDefinition; hingeMotion: RefObject<number> }): ReactNode {
   const { style, color, trimColor } = level.basket
@@ -72,6 +74,12 @@ export function BasketDecoration({ level, hingeMotion }: { level: LevelDefinitio
 
   if (style === 'sleigh') {
     return <SleighDecoration color={color} trimColor={trimColor} />
+  }
+  if (style === 'tree') {
+    return <TreeDecoration />
+  }
+  if (style === 'mug') {
+    return <MugDecoration color={color} trimColor={trimColor} />
   }
 
   return (

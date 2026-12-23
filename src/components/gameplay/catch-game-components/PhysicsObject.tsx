@@ -12,10 +12,14 @@ import type { RapierRigidBody } from '@react-three/rapier'
 export function PhysicsObject({
   object,
   onBodyRef,
+  liquidColor,
+  liquidOpacity,
   visible = true,
 }: {
   object: GameObject
   onBodyRef: (id: number, body: RapierRigidBody | null) => void
+  liquidColor?: string
+  liquidOpacity?: number
   visible?: boolean
 }) {
   const setBodyRef = useCallback((body: RapierRigidBody | null) => {
@@ -36,7 +40,13 @@ export function PhysicsObject({
     >
       <BallCollider args={[OBJECT_RADIUS]} restitution={0.55} friction={0.45} />
       <group visible={visible}>
-        <ObjectVisual kind={object.kind} color={object.color} variant={object.id} />
+        <ObjectVisual
+          kind={object.kind}
+          color={object.color}
+          liquidColor={liquidColor}
+          liquidOpacity={liquidOpacity}
+          variant={object.id}
+        />
       </group>
     </RigidBody>
   )

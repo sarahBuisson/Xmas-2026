@@ -195,12 +195,17 @@ describe('catch game simulation', () => {
     })
   })
 
-  it('loads eight hand-authored levels with distinct environments and baskets', () => {
-    expect(LEVELS).toHaveLength(8)
-    expect(LEVELS.map((level) => level.basket.style)).toEqual(['glass', 'champagne', 'gift', 'sleigh', 'stocking', 'oven', 'snowball', 'plate'])
-    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(8)
+  it('loads nine hand-authored levels with distinct environments and baskets', () => {
+    expect(LEVELS).toHaveLength(9)
+    expect(LEVELS.map((level) => level.basket.style)).toEqual(['tree', 'mug', 'champagne', 'gift', 'sleigh', 'stocking', 'oven', 'snowball', 'plate'])
+    expect(LEVELS[0].intro).toBe("Ho no, it's the first december and our christmas tree isn't ready yet! Quick, grabe some ornement !")
+    expect(LEVELS[1].name).toBe('hotChocolat')
+    expect(LEVELS[1].intro).toBe("Oh no, it's already cold outside and we haven't made coco yeat! Quick, prepare a mug !")
+    expect(LEVELS[1].objects).toEqual(['droplet', 'cookie', 'marshmallow'])
+    expect(LEVELS[1].liquid?.color).toBe('#6b3e2e')
+    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(9)
     expect(new Set(LEVELS.map((level) => level.music.title)).size).toBeGreaterThanOrEqual(4)
-    expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+    expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
     expect(LEVELS.every((level) => level.melody.length > 0)).toBe(true)
     expect(LEVELS.every((level) => level.intro.length > 0 && level.objects.length > 0)).toBe(true)
   })
@@ -228,7 +233,7 @@ describe('catch game simulation', () => {
   })
 
   it('grows the snowball for snowball catches and keeps its full radius inside the field', () => {
-    const level = LEVELS[6]
+    const level = LEVELS.find((entry) => entry.basket.style === 'snowball')!
     expect(level.objects).toEqual(['snowball', 'snowball', 'snowball', 'carrot', 'hat', 'scarf'])
     expect(getSnowballRadius(0)).toBeCloseTo(BASKET_RADIUS)
     expect(getSnowballRadius(1)).toBeGreaterThan(getSnowballRadius(0))
@@ -299,7 +304,12 @@ describe('catch game simulation', () => {
   })
 
   it('fills the liquid proportionally to caught drops and caps it at full', () => {
-    expect(LEVELS[0].liquid?.dropFlatness).toBe(0.5)
+    const hotChocolateLevel = LEVELS.find((level) => level.basket.style === 'mug')!
+    const champagneLevel = LEVELS.find((level) => level.basket.style === 'champagne')!
+    expect(hotChocolateLevel.liquid?.dropFlatness).toBe(0.35)
+    expect(hotChocolateLevel.liquid?.color).toBe('#6b3e2e')
+    expect(champagneLevel.liquid?.color).toBe('#f5d547')
+    expect(champagneLevel.liquid?.opacity).toBeLessThan(hotChocolateLevel.liquid?.opacity ?? 1)
     expect(getLiquidRisePerDrop(0.5)).toBeCloseTo(0.17)
     expect(getLiquidFillHeight(2, 0.5)).toBeCloseTo(0.34)
     expect(getLiquidFillHeight(100, 0.5)).toBe(LIQUID_MAX_HEIGHT)

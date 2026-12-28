@@ -4,19 +4,8 @@
 
   <!-- Etoile -->
   <g id="etoile" transform="translate(75 60)">
-    <path d="M127 13
-      C133 13 137 17 140 24
-      L155 77 C158 87 162 91 171 94
-      L221 119 C230 124 230 132 222 137
-      L177 166 C168 172 165 178 167 188
-      L188 223 C193 232 187 238 178 232
-      L128 201 C120 196 112 196 104 201
-      L54 232 C45 238 39 232 44 223
-      L65 188 C68 178 65 171 56 165
-      L11 137 C3 132 3 124 12 119
-      L62 94 C71 90 75 86 78 77
-      L114 24 C117 17 121 13 127 13 Z"
-      fill="none" stroke="#FFFFFF" stroke-width="7"/>
+    <path d="M125 14 L155 96 L242 98 L173 151 L198 235 L125 185 L52 235 L77 151 L8 98 L95 96 Z"
+          fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
   </g>
 
   <!-- Lune -->

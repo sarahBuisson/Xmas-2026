@@ -6,18 +6,18 @@ import cookies from '../../../assets/cookies.svg?raw'
 import { CookieVisual } from './CookieVisual'
 
 interface ReliefProps {
-  fileName: string
+  svgPath: string
   selectGroup: (svg: Element) => Element | null
-  selectSilhouette: (group: Element) => Element | null
-  getDepth: (element: Element, index: number, count: number) => number
+  selectVisible: (element: Element, group: Element) => boolean
+  customProcess: (shapes: unknown, index: number, svg: unknown, count: number) => { depth: number }
   size: number
-  silhouette: boolean
+  rotation: number[]
 }
 
 const relief = vi.hoisted(() => ({ props: undefined as ReliefProps | undefined }))
 
-vi.mock('./SvgRelief', () => ({
-  SvgRelief: (props: ReliefProps) => {
+vi.mock('../../../../packages/three/ExtrudedSvg/src/ExtrudedSvg', () => ({
+  ExtrudedSvg: (props: ReliefProps) => {
     relief.props = props
     return null
   },
@@ -28,7 +28,7 @@ const svg = xml instanceof Element ? xml : xml.documentElement
 
 function renderCookie(variant: number, silhouette = false): ReliefProps {
   renderToStaticMarkup(createElement(CookieVisual, { variant, silhouette }))
-  if (!relief.props) throw new Error('CookieVisual did not render SvgRelief')
+  if (!relief.props) throw new Error('CookieVisual did not render ExtrudedSvg')
   return relief.props
 }
 
@@ -42,9 +42,11 @@ describe('CookieVisual', () => {
       const props = renderCookie(variant, true)
       const group = svg.children[variant]
       expect(props.selectGroup(svg)).toBe(group)
-      expect(props.selectSilhouette(group)).toBe(group.querySelectorAll('path')[variant === 10 ? 53 : 0])
-      expect(props.selectSilhouette(group)).not.toBeNull()
-      expect(props.silhouette).toBe(true)
+      const paths = group.querySelectorAll('path')
+      const outline = paths[variant === 10 ? 53 : 0]
+      expect(outline).toBeDefined()
+      expect(props.selectVisible(outline, group)).toBe(true)
+      expect(Array.from(paths).filter((path) => props.selectVisible(path, group))).toEqual([outline])
     }
   })
 
@@ -53,17 +55,17 @@ describe('CookieVisual', () => {
       const props = renderCookie(variant)
       expect(props.selectGroup(svg)).toBe(svg.children[expectedIndex])
       expect(props.size).toBe(0.48)
-      expect(props.silhouette).toBe(false)
-      expect(props.fileName).toContain('cookies.svg')
+      expect(props.selectVisible(svg.children[expectedIndex].querySelector('path')!, svg.children[expectedIndex])).toBe(true)
+      expect(props.svgPath).toContain('cookies.svg')
+      expect(props.rotation).toEqual([0, 0, 0])
     }
   })
 
   it('assigns increasing depth without dividing by zero for a single layer', () => {
-    const { getDepth } = renderCookie(0)
-    const element = svg.children[0]
-    expect(getDepth(element, 0, 1)).toBeCloseTo(0.06)
-    expect(getDepth(element, 0, 3)).toBeCloseTo(0.06)
-    expect(getDepth(element, 1, 3)).toBeCloseTo(0.066)
-    expect(getDepth(element, 2, 3)).toBeCloseTo(0.072)
+    const { customProcess } = renderCookie(0)
+    expect(customProcess([], 0, null, 1).depth).toBeCloseTo(0.06)
+    expect(customProcess([], 0, null, 3).depth).toBeCloseTo(0.06)
+    expect(customProcess([], 1, null, 3).depth).toBeCloseTo(0.066)
+    expect(customProcess([], 2, null, 3).depth).toBeCloseTo(0.072)
   })
 })

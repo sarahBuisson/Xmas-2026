@@ -21,6 +21,9 @@
     },
     {
       "path": "./packages/three/SpriteInstances"
+    },
+    {
+      "path": "./packages/three/ExtrudedSvg"
     }
   ]
 }

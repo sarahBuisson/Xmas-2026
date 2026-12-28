@@ -40,6 +40,7 @@ export function CatchGame() {
   const [musicError, setMusicError] = useState('')
   const [ambienceError, setAmbienceError] = useState('')
   const [controlMode, setControlMode] = useState<GameControlMode>('keyboard')
+  const [hasStartedGameplay, setHasStartedGameplay] = useState(false)
   const navigate = useNavigate()
   const musicPlayer = useRef<LevelMusicPlayer | null>(null)
   const resumeIntroMusic = useRef<(() => void) | null>(null)
@@ -131,6 +132,7 @@ export function CatchGame() {
   }, [bestScore])
 
   const startLevel = () => {
+    setHasStartedGameplay(true)
     setAmbienceError('')
     if (comboTimeout.current !== null) window.clearTimeout(comboTimeout.current)
     const session = ++audioSession.current
@@ -241,7 +243,6 @@ export function CatchGame() {
                 : 'Tap or click the screen to move the basket there'}
             {' · F3 or X: toggle collision debug'}
           </p>
-          <ControlModePicker value={controlMode} onChange={setControlMode} />
           {debug && (
             <div className="debug-controls">
               <p>FPS : {fps}</p>
@@ -269,7 +270,9 @@ export function CatchGame() {
                 <p className="level-eyebrow">Level {level.id} / {LEVELS.length}</p>
                 <h1>{level.name}</h1>
                 <p>{level.intro}</p>
-                <ControlModePicker value={controlMode} onChange={setControlMode} />
+                {!hasStartedGameplay && (
+                  <ControlModePicker value={controlMode} onChange={setControlMode} />
+                )}
                 <button type="button" onClick={startLevel}>Start Level</button>
                 {musicError && <p className="level-error" role="status">{musicError}</p>}
                 {ambienceError && <p className="level-error" role="status">{ambienceError}</p>}

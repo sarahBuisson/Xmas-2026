@@ -1,8 +1,14 @@
 import type { ReactNode } from 'react'
 import type { FallingObjectKind } from './levelTypes'
 import { ObjectMaterial } from './ObjectMaterial'
+import { GoldMaterial } from './GoldMaterial'
 import { DROPLET_RADIUS, LIQUID_COLOR } from './liquid'
 import { CookieVisual } from './CookieVisual'
+import { StarVisual } from './StarVisual'
+import { RoundedBoxGeometry } from '@react-three/drei'
+
+// Ordered like the box geometry faces: +X, -X, +Y, -Y, +Z, -Z
+const TOY_BLOCK_FACE_COLORS = ['#d63a3a', '#2f6fd6', '#f2c230', '#38a169', '#ed842d', '#8e4ec6']
 
 export interface ObjectVisualProps {
   kind: FallingObjectKind
@@ -96,7 +102,12 @@ export function ObjectVisual({
     return (
       <mesh>
         <boxGeometry args={[0.4, 0.4, 0.4]} />
-        <ObjectMaterial color={color} silhouette={silhouette} />
+        {/* Silhouettes keep a single material: PickupFlash cannot fade a material array. */}
+        {silhouette
+          ? <ObjectMaterial color={color} silhouette />
+          : TOY_BLOCK_FACE_COLORS.map((faceColor, faceIndex) => (
+            <meshStandardMaterial key={faceColor} attach={`material-${faceIndex}`} color={faceColor} roughness={0.45} />
+          ))}
       </mesh>
     )
   }
@@ -141,19 +152,23 @@ export function ObjectVisual({
     return (
       <group>
         <mesh>
-          <boxGeometry args={[0.38, 0.32, 0.34]} />
+          <RoundedBoxGeometry args={[0.4, 0.4, 0.4]} />
           <ObjectMaterial color={color} silhouette={silhouette} />
         </mesh>
         {!silhouette && (
           <>
             <mesh>
-              <boxGeometry args={[0.07, 0.33, 0.35]} />
-              <meshStandardMaterial color="#f4d36c" metalness={0.2} />
+              <RoundedBoxGeometry args={[0.05, 0.42, 0.42]} radius={0.02} />
+              <GoldMaterial />
             </mesh>
             <mesh>
-              <boxGeometry args={[0.4, 0.07, 0.07]} />
-              <meshStandardMaterial color="#f4d36c" metalness={0.2} />
+              <RoundedBoxGeometry args={[0.42, 0.42,0.05]}  radius={0.02}/>
+              <GoldMaterial />
             </mesh>
+              <mesh>
+                  <RoundedBoxGeometry args={[0.42, 0.05,0.42]}  radius={0.02}/>
+                  <GoldMaterial />
+              </mesh>
           </>
         )}
       </group>
@@ -182,12 +197,7 @@ export function ObjectVisual({
   }
 
   if (kind === 'star') {
-    return (
-      <mesh>
-        <octahedronGeometry args={[0.27, 0]} />
-        <ObjectMaterial color={color} silhouette={silhouette} />
-      </mesh>
-    )
+    return <StarVisual color={color} silhouette={silhouette} />
   }
 
   if (kind === 'cookie') {
@@ -215,7 +225,7 @@ export function ObjectVisual({
   if (kind === 'marshmallow') {
     return (
       <mesh rotation={[0.2, 0.3, 0.15]} scale={[1, 0.8, 1]}>
-        <boxGeometry args={[0.34, 0.34, 0.34]} />
+        <RoundedBoxGeometry args={[0.34, 0.34, 0.34]} />
         <ObjectMaterial color="#fff8e8" silhouette={silhouette} />
       </mesh>
     )

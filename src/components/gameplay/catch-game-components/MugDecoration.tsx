@@ -17,7 +17,7 @@ export function MugDecoration({ color, trimColor }: { color: string; trimColor: 
         <torusGeometry args={[BASKET_RADIUS, 0.06, 10, 32]} />
         <meshStandardMaterial color={trimColor} />
       </mesh>
-      <mesh position={[BASKET_RADIUS * 1.12, BASKET_HEIGHT * 0.55, 0]} rotation={[0, Math.PI / 2, 0]}>
+      <mesh position={[BASKET_RADIUS * 1.12, BASKET_HEIGHT * 0.55, 0]} rotation={[0, 0, 0]}>
         <torusGeometry args={[BASKET_HEIGHT * 0.32, 0.1, 12, 24]} />
         <meshStandardMaterial color={color} />
       </mesh>

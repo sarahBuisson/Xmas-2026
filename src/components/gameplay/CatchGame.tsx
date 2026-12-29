@@ -9,6 +9,8 @@ import type { LevelMusicPlayer } from '@services/game/levelMusic.ts'
 import { startLevelAmbience } from '@services/game/levelAmbience.ts'
 import type { LevelAmbiencePlayer } from '@services/game/levelAmbience.ts'
 import { calculateCatchScore } from './catch-game-components/scoring'
+import { CaughtObjectsList } from './catch-game-components/CaughtObjectsList'
+import type { GameObject } from './catch-game-components/gameSimulation'
 
 type GamePhase = 'intro' | 'playing' | 'finale' | 'results'
 const BEST_SCORE_KEY = 'christmas-2026-best-score'
@@ -23,10 +25,8 @@ export function CatchGame() {
   const levelIndex = Math.max(requestedLevelIndex, 0)
   const level = LEVELS[levelIndex]
   const [score, setScore] = useState(0)
-  const [levelScore, setLevelScore] = useState(0)
-  const [caughtObjects, setCaughtObjects] = useState(0)
+  const [caughtObjects, setCaughtObjects] = useState<GameObject[]>([])
   const [combo, setCombo] = useState(0)
-  const [highestCombo, setHighestCombo] = useState(0)
   const [bestScore, setBestScore] = useState(loadBestScore)
   const [debug, setDebug] = useState(false)
   const [gravity, setGravity] = useState(9.81)
@@ -53,7 +53,7 @@ export function CatchGame() {
   const isFinalLevel = levelIndex === LEVELS.length - 1
 
   const toggleDebug = useCallback(() => setDebug((visible) => !visible), [])
-  const handleScore = useCallback((note: number | null) => {
+  const handleScore = useCallback((object: GameObject, note: number | null) => {
     const now = performance.now() / 1000
     const secondsSincePreviousCatch = lastCatchAt.current === null
       ? Number.POSITIVE_INFINITY
@@ -65,10 +65,8 @@ export function CatchGame() {
     lastCatchAt.current = now
 
     setScore(nextScore)
-    setLevelScore((current) => current + catchScore.points)
-    setCaughtObjects((current) => current + 1)
+    setCaughtObjects((current) => [...current, object])
     setCombo(catchScore.combo)
-    setHighestCombo((current) => Math.max(current, catchScore.combo))
     if (note !== null) musicPlayer.current?.playNote(note)
     if (nextScore > bestScore) setBestScore(nextScore)
 
@@ -151,9 +149,7 @@ export function CatchGame() {
       reportAmbienceError()
     }
     setTimeLeft(level.durationSeconds)
-    setLevelScore(0)
-    setCaughtObjects(0)
-    setHighestCombo(0)
+    setCaughtObjects([])
     comboRef.current = 0
     lastCatchAt.current = null
     setCombo(0)
@@ -177,9 +173,7 @@ export function CatchGame() {
     ambiencePlayer.current = null
     scoreRef.current = 0
     setScore(0)
-    setLevelScore(0)
-    setCaughtObjects(0)
-    setHighestCombo(0)
+    setCaughtObjects([])
     comboRef.current = 0
     lastCatchAt.current = null
     setCombo(0)
@@ -281,18 +275,7 @@ export function CatchGame() {
               <>
                 <p className="level-eyebrow">{isFinalLevel ? 'Game Complete' : 'Level Results'}</p>
                 <h1>{isFinalLevel ? 'Well Done!' : level.name}</h1>
-                <p>Objects caught: {caughtObjects}</p>
-                <p>Level score: {levelScore} points</p>
-                <p>Best combo: x{highestCombo} · best score: {bestScore}</p>
-                <p>
-                  Breakdown: {caughtObjects} × 100 = {caughtObjects * 100} base points,
-                  + {levelScore - caughtObjects * 100} multiplier points
-                  = {levelScore} points.
-                </p>
-                <p>
-                  Keep your combo going by catching the next object within 3 seconds.
-                  The multiplier increases by 1 for every 5 consecutive catches.
-                </p>
+                <CaughtObjectsList objects={caughtObjects} />
                 {isFinalLevel ? (
                   <>
                     <button type="button" onClick={continueAfterResults}>Back to Menu</button>

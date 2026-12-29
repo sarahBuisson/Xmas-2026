@@ -5,8 +5,12 @@ import scenerySvg from '../../../assets/objets-noel.svg'
 import { getSvgSceneryGeometry, getSvgSceneryTexture } from './svgSceneryResources'
 import type { SvgSceneryKind } from './svgSceneryAtlas'
 
+// useLoader's cache confuses TextureLoader with SVGLoader for a same URL, and StarVisual
+// loads this file with SVGLoader. The fragment gives the texture its own cache entry.
+const SCENERY_TEXTURE_URL = `${scenerySvg}#texture`
+
 export function SvgScenery({ kind, size }: { kind: SvgSceneryKind; size: number }) {
-  const source = useLoader(TextureLoader, scenerySvg)
+  const source = useLoader(TextureLoader, SCENERY_TEXTURE_URL)
   const texture = useMemo(() => getSvgSceneryTexture(source), [source])
   const geometry = useMemo(() => getSvgSceneryGeometry(kind), [kind])
 

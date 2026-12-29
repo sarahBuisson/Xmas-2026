@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" role="img" aria-labelledby="title description">
+  <title id="title">Christmas Panic</title>
+  <desc id="description">A winter game logo with presents, a gingerbread cookie and a snowflake tumbling into an open blue bag.</desc>
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".48" stop-color="#e6fbff"/>
+      <stop offset="1" stop-color="#8bd4ed"/>
+    </linearGradient>
+    <linearGradient id="deep-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#358fba"/>
+      <stop offset=".55" stop-color="#176393"/>
+      <stop offset="1" stop-color="#0b355e"/>
+    </linearGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9be6ef"/>
+      <stop offset=".35" stop-color="#42b1d0"/>
+      <stop offset="1" stop-color="#12618e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff6c9"/>
+      <stop offset="1" stop-color="#e6b45e"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/>
+      <feOffset in="blur" dx="3" dy="10" result="offset"/>
+      <feFlood flood-color="#061a34" flood-opacity=".5"/>
+      <feComposite in2="offset" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="crystal" fill="none" stroke="#dcfaff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0-38v76M-33-19l66 38M-33 19l66-38"/>
+      <path d="m-11-25 11 8 11-8m-22 50 11-8 11 8M-28-7l11-3-3-10M28 7l-11 3 3 10M-28 7l11 3-3 10M28-7l-11-3 3-10"/>
+    </g>
+    <g id="spark" fill="#f3feff">
+      <path d="M0-20Q3-3 20 0 3 3 0 20-3 3-20 0-3-3 0-20Z"/>
+    </g>
+  </defs>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M106 580C31 431 87 234 260 155" stroke="#7ed2eb" stroke-width="5" opacity=".6"/>
+    <path d="M123 601C35 460 69 268 202 174" stroke="#dafaff" stroke-width="2" opacity=".55"/>
+    <path d="M1184 103c114 36 167 119 163 216" stroke="#8bdaf0" stroke-width="4" opacity=".65"/>
+    <path d="M1202 123c81 37 121 97 128 161" stroke="#e0fbff" stroke-width="2" opacity=".55"/>
+  </g>
+  <g>
+    <use href="#spark" transform="translate(135 195) scale(.8)"/>
+    <use href="#spark" transform="translate(101 475) scale(.5)"/>
+    <use href="#spark" transform="translate(1120 89) scale(.7)"/>
+    <use href="#spark" transform="translate(1307 405) scale(.65)"/>
+    <use href="#spark" transform="translate(796 645) scale(.5)"/>
+    <circle cx="191" cy="135" r="5" fill="#c6f4ff"/>
+    <circle cx="1243" cy="158" r="4" fill="#eaffff"/>
+    <circle cx="91" cy="367" r="4" fill="#eaffff"/>
+    <circle cx="1312" cy="342" r="5" fill="#9cdef0"/>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <g transform="translate(161 290) rotate(-5 400 150)" font-family="'Trebuchet MS', Verdana, sans-serif" font-weight="900" stroke-linejoin="round" paint-order="stroke fill">
+      <text x="0" y="0" font-size="54" letter-spacing="12" fill="#d9faff" stroke="#10395d" stroke-width="8">A FESTIVE SCRAMBLE</text>
+      <text x="-5" y="131" font-size="121" letter-spacing="-2" fill="url(#ice)" stroke="#123b63" stroke-width="18">CHRISTMAS</text>
+      <text x="8" y="279" font-size="172" letter-spacing="4" fill="url(#ice)" stroke="#123b63" stroke-width="20">PANIC!</text>
+      <path d="M6 17h398" stroke="#a8e8f4" stroke-width="4" opacity=".9"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#c1effa" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 14" opacity=".85">
+    <path d="M756 177c100 0 177 70 202 175"/>
+    <path d="M1063 217c-17 42-10 74 9 111"/>
+    <path d="M1223 275c-7 49-41 90-83 115"/>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <g transform="translate(782 130) rotate(19)">
+      <rect x="-47" y="-35" width="94" height="75" rx="8" fill="#9ce5ee" stroke="#f1fdff" stroke-width="5"/>
+      <path d="M-47-10h94M0-35v75" fill="none" stroke="#fff1ba" stroke-width="13"/>
+      <path d="M0-35c-15-27-45-23-36-8 5 9 21 11 36 8Zm0 0c15-27 45-23 36-8-5 9-21 11-36 8Z" fill="none" stroke="#fff1ba" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1051 160) rotate(-17)">
+      <path d="M0-54c10 0 16 7 15 17l-2 9c6 4 11 8 15 14l10-2c10-2 17 4 17 13 0 8-5 13-13 15l-9 2c-1 6-3 11-7 15l5 8c5 9 2 17-6 21-8 3-14 0-19-7l-6-8-6 8c-5 7-11 10-19 7-8-4-11-12-6-21l5-8c-4-4-6-9-7-15l-9-2c-8-2-13-7-13-15 0-9 7-15 17-13l10 2c4-6 9-10 15-14l-2-9c-1-10 5-17 15-17Z" fill="#c88951" stroke="#f8d7a2" stroke-width="6"/>
+      <path d="M-18 25q8-5 15 0t15 0M-37-4l8 3m58 0 8-3" fill="none" stroke="#fff3db" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-10" cy="-19" r="3.5" fill="#553b31"/>
+      <circle cx="10" cy="-19" r="3.5" fill="#553b31"/>
+      <circle cx="0" cy="0" r="3.5" fill="#fff3db"/>
+      <circle cx="0" cy="13" r="3.5" fill="#fff3db"/>
+    </g>
+    <use href="#crystal" transform="translate(1228 218) rotate(14)"/>
+  </g>
+
+  <g filter="url(#soft-shadow)" transform="translate(1071 562)">
+    <path d="M-117-61c-39 35-73 91-75 137-3 80 62 111 192 111s195-31 192-111c-2-46-36-102-75-137-27 13-65 19-117 19s-90-6-117-19Z" fill="url(#fabric)" stroke="#d7f8ff" stroke-width="7"/>
+    <path d="M-140-77c10-35 63-53 140-53s130 18 140 53c-10 35-63 53-140 53s-130-18-140-53Z" fill="#c7f5fa" stroke="#e7feff" stroke-width="7"/>
+    <ellipse cy="-77" rx="111" ry="30" fill="#103f60"/>
+    <path d="M-140-77c10 34 63 53 140 53s130-19 140-53" fill="none" stroke="#f1ffff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-119-26Q0 2 119-26" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M5-15c-10 18-13 39-12 55M5-15c17 10 29 24 36 40" fill="none" stroke="#ffe8aa" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="5" cy="-15" r="9" fill="#fff4cc"/>
+    <path d="M-137 56q-12 27-9 54" fill="none" stroke="#e1fcff" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+    <path d="M-37 84q37-23 74 0-37 24-74 0Z" fill="#e6fbff" opacity=".85"/>
+    <use href="#crystal" transform="translate(0 84) scale(.48)" stroke="#237ca5"/>
+  </g>
+</svg>

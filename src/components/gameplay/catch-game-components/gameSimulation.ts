@@ -20,7 +20,14 @@ export function isOutsideField(x: number, z: number, shape: FieldShape, margin =
 
 export const BASKET_SPEED = 8
 const SPAWN_INTERVAL = 1
-const COLORS = ['#ffcc4d', '#ff6584', '#78dbff', '#a88bff', '#79e2a2']
+export const OBJECT_COLOR_NAMES: Record<string, string> = {
+  '#ffcc4d': 'yellow',
+  '#ff6584': 'pink',
+  '#78dbff': 'blue',
+  '#a88bff': 'purple',
+  '#79e2a2': 'green',
+}
+const COLORS = Object.keys(OBJECT_COLOR_NAMES)
 
 export interface GameObject {
   id: number

@@ -66,7 +66,7 @@ interface GameSceneProps {
   finale: boolean
   debug: boolean
   controlMode: GameControlMode
-  onScore: (note: number | null) => void
+  onScore: (object: GameObject, note: number | null) => void
   onMiss: (note: number) => void
   onToggleDebug: () => void
   onLevelComplete: () => void
@@ -279,7 +279,7 @@ export function GameScene({
         position: new Vector3(position.x, position.y, position.z),
       })
       setObjects([...game.current.objects])
-      onScore(resolveObjectNote(game.current, object, level.melody))
+      onScore(object, resolveObjectNote(game.current, object, level.melody))
     }
   }, [active, isSnowLevel, level.basket.style, level.melody, onScore])
 

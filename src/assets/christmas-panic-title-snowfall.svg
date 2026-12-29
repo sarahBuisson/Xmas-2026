@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title description">
+  <title id="title">Christmas Panic</title>
+  <desc id="description">A snowy game title with a gift, a cookie, and a snowflake falling toward an open blue bag.</desc>
+  <defs>
+    <linearGradient id="letters" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#eafcff"/>
+      <stop offset="1" stop-color="#8ed9f4"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#70d5eb"/>
+      <stop offset=".5" stop-color="#2996c7"/>
+      <stop offset="1" stop-color="#17618e"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff3ba"/>
+      <stop offset="1" stop-color="#e4b85b"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+      <feOffset in="blur" dy="7" result="offset"/>
+      <feFlood flood-color="#071e39" flood-opacity=".5"/>
+      <feComposite in2="offset" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="snowflake" fill="none" stroke="#dcfaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0-30v60M-26-15l52 30M-26 15l52-30"/>
+      <path d="m-8-20 8 6 8-6M-8 20l8-6 8 6M-21-5l8-2-2-8M21 5l-8 2 2 8M-21 5l8 2-2 8M21-5l-8-2 2-8"/>
+    </g>
+    <g id="sparkle" fill="#eaffff">
+      <path d="M0-20C2-7 7-2 20 0 7 2 2 7 0 20-2 7-7 2-20 0-7-2-2-7 0-20Z"/>
+    </g>
+  </defs>
+
+  <g fill="none" stroke="#9bdff3" stroke-linecap="round" opacity=".8">
+    <path d="M177 261C73 363 116 530 251 585" stroke-width="4" stroke-dasharray="3 13"/>
+    <path d="M1023 261c104 102 61 269-74 324" stroke-width="4" stroke-dasharray="3 13"/>
+  </g>
+  <g opacity=".95">
+    <use href="#sparkle" transform="translate(145 160) scale(.8)"/>
+    <use href="#sparkle" transform="translate(1060 182) scale(.7)"/>
+    <use href="#sparkle" transform="translate(181 474) scale(.55)"/>
+    <use href="#sparkle" transform="translate(1020 490) scale(.8)"/>
+    <use href="#snowflake" transform="translate(110 330) rotate(15) scale(.65)"/>
+    <use href="#snowflake" transform="translate(1090 343) rotate(-12) scale(.7)"/>
+    <circle cx="210" cy="226" r="5" fill="#b9efff"/>
+    <circle cx="989" cy="230" r="5" fill="#b9efff"/>
+    <circle cx="236" cy="539" r="4" fill="#eaffff"/>
+    <circle cx="964" cy="553" r="4" fill="#eaffff"/>
+  </g>
+
+  <g filter="url(#shadow)" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-weight="900" stroke-linejoin="round" paint-order="stroke fill">
+    <text x="600" y="160" font-size="108" letter-spacing="3" fill="url(#letters)" stroke="#123f68" stroke-width="15">CHRISTMAS</text>
+    <text x="600" y="277" font-size="132" letter-spacing="11" fill="url(#letters)" stroke="#123f68" stroke-width="16">PANIC!</text>
+  </g>
+  <path d="M303 78q18-12 37-3 15 7 29-1 17-9 34 1 15 8 31-1M724 76q18-10 34-1 15 8 30-1 16-9 32 1 15 8 31-1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+
+  <g fill="none" stroke="#d4f8ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" opacity=".8">
+    <path d="M338 417q76 18 143 115"/>
+    <path d="M864 415q-71 20-141 117"/>
+    <path d="M602 411v95"/>
+  </g>
+  <g filter="url(#shadow)">
+    <g transform="translate(326 367) rotate(-17)">
+      <rect x="-49" y="-33" width="98" height="77" rx="8" fill="#65cde8" stroke="#e1faff" stroke-width="5"/>
+      <rect x="-55" y="-46" width="110" height="20" rx="5" fill="#a5e9f5" stroke="#e1faff" stroke-width="4"/>
+      <path d="M0-46v90M-49 2h98" fill="none" stroke="url(#ribbon)" stroke-width="12"/>
+      <path d="M0-47c-8-27-39-29-35-12 3 10 18 14 35 12Zm0 0c8-27 39-29 35-12-3 10-18 14-35 12Z" fill="none" stroke="#ffe8a5" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(874 373) rotate(14)">
+      <circle r="49" fill="#dba66d" stroke="#ffdfaa" stroke-width="6"/>
+      <path d="M-31-18q11 6 21 0t21 0q11 6 20-1" fill="none" stroke="#fff7df" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#85543c">
+        <circle cx="-24" cy="2" r="5"/><circle cx="2" cy="-4" r="4"/><circle cx="22" cy="9" r="5"/><circle cx="-8" cy="24" r="5"/>
+      </g>
+    </g>
+    <use href="#snowflake" transform="translate(601 361) rotate(15) scale(1.15)"/>
+    <g transform="translate(600 590)">
+      <path d="M-100-50c-39 37-59 83-60 125-2 62 52 84 160 84s162-22 160-84c-1-42-21-88-60-125Z" fill="url(#bag)" stroke="#d9faff" stroke-width="7"/>
+      <ellipse cy="-51" rx="102" ry="31" fill="#0b466a" stroke="#d9faff" stroke-width="7"/>
+      <path d="M-99-55q11 21 38 24 61 10 122 0 27-3 38-24" fill="none" stroke="#a9ebf7" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-102-24q102 25 204 0" fill="none" stroke="url(#ribbon)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M0-17q-20 18-21 40M0-17q23 7 38 29" fill="none" stroke="#ffe6a1" stroke-width="7" stroke-linecap="round"/>
+      <circle cy="-17" r="9" fill="#fff0bd"/>
+      <use href="#snowflake" transform="translate(0 76) scale(.8)"/>
+      <path d="M-122 45q-12 24-11 45" fill="none" stroke="#e0fbff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+    </g>
+  </g>
+</svg>

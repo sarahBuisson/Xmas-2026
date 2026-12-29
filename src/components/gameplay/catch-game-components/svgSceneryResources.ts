@@ -25,8 +25,8 @@ export function getSvgSceneryGeometry(kind: SvgSceneryKind) {
 export function getSvgSceneryTexture(source: Texture) {
   const cached = textures.get(source)
   if (cached) return cached
-
-  const texture = source.clone()
+console.log(source)
+  const texture =  source.clone()
   texture.colorSpace = SRGBColorSpace
   texture.needsUpdate = true
   textures.set(source, texture)

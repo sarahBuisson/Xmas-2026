@@ -21,6 +21,7 @@ packages/*/node_modules
 
 # Editor directories and files
 .vscode/*
+.vitest-attachments/*
 !.vscode/extensions.json
 .idea
 .DS_Store

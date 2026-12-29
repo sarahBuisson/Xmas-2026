@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <g id="gift">
+    <path d="M25 65 H175 V175 H25 Z" fill="#d64c51"/>
+    <path d="M85 65 H115 V175 H85 Z" fill="#f3cf72"/>
+    <path d="M25 100 H175 V125 H25 Z" fill="#f3cf72"/>
+  </g>
+  <g id="star">
+    <path d="M100 15 L120 73 L181 73 L132 109 L150 170 L100 134 L50 170 L68 109 L19 73 L80 73 Z" fill="none" stroke="#fff"/>
+  </g>
+</svg>

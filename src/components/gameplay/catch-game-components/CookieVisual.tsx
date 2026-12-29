@@ -2,10 +2,10 @@ import { useCallback } from 'react'
 import cookiesSvg from '../../../assets/cookies.svg'
 import { ExtrudedSvg } from '../../../../packages/three/ExtrudedSvg/src/ExtrudedSvg'
 import { ObjectMaterial } from './ObjectMaterial'
+import { COOKIE_GROUP_COUNT } from './cookieVariants'
 import type { SVGResult } from 'three/examples/jsm/loaders/SVGLoader.js'
 import { DoubleSide } from 'three';
 
-const COOKIE_GROUP_COUNT = 15
 const COOKIE_THICKNESS = 0.06
 const COOKIE_RELIEF = 0.012
 

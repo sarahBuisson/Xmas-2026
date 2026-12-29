@@ -1,0 +1,26 @@
+{
+  "name": "@electron-three-boiler/extruded-svg",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/ExtrudedSvg.js",
+  "types": "./dist/ExtrudedSvg.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/ExtrudedSvg.d.ts",
+      "import": "./dist/ExtrudedSvg.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "vite build && tsc --build --force tsconfig.json"
+  },
+  "peerDependencies": {
+    "@react-three/fiber": ">=9.0.0",
+    "react": "^19.0.0",
+    "three": ">=0.150.0"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2",
+    "vite": "^8.0.10"
+  }
+}

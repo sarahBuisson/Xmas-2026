@@ -5,7 +5,7 @@
     "name": "Decorate the Tree",
     "ambience": "fire",
     "intro": "Oh no, halloween is finish and our christmas tree isn't ready yet! Quick, grabe some ornement !",
-    "durationSeconds": 45,
+    "durationSeconds": 90,
     "spawnInterval": 0.85,
     "basket": {
       "style": "tree",
@@ -32,7 +32,7 @@
     "name": "hotChocolat",
     "ambience": "fire",
     "intro": "Oh no, it's already cold outside and we haven't made coco yeat! Quick, prepare a mug !",
-    "durationSeconds": 45,
+    "durationSeconds": 90,
     "spawnInterval": 0.8,
     "basket": {
       "style": "mug",
@@ -64,7 +64,7 @@
     "name": "Champagne Flute",
     "ambience": "crowd",
     "intro": "Oh no! Its almost midnight and our glass are empty! Quick, Fill the flute to the brim without spilling a drop.",
-    "durationSeconds": 40,
+    "durationSeconds": 90,
     "spawnInterval": 0.6,
     "basket": {
       "style": "champagne",
@@ -97,7 +97,7 @@
     "name": "Toy Workshop",
     "ambience": "fire",
     "intro": "Oh no, the gift box is empty ! Quick, pack some toys!",
-    "durationSeconds": 45,
+    "durationSeconds": 90,
     "spawnInterval": 1,
     "basket": {
       "style": "gift",
@@ -124,7 +124,7 @@
     "name": "Santa's Sleigh",
     "ambience": "wind",
     "intro": "Oh no, Santa's sleigh is waiting for its presents. Load it up before takeoff!",
-    "durationSeconds": 45,
+    "durationSeconds": 90,
     "spawnInterval": 0.9,
     "basket": {
       "style": "sleigh",
@@ -151,7 +151,7 @@
     "name": "Christmas Stocking",
     "ambience": "fire",
     "intro": "Oh no, The big stocking is hung up but empty.Quick, fill it with treats!",
-    "durationSeconds": 45,
+    "durationSeconds": 90,
     "spawnInterval": 0.8,
     "basket": {
       "style": "stocking",
@@ -178,7 +178,7 @@
     "name": "Christmas Oven",
     "ambience": "fire",
     "intro": "Oh no, it's christmas diner but the food isn't ready! Quick, fill the oven with food!",
-    "durationSeconds": 45,
+    "durationSeconds": 90,
     "spawnInterval": 0.85,
     "basket": {
       "style": "oven",
@@ -205,7 +205,7 @@
     "name": "Snowball",
     "ambience": "wind",
     "intro": "Oh no, it's snowing but there is no snowmen in our garden ! Quick,  Catch snowballs to grow one, then decorate it!",
-    "durationSeconds": 45,
+    "durationSeconds": 90,
     "spawnInterval": 0.7,
     "basket": {
       "style": "snowball",
@@ -232,7 +232,7 @@
     "name": "Cookie Plate",
     "ambience": "fire",
     "intro": "Oh no, Santa is comming but we haven't any cookie ready ! Quick, Catch them on your plate.",
-    "durationSeconds": 45,
+    "durationSeconds": 90,
     "spawnInterval": 0.85,
     "basket": {
       "style": "plate",

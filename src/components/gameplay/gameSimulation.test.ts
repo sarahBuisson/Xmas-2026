@@ -13,7 +13,7 @@ import {
   OBJECT_SPAWN_HEIGHT,
   stepGame,
 } from './catch-game-components/gameSimulation'
-import { LEVELS } from '@config/levels.ts'
+import { LEVELS } from '../../config/levels'
 import { calculateCatchScore } from './catch-game-components/scoring'
 import { getLiquidFillHeight, getLiquidRisePerDrop, getLiquidShape, getLiquidSurfaceHeight, LIQUID_MAX_HEIGHT } from './catch-game-components/liquid'
 import {
@@ -217,6 +217,18 @@ describe('catch game simulation', () => {
     expect(state.objects.map((object) => object.kind)).toEqual(['cookie', 'cookie'])
   })
 
+  it('spawns and captures roast chicken in the oven level', () => {
+    const level = LEVELS.find((entry) => entry.basket.style === 'oven')!
+    const index = level.objects.indexOf('pouletRoti')
+    expect(index).toBeGreaterThanOrEqual(0)
+    const state = createGameState()
+    const random = () => (index + 0.5) / level.objects.length
+    stepGame(state, level.spawnInterval, { x: 0, z: 0 }, random, level.spawnInterval, level.objects, level.melody)
+    expect(state.objects[0].kind).toBe('pouletRoti')
+    expect(captureObject(state, state.objects[0].id)).toBe(true)
+    expect(state.caughtObjects[0].kind).toBe('pouletRoti')
+  })
+
   it('assigns Christmas melodies to background music and captured objects', () => {
     const titles = LEVELS.map((level) => level.music.title)
     expect(titles).toContain('Vive le vent')
@@ -234,7 +246,7 @@ describe('catch game simulation', () => {
 
   it('grows the snowball for snowball catches and keeps its full radius inside the field', () => {
     const level = LEVELS.find((entry) => entry.basket.style === 'snowball')!
-    expect(level.objects).toEqual(['snowball', 'snowball', 'snowball', 'carrot', 'hat', 'scarf'])
+    expect(level.objects).toEqual(['snowball', 'snowball', 'snowball', 'carrot', 'hat', 'scarf', 'snowmanHead', 'snowmanBranch'])
     expect(getSnowballRadius(0)).toBeCloseTo(BASKET_RADIUS)
     expect(getSnowballRadius(1)).toBeGreaterThan(getSnowballRadius(0))
     expect(getSnowballRadius(1000)).toBe(MAX_SNOWBALL_RADIUS)
@@ -243,6 +255,21 @@ describe('catch game simulation', () => {
     state.basket.x = FIELD_HALF_SIZE - BASKET_RADIUS
     stepGame(state, 0, { x: 0, z: 0 }, Math.random, 1, level.objects, level.melody, undefined, MAX_SNOWBALL_RADIUS)
     expect(state.basket.x).toBeCloseTo(FIELD_HALF_SIZE - MAX_SNOWBALL_RADIUS)
+  })
+
+  it('spawns and captures snowman heads and branch arms in the snowball level', () => {
+    const level = LEVELS.find((entry) => entry.basket.style === 'snowball')!
+    for (const kind of ['snowmanHead', 'snowmanBranch'] as const) {
+      const state = createGameState()
+      const index = level.objects.indexOf(kind)
+      expect(index).toBeGreaterThanOrEqual(0)
+      const random = () => (index + 0.5) / level.objects.length
+      stepGame(state, level.spawnInterval, { x: 0, z: 0 }, random, level.spawnInterval, level.objects, level.melody)
+      expect(state.objects[0].kind).toBe(kind)
+      expect(captureObject(state, state.objects[0].id)).toBe(true)
+      expect(state.caughtObjects[0].kind).toBe(kind)
+      expect(state.score).toBe(1)
+    }
   })
 
   it('rolls the snowball and its accessories in proportion to movement and radius', () => {

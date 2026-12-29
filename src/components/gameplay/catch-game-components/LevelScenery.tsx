@@ -5,6 +5,7 @@ import { ChampagneGlassDecoration } from './ChampagneGlassDecoration'
 import { SvgScenery } from './SvgScenery'
 import { isSvgSceneryKind } from './svgSceneryAtlas'
 import { FIELD_HALF_SIZE, GROUND_Y } from './gameSimulation'
+import { SnowMaterial } from './SnowMaterial'
 import { createSkyLayout, createWallLayout } from './sceneryLayout'
 import type { ObstaclePlacement } from './sceneryLayout'
 import type { LevelDefinition, WallObjectKind } from './levelTypes'
@@ -102,7 +103,7 @@ export function ThemedFloor({ style, shape }: { style: 'tablecloth' | 'snow'; sh
     return (
       <mesh position={[0, GROUND_Y, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         {shape === 'circle' ? <circleGeometry args={[FIELD_HALF_SIZE, 128]} /> : <planeGeometry args={[FIELD_HALF_SIZE * 2, FIELD_HALF_SIZE * 2]} />}
-        <meshStandardMaterial color="#edf8ff" />
+        <SnowMaterial />
       </mesh>
     )
   }

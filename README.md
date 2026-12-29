@@ -38,7 +38,7 @@ En arrière-plan du titre et du menu, des lots d'objets de chaque niveau défile
 
 Une version synthétisée au carillon de « Vive le vent » accompagne le titre et les menus en boucle, sans interruption entre les deux écrans. Si le navigateur bloque la lecture automatique, la musique démarre à la première interaction. Elle s'arrête dès l'entrée sur la page du niveau, avant sa musique.
 
-Dans le niveau Boule de neige, chaque boule attrapée agrandit le panier, tandis que les carottes, chapeaux et écharpes restent collés à sa surface et tournent avec lui lorsqu'il roule. Les boules ratées s'accumulent au sol et les déplacements laissent des traces persistantes dans la neige. La surface déformée est visuelle : les collisions avec le sol restent planes.
+Dans le niveau Boule de neige, chaque boule attrapée agrandit le panier, tandis que les carottes, chapeaux, écharpes, têtes et bras en branches restent collés à sa surface et tournent avec lui lorsqu'il roule. Les boules ratées s'accumulent au sol et les déplacements laissent des traces persistantes dans la neige. La surface déformée est visuelle : les collisions avec le sol restent planes.
 
 Dans la partie, deplacez le panier avec les fleches ou ZQSD ; le mouvement suit l'orientation de la camera. Faites glisser la souris pour tourner la vue et utilisez la molette pour zoomer. Appuyez sur F3 pour afficher les colliders de la zone intérieure.
 

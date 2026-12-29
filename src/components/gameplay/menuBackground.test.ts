@@ -3,15 +3,26 @@ import { LEVELS } from '../../config/levels'
 import { createBackgroundGroups, getBackgroundPosition } from '../menu/backgroundLayout'
 
 describe('menu background', () => {
-  it('creates a group of three to five objects from every level at different depths', () => {
+  it('creates groups from levels with eligible objects at different depths', () => {
     const groups = createBackgroundGroups(LEVELS)
-    expect(groups.map((group) => group.levelId)).toEqual(LEVELS.map((level) => level.id))
-    for (const [index, group] of groups.entries()) {
+    expect(groups.map((group) => group.levelId)).toEqual(
+      LEVELS.filter((level) => level.objects.some((kind) => kind !== 'droplet')).map((level) => level.id),
+    )
+    for (const group of groups) {
+      const level = LEVELS.find((entry) => entry.id === group.levelId)!
       expect(group.objects.length).toBeGreaterThanOrEqual(3)
       expect(group.objects.length).toBeLessThanOrEqual(5)
-      expect(group.objects.every((object) => LEVELS[index].objects.includes(object.kind))).toBe(true)
+      expect(group.objects.every((object) => level.objects.includes(object.kind))).toBe(true)
+      expect(group.objects.every((object) => object.kind !== 'droplet')).toBe(true)
     }
     expect(new Set(groups.map((group) => group.depth)).size).toBeGreaterThan(1)
+  })
+
+  it('omits levels containing only droplets without producing empty objects', () => {
+    const dropletOnly = { ...LEVELS[0], objects: ['droplet' as const] }
+    const groups = createBackgroundGroups([dropletOnly, LEVELS[1]])
+    expect(groups.map((group) => group.levelId)).toEqual([LEVELS[1].id])
+    expect(groups[0].objects.every((object) => object.kind !== 'droplet' && object.kind !== undefined)).toBe(true)
   })
 
   it('moves each group from above to below the screen before restarting in another column', () => {

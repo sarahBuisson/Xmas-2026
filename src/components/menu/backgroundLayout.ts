@@ -7,14 +7,18 @@ const OBJECT_OFFSETS: ReadonlyArray<readonly [number, number]> = [
 ]
 
 export function createBackgroundGroups(levels: readonly LevelDefinition[]) {
-  return levels.map((level, index) => {
+  const eligibleLevels = levels
+    .map((level, index) => ({ level, index, objects: level.objects.filter((kind) => kind !== 'droplet') }))
+    .filter(({ objects }) => objects.length > 0)
+
+  return eligibleLevels.map(({ level, index, objects }) => {
     return {
       levelId: level.id,
       depth: DEPTHS[index % DEPTHS.length],
       duration: 10 + index % 4 * 1.5,
       phase: index / levels.length,
       objects: OBJECT_OFFSETS.slice(0, 3 + index % 3).map(([offsetX, offsetY], objectIndex) => ({
-        kind: level.objects[objectIndex % level.objects.length],
+        kind: objects[objectIndex % objects.length],
         color: objectIndex % 2 === 0 ? level.basket.color : level.basket.trimColor,
         variant: index * 5 + objectIndex,
         x: offsetX,

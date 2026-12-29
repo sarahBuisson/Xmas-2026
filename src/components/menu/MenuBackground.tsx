@@ -5,6 +5,7 @@ import { Group, Vector3 } from 'three'
 import { LEVELS } from '@config/levels'
 import { ObjectVisual } from '../gameplay/catch-game-components/ObjectVisual'
 import { createBackgroundGroups, getBackgroundPosition } from './backgroundLayout'
+import { NightSkyBackground } from './NightSkyBackground'
 
 const groups = createBackgroundGroups(LEVELS)
 
@@ -18,7 +19,7 @@ export function MenuBackground({ blurEnabled = false }: { blurEnabled?: boolean 
         frameloop="demand"
       >
         <BackgroundFrameLoop />
-        <color attach="background" args={['#174b32']} />
+        <NightSkyBackground />
         <ambientLight intensity={1.6} />
         <directionalLight position={[2, 10, 5]} intensity={3} />
         <Suspense fallback={null}>

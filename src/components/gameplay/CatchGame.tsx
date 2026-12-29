@@ -224,19 +224,7 @@ export function CatchGame() {
           {(musicError || ambienceError) && (
             <p role="status">{[musicError, ambienceError].filter(Boolean).join(' ')}</p>
           )}
-          {combo > 0 && (
-            <p className="combo-feedback">
-              Combo x{combo} · multiplier x{Math.floor(combo / 5) + 1}
-            </p>
-          )}
-          <p>
-            {controlMode === 'keyboard'
-              ? 'Arrow keys, WASD, or ZQSD: move the basket · Mouse: rotate the view'
-              : controlMode === 'mouse'
-                ? 'Mouse: move the basket · Arrow keys, WASD, or ZQSD: steer the camera'
-                : 'Tap or click the screen to move the basket there'}
-            {' · F3 or X: toggle collision debug'}
-          </p>
+
           {debug && (
             <div className="debug-controls">
               <p>FPS : {fps}</p>

@@ -5,6 +5,9 @@ import { GoldMaterial } from './GoldMaterial'
 import { DROPLET_RADIUS, LIQUID_COLOR } from './liquid'
 import { CookieVisual } from './CookieVisual'
 import { StarVisual } from './StarVisual'
+import { ScarfVisual } from './ScarfVisual'
+import { SnowmanBranch, SnowmanHead } from './SnowmanAccessories'
+import { RoastChickenVisual } from './RoastChickenVisual'
 import { RoundedBoxGeometry } from '@react-three/drei'
 
 // Ordered like the box geometry faces: +X, -X, +Y, -Y, +Z, -Z
@@ -34,6 +37,14 @@ export function ObjectVisual({
         <ObjectMaterial color="#f5fbff" silhouette={silhouette} />
       </mesh>
     )
+  }
+
+  if (kind === 'snowmanHead') {
+    return <SnowmanHead silhouette={silhouette} />
+  }
+
+  if (kind === 'snowmanBranch') {
+    return <SnowmanBranch silhouette={silhouette} />
   }
 
   if (kind === 'carrot') {
@@ -73,18 +84,11 @@ export function ObjectVisual({
   }
 
   if (kind === 'scarf') {
-    return (
-      <group>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.14, 0.06, 8, 20]} />
-          <ObjectMaterial color="#cf3c50" silhouette={silhouette} />
-        </mesh>
-        <mesh position={[0.12, -0.13, 0]}>
-          <boxGeometry args={[0.1, 0.26, 0.08]} />
-          <ObjectMaterial color="#cf3c50" silhouette={silhouette} />
-        </mesh>
-      </group>
-    )
+    return <ScarfVisual silhouette={silhouette} />
+  }
+
+  if (kind === 'pouletRoti') {
+    return <RoastChickenVisual silhouette={silhouette} />
   }
 
   if (kind === 'droplet') {

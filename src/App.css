@@ -7,6 +7,11 @@
   color: var(--color-white);
 }
 
+.app-shell.is-title,
+.app-shell.is-menu {
+  background: radial-gradient(circle at center, #34569c 0%, #1a2c5e 45%, #080f2b 100%);
+}
+
 .title-screen {
   position: relative;
   min-height: 100svh;
@@ -14,7 +19,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   text-align: center;
   cursor: pointer;
   animation: fadeIn 350ms ease-out;
@@ -24,10 +29,30 @@
   margin: 0;
 }
 
+.title-logo-wrap {
+  position: relative;
+  width: min(900px, 94vw);
+}
+
 .title-logo {
   display: block;
-  width: min(900px, 94vw);
-  max-height: 70svh;
+  width: 100%;
+  max-height: 58svh;
+}
+
+.title-tree-overlay {
+  position: absolute;
+  top: 32%;
+  left: 35%;
+  width: 13%;
+  height: 21%;
+  pointer-events: none;
+}
+
+.title-decoration-row {
+  width: min(900px, 94vw, 84svh);
+  aspect-ratio: 3 / 1;
+  pointer-events: none;
 }
 
 .title-screen p {

@@ -2,6 +2,7 @@
   {
     "id": 1,
     "fieldShape": "circle",
+    "isSnowLevel": true,
     "name": "Decorate the Tree",
     "ambience": "fire",
     "intro": "Oh no, halloween is finish and our christmas tree isn't ready yet! Quick, grabe some ornement !",
@@ -12,7 +13,7 @@
       "color": "#256b45",
       "trimColor": "#d2aa4a"
     },
-    "objects": ["star", "bell", "candyCane", "parcel"],
+    "objects": ["star", "parcel"],
     "melodyLanes": [-4, -2, 0, 2, 4, 1, -2],
     "scenery": {
       "background": "#102b20",
@@ -29,9 +30,9 @@
   {
     "id": 2,
     "fieldShape": "circle",
-    "name": "hotChocolat",
+    "name": "Hot chocolate",
     "ambience": "fire",
-    "intro": "Oh no, it's already cold outside and we haven't made coco yeat! Quick, prepare a mug !",
+    "intro": "Oh no, it's already cold outside and we haven't made coco yet! Quick, fill your mug !",
     "durationSeconds": 90,
     "spawnInterval": 0.8,
     "basket": {
@@ -52,7 +53,7 @@
       "grid": "#b88b66",
       "gridFade": "#76543d",
       "floor": "tablecloth",
-      "wall": ["silhouette", "svgCupboard", "svgWindow"],
+      "wall": ["svgSilhouette", "svgCupboard", "svgWindow"],
       "sky": ["star"],
       "obstacles": []
     },
@@ -85,7 +86,7 @@
       "grid": "#c99ac0",
       "gridFade": "#6e4a68",
       "floor": "tablecloth",
-      "wall": ["silhouette"],
+      "wall": ["svgSilhouette"],
       "sky": ["star"],
       "obstacles": ["champagneGlass"]
     },
@@ -112,7 +113,7 @@
       "grid": "#5e7aa3",
       "gridFade": "#344760",
       "floor": "default",
-      "wall": ["silhouette", "svgSantaHouse", "svgWindow"],
+      "wall": [ "svgSantaHouse", "svgWindow"],
       "sky": ["svgStar"],
       "obstacles": []
     },
@@ -131,7 +132,7 @@
       "color": "#a92f3b",
       "trimColor": "#e6b85c"
     },
-    "objects": ["parcel", "bell", "star"],
+    "objects": ["parcel", "star"],
     "melodyLanes": [-4, -2, 0, 2, 4, 2, 0, -2],
     "scenery": {
       "background": "#142b35",
@@ -158,7 +159,7 @@
       "color": "#bd3148",
       "trimColor": "#f6e8cd"
     },
-    "objects": ["gumdrop", "candyCane", "candy"],
+    "objects": ["gumdrop", "candy"],
     "melodyLanes": [-4, -2, 0, 2, 4, 2, 0, -2],
     "scenery": {
       "background": "#302039",
@@ -185,7 +186,7 @@
       "color": "#d8d2c8",
       "trimColor": "#8f969e"
     },
-    "objects": ["cookie", "tomato", "bread"],
+    "objects": ["cookie", "tomato", "bread", "pouletRoti"],
     "melodyLanes": [-4, -1, 2, 4, 1, -2, -4, 0],
     "scenery": {
       "background": "#3a2418",
@@ -201,7 +202,7 @@
   },
   {
     "id": 8,
-    "fieldShape": "square",
+    "fieldShape": "circle",
     "name": "Snowball",
     "ambience": "wind",
     "intro": "Oh no, it's snowing but there is no snowmen in our garden ! Quick,  Catch snowballs to grow one, then decorate it!",
@@ -212,14 +213,14 @@
       "color": "#f5fbff",
       "trimColor": "#b9dbe9"
     },
-    "objects": ["snowball", "snowball", "snowball", "carrot", "hat", "scarf"],
+    "objects": ["snowball", "snowball", "snowball", "carrot", "hat", "scarf", "snowmanHead", "snowmanBranch"],
     "melodyLanes": [-4, -2, 0, 2, 4, 1, -2],
     "scenery": {
       "background": "#b8d7e8",
       "ground": "#e9f4f8",
       "grid": "#d6ebf4",
       "gridFade": "#e9f4f8",
-      "floor": "default",
+      "floor": "snow",
       "wall": ["tree", "svgTree", "svgChristmasTree"],
       "sky": ["star", "svgCloud"],
       "obstacles": []

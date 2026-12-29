@@ -34,4 +34,24 @@ describe('summarizeCaughtObjects', () => {
 
     expect(summary.map((line) => line.variations)).toEqual([[], []])
   })
+
+  it('labels snowman heads and branch arms without color variations', () => {
+    expect(summarizeCaughtObjects([
+      caught(0, 'snowmanHead'),
+      caught(1, 'snowmanBranch'),
+      caught(2, 'snowmanBranch', '#78dbff'),
+    ])).toEqual([
+      { kind: 'snowmanHead', label: 'Snowman head', count: 1, variations: [] },
+      { kind: 'snowmanBranch', label: 'Branch arm', count: 2, variations: [] },
+    ])
+  })
+
+  it('summarizes roast chickens without random color variations', () => {
+    expect(summarizeCaughtObjects([
+      caught(0, 'pouletRoti'),
+      caught(1, 'pouletRoti', '#78dbff'),
+    ])).toEqual([
+      { kind: 'pouletRoti', label: 'Roast chicken', count: 2, variations: [] },
+    ])
+  })
 })

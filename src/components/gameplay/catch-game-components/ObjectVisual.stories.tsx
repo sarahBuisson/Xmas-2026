@@ -20,7 +20,10 @@ const objectKinds: FallingObjectKind[] = [
   'cookie',
   'tomato',
   'bread',
+  'pouletRoti',
   'snowball',
+  'snowmanHead',
+  'snowmanBranch',
   'carrot',
   'hat',
   'scarf',
@@ -41,7 +44,10 @@ const objectColors: Partial<Record<FallingObjectKind, string>> = {
   cookie: '#bd8048',
   tomato: '#d63a2f',
   bread: '#d9a066',
+  pouletRoti: '#c87930',
   snowball: '#f5fbff',
+  snowmanHead: '#f5fbff',
+  snowmanBranch: '#765036',
   carrot: '#ed842d',
   hat: '#26364a',
   scarf: '#cf3c50',
@@ -92,6 +98,21 @@ export const ObjectPreview: Story = {
       </Canvas>
     </div>
   ),
+}
+
+export const SnowmanHead: Story = {
+  ...ObjectPreview,
+  args: { kind: 'snowmanHead' },
+}
+
+export const RoastChicken: Story = {
+  ...ObjectPreview,
+  args: { kind: 'pouletRoti' },
+}
+
+export const SnowmanBranch: Story = {
+  ...ObjectPreview,
+  args: { kind: 'snowmanBranch' },
 }
 
 export const AllObjects: Story = {

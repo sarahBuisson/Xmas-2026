@@ -13,7 +13,10 @@ export type FallingObjectKind =
   | 'cookie'
   | 'tomato'
   | 'bread'
+  | 'pouletRoti'
   | 'snowball'
+  | 'snowmanHead'
+  | 'snowmanBranch'
   | 'carrot'
   | 'hat'
   | 'scarf'
@@ -37,6 +40,7 @@ export type GroundStyle = 'default' | 'tablecloth' | 'snow'
 export interface LevelDefinition {
   id: number
   fieldShape: import('./gameSimulation').FieldShape
+  isSnowLevel?: boolean
   name: string
   intro: string
   durationSeconds: number

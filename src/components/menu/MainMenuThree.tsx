@@ -1,4 +1,4 @@
-import { OrbitControls, Text } from '@react-three/drei'
+import { OrbitControls, RoundedBox, Text } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { MENU_ITEMS } from '@config/menuConfig'
 import type { Keybinds } from '@models/Keybinds'
@@ -23,16 +23,14 @@ function ThreeMenuButton({ label, position, active, onHover, onClick }: ThreeMen
 
   return (
     <group position={position} onPointerEnter={onHover} onPointerMove={onHover} onClick={onClick}>
-      <mesh>
-        <boxGeometry args={[3.2, 0.6, 0.25]} />
+      <RoundedBox args={[3.2, 0.6, 0.25]} radius={0.12} smoothness={6}>
         <meshStandardMaterial color={wrappingColor} emissive={active ? '#256b45' : '#174b32'} roughness={0.55} />
-      </mesh>
-      <mesh position={[0, 0.25, 0.015]}>
-        <boxGeometry args={[3.3, 0.16, 0.3]} />
+      </RoundedBox>
+      <RoundedBox args={[3.3, 0.16, 0.3]} radius={0.075} smoothness={6} position={[0, 0.25, 0.015]}>
         <meshStandardMaterial color={wrappingColor} roughness={0.45} />
-      </mesh>
+      </RoundedBox>
       <mesh position={[-1.18, 0, 0.13]}>
-        <boxGeometry args={[0.22, 0.6, 0.02]} />
+        <boxGeometry args={[0.22, 0.54, 0.02]} />
         <meshStandardMaterial color={ribbonColor} metalness={0.15} roughness={0.4} />
       </mesh>
       <mesh position={[-1.18, 0.25, 0.17]}>

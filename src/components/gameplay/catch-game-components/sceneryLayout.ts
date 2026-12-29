@@ -31,9 +31,9 @@ export function createWallLayout(kinds: WallObjectKind[]) {
   return [12, 16].flatMap((radius, ring) =>
     Array.from({ length: ring === 0 ? 16 : 20 }, (_, index) => {
       const count = ring === 0 ? 16 : 20
-      const angle = (index + ring * 0.5) * Math.PI * 2 / count
+      const angle = (index + ring * 0.5) * Math.PI * 2 / count + radius
       return {
-        kind: kinds[(index + ring) % kinds.length],
+        kind: kinds[(index + ring+radius) % kinds.length],
         x: Math.sin(angle) * radius,
         z: Math.cos(angle) * radius,
         rotation: angle + Math.PI,

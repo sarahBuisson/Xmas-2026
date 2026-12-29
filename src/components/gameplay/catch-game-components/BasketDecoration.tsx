@@ -80,6 +80,8 @@ export function BasketDecoration({ level, hingeMotion }: { level: LevelDefinitio
   }
   if (style === 'mug') {
     return <MugDecoration color={color} trimColor={trimColor} />
+  }  if (style === 'snow') {
+    return <SnowballBasket color={color} trimColor={trimColor} />
   }
 
   return (

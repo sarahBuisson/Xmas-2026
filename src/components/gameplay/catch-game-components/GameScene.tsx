@@ -445,7 +445,7 @@ export function GameScene({
       <ambientLight intensity={1.2} />
       <directionalLight position={[5, 10, 4]} intensity={2} />
       <LevelScenery scenery={level.scenery} obstacles={obstacles} />
-      {isSnowLevel ? (
+      {level.scenery.floor === 'snow' ? (
         <SnowFloor game={game} consumeMarks={consumeSnowMarks} radius={snowballRadius} active={active} shape={fieldShape} />
       ) : level.scenery.floor !== 'default' ? (
         <ThemedFloor style={level.scenery.floor} shape={fieldShape} />

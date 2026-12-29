@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { PlaneGeometry } from 'three'
 import { FIELD_HALF_SIZE, GROUND_Y } from './gameSimulation'
 import { applySnowMark, getSnowVertexPosition, SNOW_BASE_HEIGHT, SNOW_RESOLUTION, SNOW_TRACK_RADIUS_FACTOR } from './snow'
+import { SnowMaterial } from './SnowMaterial'
 import type { FieldShape, GameState } from './gameSimulation'
 import type { SnowMark } from './snow'
 import type { RefObject } from 'react'
@@ -57,7 +58,7 @@ export function SnowFloor({
 
   return (
     <mesh geometry={geometry} position={[0, GROUND_Y, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-      <meshStandardMaterial color="#edf8ff" roughness={0.88} />
+      <SnowMaterial />
     </mesh>
   )
 }

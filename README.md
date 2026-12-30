@@ -50,7 +50,7 @@ Le message affiché avant la liste des objets attrapés se configure pour chaque
 
 Le décor de chaque niveau est défini dans `scenery` : `floor` choisit le sol (`default`, `tablecloth` ou `snow`), `wall` les objets disposés sur deux cercles (`silhouette`, `tree`, `house`), et `sky` les objets du ciel (`star`, `moon`). `obstacles` contient les types d'obstacles placés aléatoirement avant le départ (actuellement `champagneGlass`) ; une liste vide désactive les obstacles. Ils bloquent le panier et interagissent avec les objets en chute.
 
-Les illustrations de `src/assets/objets-noel.svg` sont aussi disponibles dans `wall` et `sky` : `svgStar`, `svgMoon`, `svgCloud`, `svgHouse`, `svgSantaHouse`, `svgTree`, `svgChristmasTree`, `svgCupboard`, `svgWindow`, `svgSilhouette`, `svgTable` et `svgArmchair`. Elles sont affichées comme des images plates ; les décors existants restent disponibles. La disposition en grille du SVG est utilisée pour isoler chaque illustration.
+Les illustrations de `src/assets/objets-noel.svg` sont aussi disponibles dans `wall` et `sky` : `svgStar`, `svgMoon`, `svgCloud`, `svgHouse`, `svgSantaHouse`, `svgTree`, `svgChristmasTree`, `svgCupboard`, `svgWindow`, `svgSilhouette`, `svgTable`, `svgArmchair` et `svgFireplace`. Chaque groupe SVG est extrudé en 3D, avec ses couleurs et ses contours ; les décors existants restent disponibles.
 
 Le paquet cadeau possède deux rabats ouverts. Le four possède quatre ouvertures rondes par lesquelles les objets peuvent entrer.
 

@@ -22,7 +22,7 @@
       "grid": "#77aa88",
       "gridFade": "#365e50",
       "floor": "snow",
-      "wall": ["tree", "svgTree", "svgChristmasTree"],
+      "wall": ["tree"],
       "sky": ["star", "svgCloud"],
       "obstacles": []
     },
@@ -55,7 +55,7 @@
       "grid": "#b88b66",
       "gridFade": "#76543d",
       "floor": "tablecloth",
-      "wall": ["svgSilhouette", "svgCupboard", "svgWindow"],
+      "wall": [],
       "sky": ["star"],
       "obstacles": []
     },
@@ -89,7 +89,7 @@
       "grid": "#c99ac0",
       "gridFade": "#6e4a68",
       "floor": "tablecloth",
-      "wall": ["svgSilhouette"],
+      "wall": [],
       "sky": ["star"],
       "obstacles": ["champagneGlass"]
     },
@@ -117,7 +117,7 @@
       "grid": "#5e7aa3",
       "gridFade": "#344760",
       "floor": "default",
-      "wall": [ "svgSantaHouse", "svgWindow"],
+      "wall": [],
       "sky": ["svgStar"],
       "obstacles": []
     },
@@ -145,7 +145,7 @@
       "grid": "#77aa88",
       "gridFade": "#365e50",
       "floor": "snow",
-      "wall": ["tree", "house", "svgHouse", "svgSantaHouse", "svgTree", "svgChristmasTree"],
+      "wall": ["tree", "house"],
       "sky": ["svgStar", "svgMoon", "svgCloud"],
       "obstacles": []
     },
@@ -173,7 +173,7 @@
       "grid": "#d79a5c",
       "gridFade": "#8a5a3a",
       "floor": "default",
-      "wall": ["silhouette", "svgCupboard", "svgWindow", "svgTable"],
+      "wall": ["silhouette"],
       "sky": ["star"],
       "obstacles": []
     },
@@ -201,7 +201,7 @@
       "grid": "#d6ebf4",
       "gridFade": "#e9f4f8",
       "floor": "snow",
-      "wall": ["tree", "svgTree", "svgChristmasTree"],
+      "wall": ["tree"],
       "sky": ["star", "svgCloud"],
       "obstacles": []
     },

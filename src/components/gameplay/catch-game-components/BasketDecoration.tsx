@@ -10,6 +10,7 @@ import { PlateDecoration } from './PlateDecoration'
 import { SleighDecoration } from './SleighDecoration'
 import { TreeDecoration } from './TreeDecoration'
 import { MugDecoration } from './MugDecoration'
+import { SnowballBasket } from '@components/gameplay/catch-game-components/SnowballBasket.tsx';
 
 export function BasketDecoration({ level, hingeMotion }: { level: LevelDefinition; hingeMotion: RefObject<number> }): ReactNode {
   const { style, color, trimColor } = level.basket
@@ -80,8 +81,8 @@ export function BasketDecoration({ level, hingeMotion }: { level: LevelDefinitio
   }
   if (style === 'mug') {
     return <MugDecoration color={color} trimColor={trimColor} />
-  }  if (style === 'snow') {
-    return <SnowballBasket color={color} trimColor={trimColor} />
+  }  if (style === 'snowball') {
+    return <SnowballBasket  />
   }
 
   return (

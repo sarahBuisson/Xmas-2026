@@ -12,6 +12,6 @@ import { ExtrudedSvg } from '@electron-three-boiler/extruded-svg'
 
 Use `selectGroup` to select an SVG element dynamically, `size` to center and fit it to a maximum width or height, and `selectVisible` to choose which paths to render without changing the model's bounds. Geometries are shared for the same loaded SVG, selected group, processing function and size, so use a stable `customProcess` function.
 
-Set `includeUnfilled` to extrude the enclosed interior of paths marked `fill="none"`; SVG strokes themselves are not extruded.
+Set `includeUnfilled` to extrude the enclosed interior of paths marked `fill="none"`. Alternatively, `includeStrokes` renders SVG strokes as flat surfaces above the extruded paths; provide `customStrokeMaterial` for their material and `doubleSidedStrokes` to show them on both faces.
 
 Run `npm run storybook` from the repository root to explore the component's gift and unfilled-star examples.

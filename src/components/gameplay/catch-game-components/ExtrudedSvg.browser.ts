@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Vector3 } from 'three'
-import type { ExtrudeGeometry, Shape } from 'three'
+import type { BufferGeometry, ExtrudeGeometry, Shape } from 'three'
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 import type { SVGResult } from 'three/examples/jsm/loaders/SVGLoader.js'
 import { describe, expect, it, vi } from 'vitest'
@@ -70,6 +70,23 @@ describe('ExtrudedSvg', () => {
     expect(size.z).toBeCloseTo(0.1)
     expect(bounds.getCenter(new Vector3()).length()).toBeCloseTo(0)
     expect(() => ExtrudedSvg(starProps)).toThrow('no filled elements')
+  })
+
+  it('places strokes on both faces with and without size normalization', () => {
+    parseSvg('<svg xmlns="http://www.w3.org/2000/svg"><g id="art"><path d="M0 0 H10 V10 H0 Z" fill="red" stroke="white" stroke-width="1"/></g></svg>')
+    for (const size of [undefined, 2]) {
+      const result = ExtrudedSvg({ ...props, size, includeStrokes: true, doubleSidedStrokes: true })
+      const layer = (result.props.children as ReactElement<{ children: ReactNode[] }>[])[0]
+      const strokeGroup = layer.props.children[2] as ReactElement<{ children: ReactElement<{ geometry: BufferGeometry; position?: number[] }>[] }>
+      const [front, back] = strokeGroup.props.children
+      const geometry = front.props.geometry
+      expect(back.props.geometry).toBe(geometry)
+      geometry.computeBoundingBox()
+      const frontZ = geometry.boundingBox!.min.z
+      const backZ = -frontZ + (back.props.position?.[2] ?? 0)
+      expect(frontZ).toBeCloseTo(size === undefined ? 0.1 : 0.05, 4)
+      expect(backZ).toBeCloseTo(size === undefined ? 0 : -0.05, 4)
+    }
   })
 
   it('builds every cookie and retains its silhouette geometry', () => {

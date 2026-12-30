@@ -187,8 +187,8 @@
 }
 
 .game-canvas {
-  width: 90%;
-  height: 90svh;
+  width: 100%;
+  height: 100svh;
 }
 
 .game-canvas canvas {

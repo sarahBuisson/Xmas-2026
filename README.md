@@ -32,7 +32,7 @@ src/
 1. Ecran titre
 2. Menu 3D avec hover (souris + clavier)
 3. Surcouche 2D "Regles"
-4. Nouvelle partie : attrapez les objets en chute pour marquer des points. Les niveaux sont configurés dans `src/config/levels.json`, avec un décor, un panier, des objets et un motif musical différents. Lancez chaque niveau depuis son écran d'introduction; une fois le dernier terminé, consultez votre score et rejouez ou retournez au menu. Les objets ratés restent au sol, peuvent etre pousses hors du terrain et disparaissent lorsque leur nombre devient trop important.
+4. Nouvelle partie : attrapez les objets en chute pour marquer des points. Chaque niveau dure 30 secondes et se termine par une pluie d'objets. Les niveaux sont configurés dans `src/config/levels.json`, avec un décor, un panier, des objets et un motif musical différents. Lancez chaque niveau depuis son écran d'introduction; une fois le dernier terminé, consultez votre score et rejouez ou retournez au menu. Les objets ratés restent au sol, peuvent etre pousses hors du terrain et disparaissent lorsque leur nombre devient trop important.
 
 En arrière-plan du titre et du menu, des lots d'objets de chaque niveau défilent continuellement. Pour activer le flou des objets éloignés, définir `MENU_BACKGROUND_BLUR_ENABLED` à `true` dans `src/App.tsx` ; il est désactivé par défaut.
 
@@ -45,6 +45,8 @@ Le mode souris est sélectionné par défaut sur ordinateur et le mode tactile s
 Depuis le menu, « Choisir un niveau » permet de commencer directement au niveau de son choix. « Nouvelle Partie » démarre toujours au premier niveau.
 
 Chaque niveau choisit la forme de son terrain dans `src/config/levels.json` avec `fieldShape` : `square` pour un carré ou `circle` pour un cercle.
+
+Le message affiché avant la liste des objets attrapés se configure pour chaque niveau avec `completionMessage`.
 
 Le décor de chaque niveau est défini dans `scenery` : `floor` choisit le sol (`default`, `tablecloth` ou `snow`), `wall` les objets disposés sur deux cercles (`silhouette`, `tree`, `house`), et `sky` les objets du ciel (`star`, `moon`). `obstacles` contient les types d'obstacles placés aléatoirement avant le départ (actuellement `champagneGlass`) ; une liste vide désactive les obstacles. Ils bloquent le panier et interagissent avec les objets en chute.
 

@@ -8,7 +8,7 @@ const KIND_LABELS: Record<FallingObjectKind, string> = {
   toyBlock: 'Toy block',
   teddy: 'Teddy bear',
   spinningTop: 'Spinning top',
-  parcel: 'Parcel',
+  parcel: 'Gift',
   bell: 'Bell',
   star: 'Star',
   gumdrop: 'Gumdrop',

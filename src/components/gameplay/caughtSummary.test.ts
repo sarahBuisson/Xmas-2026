@@ -54,4 +54,10 @@ describe('summarizeCaughtObjects', () => {
       { kind: 'pouletRoti', label: 'Roast chicken', count: 2, variations: [] },
     ])
   })
+
+  it('labels parcels as gifts', () => {
+    expect(summarizeCaughtObjects([caught(0, 'parcel')])).toEqual([
+      { kind: 'parcel', label: 'Gift', count: 1, variations: [] },
+    ])
+  })
 })

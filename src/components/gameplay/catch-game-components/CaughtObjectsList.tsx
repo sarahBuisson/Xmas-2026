@@ -8,7 +8,7 @@ export function CaughtObjectsList({ objects }: { objects: GameObject[] }) {
     <ul className="caught-list">
       {summarizeCaughtObjects(objects).map(({ kind, label, count, variations }) => (
         <li key={kind}>
-          {label}: {count}
+          {count} {label}s
           {variations.length > 0 &&
             `, of which ${variations.map((variation) => `${variation.count} ${variation.name}`).join(', ')}`}
         </li>

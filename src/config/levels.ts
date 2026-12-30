@@ -54,6 +54,8 @@ function isLevelDefinition(value: unknown): value is RawLevelDefinition {
     (value.fieldShape === 'square' || value.fieldShape === 'circle') &&
     typeof value.name === 'string' &&
     typeof value.intro === 'string' &&
+    typeof value.completionMessage === 'string' &&
+    value.completionMessage.trim().length > 0 &&
     isAmbienceName(value.ambience) &&
     typeof value.durationSeconds === 'number' &&
     value.durationSeconds > 0 &&

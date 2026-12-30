@@ -3,10 +3,11 @@
     "id": 1,
     "fieldShape": "circle",
     "isSnowLevel": true,
-    "name": "Decorate the Tree",
+    "name": "Christmas Tree",
     "ambience": "fire",
     "intro": "Oh no, halloween is finish and our christmas tree isn't ready yet! Quick, grabe some ornement !",
-    "durationSeconds": 90,
+    "completionMessage": "What a pretty tree! You put:",
+    "durationSeconds": 30,
     "spawnInterval": 0.85,
     "basket": {
       "style": "tree",
@@ -33,7 +34,8 @@
     "name": "Hot chocolate",
     "ambience": "fire",
     "intro": "Oh no, it's already cold outside and we haven't made coco yet! Quick, fill your mug !",
-    "durationSeconds": 90,
+    "completionMessage": "Sweet and Hot like always ! With ",
+    "durationSeconds": 30,
     "spawnInterval": 0.8,
     "basket": {
       "style": "mug",
@@ -62,10 +64,11 @@
   {
     "id": 3,
     "fieldShape": "circle",
-    "name": "Champagne Flute",
+    "name": "Champagne",
     "ambience": "crowd",
     "intro": "Oh no! Its almost midnight and our glass are empty! Quick, Fill the flute to the brim without spilling a drop.",
-    "durationSeconds": 90,
+    "completionMessage": "Happy holidays! You filled your glass with:",
+    "durationSeconds": 30,
     "spawnInterval": 0.6,
     "basket": {
       "style": "champagne",
@@ -95,10 +98,11 @@
   {
     "id": 4,
     "fieldShape": "square",
-    "name": "Toy Workshop",
+    "name": "Christmas Shopping",
     "ambience": "fire",
-    "intro": "Oh no, the gift box is empty ! Quick, pack some toys!",
-    "durationSeconds": 90,
+    "intro": "Oh no, we haven't prepare any gift yet ! Quick, pack some toys!",
+    "completionMessage": "Kids gonna love it! You packed:",
+    "durationSeconds": 30,
     "spawnInterval": 1,
     "basket": {
       "style": "gift",
@@ -122,10 +126,11 @@
   {
     "id": 5,
     "fieldShape": "circle",
-    "name": "Santa's Sleigh",
+    "name": "Helping Santa",
     "ambience": "wind",
-    "intro": "Oh no, Santa's sleigh is waiting for its presents. Load it up before takeoff!",
-    "durationSeconds": 90,
+    "intro": "Oh no, Santa's have forgot all the gifts ! Quick, help him load his sleight!",
+    "completionMessage": "Santa is ready to take off! He have: ",
+    "durationSeconds": 30,
     "spawnInterval": 0.9,
     "basket": {
       "style": "sleigh",
@@ -148,38 +153,12 @@
   },
   {
     "id": 6,
-    "fieldShape": "square",
-    "name": "Christmas Stocking",
-    "ambience": "fire",
-    "intro": "Oh no, The big stocking is hung up but empty.Quick, fill it with treats!",
-    "durationSeconds": 90,
-    "spawnInterval": 0.8,
-    "basket": {
-      "style": "stocking",
-      "color": "#bd3148",
-      "trimColor": "#f6e8cd"
-    },
-    "objects": ["gumdrop", "candy"],
-    "melodyLanes": [-4, -2, 0, 2, 4, 2, 0, -2],
-    "scenery": {
-      "background": "#302039",
-      "ground": "#53324b",
-      "grid": "#bd7a9a",
-      "gridFade": "#754d68",
-      "floor": "default",
-      "wall": ["silhouette", "svgChristmasTree", "svgWindow", "svgSilhouette", "svgArmchair", "svgFireplace"],
-      "sky": ["star"],
-      "obstacles": []
-    },
-    "music": { "song": "weWishYou", "instrument": "clarinet" }
-},
-  {
-    "id": 7,
     "fieldShape": "circle",
     "name": "Christmas Oven",
     "ambience": "fire",
-    "intro": "Oh no, it's christmas diner but the food isn't ready! Quick, fill the oven with food!",
-    "durationSeconds": 90,
+    "intro": "Oh no, it's almost diner time but the food isn't ready! Quick, fill the oven with food!",
+    "completionMessage": "Thanks for the food ! You cook",
+    "durationSeconds": 30,
     "spawnInterval": 0.85,
     "basket": {
       "style": "oven",
@@ -201,12 +180,13 @@
     "music": { "song": "christmasTree", "instrument": "guitar" }
   },
   {
-    "id": 8,
+    "id": 7,
     "fieldShape": "circle",
     "name": "Snowball",
     "ambience": "wind",
     "intro": "Oh no, it's snowing but there is no snowmen in our garden ! Quick,  Catch snowballs to grow one, then decorate it!",
-    "durationSeconds": 90,
+    "completionMessage": "What a snowman! He have ",
+    "durationSeconds": 30,
     "spawnInterval": 0.7,
     "basket": {
       "style": "snowball",
@@ -228,12 +208,13 @@
     "music": { "song": "christmasTree", "instrument": "celesta" }
   },
   {
-    "id": 9,
+    "id": 8,
     "fieldShape": "circle",
     "name": "Cookie Plate",
     "ambience": "fire",
-    "intro": "Oh no, Santa is comming but we haven't any cookie ready ! Quick, Catch them on your plate.",
-    "durationSeconds": 90,
+    "intro": "Oh no, Santa  will be so hungry when he came! Quick, prepare him a plate.",
+    "completionMessage": "Now Santa will have a real break! you prepare him :",
+    "durationSeconds": 30,
     "spawnInterval": 0.85,
     "basket": {
       "style": "plate",

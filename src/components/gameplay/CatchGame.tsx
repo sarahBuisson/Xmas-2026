@@ -267,6 +267,7 @@ export function CatchGame() {
               <>
                 <p className="level-eyebrow">{isFinalLevel ? 'Game Complete' : 'Level Results'}</p>
                 <h1>{isFinalLevel ? 'Well Done!' : level.name}</h1>
+                <p>{level.completionMessage}</p>
                 <CaughtObjectsList objects={caughtObjects} />
                 {isFinalLevel ? (
                   <>

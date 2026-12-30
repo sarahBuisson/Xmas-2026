@@ -195,17 +195,17 @@ describe('catch game simulation', () => {
     })
   })
 
-  it('loads nine hand-authored levels with distinct environments and baskets', () => {
-    expect(LEVELS).toHaveLength(9)
-    expect(LEVELS.map((level) => level.basket.style)).toEqual(['tree', 'mug', 'champagne', 'gift', 'sleigh', 'stocking', 'oven', 'snowball', 'plate'])
+  it('loads eight hand-authored levels with distinct environments and baskets', () => {
+    expect(LEVELS).toHaveLength(8)
+    expect(LEVELS.map((level) => level.basket.style)).toEqual(['tree', 'mug', 'champagne', 'gift', 'sleigh', 'oven', 'snowball', 'plate'])
     expect(LEVELS[0].intro).toBe("Ho no, it's the first december and our christmas tree isn't ready yet! Quick, grabe some ornement !")
     expect(LEVELS[1].name).toBe('hotChocolat')
     expect(LEVELS[1].intro).toBe("Oh no, it's already cold outside and we haven't made coco yeat! Quick, prepare a mug !")
     expect(LEVELS[1].objects).toEqual(['droplet', 'cookie', 'marshmallow'])
     expect(LEVELS[1].liquid?.color).toBe('#6b3e2e')
-    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(9)
+    expect(new Set(LEVELS.map((level) => level.scenery.background)).size).toBe(8)
     expect(new Set(LEVELS.map((level) => level.music.title)).size).toBeGreaterThanOrEqual(4)
-    expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
+    expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
     expect(LEVELS.every((level) => level.melody.length > 0)).toBe(true)
     expect(LEVELS.every((level) => level.intro.length > 0 && level.objects.length > 0)).toBe(true)
   })

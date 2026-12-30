@@ -43,6 +43,7 @@ export interface LevelDefinition {
   isSnowLevel?: boolean
   name: string
   intro: string
+  completionMessage: string
   durationSeconds: number
   spawnInterval: number
   basket: {
@@ -53,7 +54,7 @@ export interface LevelDefinition {
   objects: FallingObjectKind[]
   // Consecutive objects falling from the same spot, as a streak of min to max
   spawnBurst?: SpawnBurst
-  // Present on levels where caught objects fill the basket with liquid instead of piling up
+  // Present on levels where caught droplets fill the basket with liquid.
   liquid?: {
     dropFlatness: number
     color: string

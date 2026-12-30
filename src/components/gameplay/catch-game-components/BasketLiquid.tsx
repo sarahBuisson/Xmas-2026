@@ -11,6 +11,7 @@ import {
   getLiquidSurfaceHeight,
 } from './liquid'
 import type { LiquidShape, SphereObstacle } from './liquid'
+import { countCaughtDroplets, isCaughtDroplet } from './liquidObjects'
 
 const SURFACE_GRID_SIZE = 6
 const BODY_SEGMENTS = 32
@@ -58,7 +59,8 @@ export function BasketLiquid({ game, objectBodies, dropFlatness, color, opacity,
   useFrame((_, delta) => {
     if (!body.current || !surface.current) return
 
-    const targetHeight = getLiquidFillHeight(game.current.caughtObjects.length, dropFlatness, shape.maxHeight)
+    const dropletCount = countCaughtDroplets(game.current.caughtObjects)
+    const targetHeight = getLiquidFillHeight(dropletCount, dropFlatness, shape.maxHeight)
     liquidHeight.current += (targetHeight - liquidHeight.current) * Math.min(delta * 6, 1)
     const height = liquidHeight.current
     const baseHeight = shape.bottomY + height
@@ -77,7 +79,7 @@ export function BasketLiquid({ game, objectBodies, dropFlatness, color, opacity,
     const basket = game.current.basket
     const obstacles: SphereObstacle[] = []
     for (const object of game.current.objects) {
-      const objectBody = object.caught ? objectBodies.current.get(object.id) : undefined
+      const objectBody = object.caught && !isCaughtDroplet(object) ? objectBodies.current.get(object.id) : undefined
       if (!objectBody) continue
       const position = objectBody.translation()
       obstacles.push({
@@ -98,7 +100,7 @@ export function BasketLiquid({ game, objectBodies, dropFlatness, color, opacity,
     positions.needsUpdate = true
     geometry.computeVertexNormals()
 
-    const visible = game.current.caughtObjects.length > 0
+    const visible = dropletCount > 0
     body.current.visible = visible
     surface.current.visible = visible
   })

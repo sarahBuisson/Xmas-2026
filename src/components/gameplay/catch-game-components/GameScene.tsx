@@ -7,7 +7,7 @@ import {
   RigidBody,
 } from '@react-three/rapier'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Group, Mesh, Plane, Quaternion, Raycaster, Spherical, Vector2, Vector3 } from 'three'
+import { Box3, Group, Mesh, Plane, Quaternion, Raycaster, Spherical, Vector2, Vector3 } from 'three'
 import { useThree } from '@react-three/fiber'
 import { BasketColliders } from './BasketColliders'
 import { BasketDecoration } from './BasketDecoration'
@@ -19,6 +19,7 @@ import { CircularGrid } from './CircularGrid'
 import { GIFT_FLAP_OUTER_EDGE } from './giftDimensions'
 import { isAboveChampagneBowlBottom } from './champagneGlass'
 import { getLiquidShape } from './liquid'
+import { isCaughtDroplet } from './liquidObjects'
 import { constrainCaughtObject, isWithinBasket } from './basketPhysics'
 import { resetObjectDamping, startGroundRoll } from './groundRoll'
 import { PhysicsObject } from './PhysicsObject'
@@ -31,6 +32,7 @@ import { SnowFloor } from './SnowFloor'
 import { LevelScenery, ThemedFloor } from './LevelScenery'
 import { createObstacles } from './sceneryLayout'
 import { getSnowballRadius } from './snow'
+import { createFinaleRainPositions, FINALE_DURATION, FINALE_FALL_SPEED, FINALE_GIANT_FALL_DURATION, FINALE_GIANT_SCALE, FINALE_RAIN_DURATION } from './finaleRain'
 import type { SnowAccessory } from './SnowballBasket'
 import type { SnowMark } from './snow'
 import {
@@ -244,7 +246,9 @@ export function GameScene({
     const object = game.current.objects.find((entry) => entry.id === id)
     if (object && captureObject(game.current, id)) {
       if (object.grounded) resetObjectDamping(other.rigidBody)
-      if (isSnowLevel) {
+      if (level.liquid && isCaughtDroplet(object)) {
+        game.current.objects = game.current.objects.filter((entry) => entry.id !== id)
+      } else if (isSnowLevel) {
         if (object.kind === 'snowball') {
           setSnowballsCaught((count) => count + 1)
         } else {
@@ -281,7 +285,7 @@ export function GameScene({
       setObjects([...game.current.objects])
       onScore(object, resolveObjectNote(game.current, object, level.melody))
     }
-  }, [active, isSnowLevel, level.basket.style, level.melody, onScore])
+  }, [active, isSnowLevel, level.basket.style, level.liquid, level.melody, onScore])
 
   useFrame(({ camera }, rawDelta) => {
     if (!active || completionReported.current) return
@@ -504,7 +508,6 @@ export function GameScene({
           onBodyRef={registerObjectBody}
           liquidColor={level.liquid?.color}
           liquidOpacity={level.liquid?.opacity}
-          visible={debug || !(level.liquid && object.caught)}
         />
       ))}
       {objects.filter((object) => !object.grounded && !object.caught).map((object) => (
@@ -525,18 +528,17 @@ export function GameScene({
       {pickupFlashes.map((flash) => (
         <PickupFlash key={flash.id} flash={flash} onComplete={removePickupFlash} />
       ))}
-      {finale && <FinaleRain level={level} />}
+      {finale && <FinaleRain level={level} onComplete={onFinaleComplete} />}
       <EffectComposer autoClear={false}>
         <Outline
           selection={shadowSelection}
-          visibleEdgeColor="#fff0c2"
-          hiddenEdgeColor="#fff0c2"
+          visibleEdgeColor="#FF323f"
+          hiddenEdgeColor="#FF323f"
           edgeStrength={3}
           blur={false}
           xRay
         />
       </EffectComposer>
-      {finale && <FinaleTimer onComplete={onFinaleComplete} />}
     </>
   )
 }
@@ -576,57 +578,58 @@ function PickupBurst({
   )
 }
 
-function FinaleRain({ level }: { level: LevelDefinition }) {
+function FinaleRain({ level, onComplete }: { level: LevelDefinition; onComplete: () => void }) {
   const groups = useRef<Array<Group | null>>([])
+  const giant = useRef<Group>(null)
+  const giantLandingY = useRef<number | null>(null)
   const elapsed = useRef(0)
+  const completed = useRef(false)
+  const [positions] = useState(() => createFinaleRainPositions(level.fieldShape))
   const colors = ['#ffcc4d', '#ff6584', '#78dbff', '#a88bff', '#79e2a2']
 
   useFrame((_, delta) => {
     elapsed.current += delta
     groups.current.forEach((group, index) => {
       if (!group) return
-      group.position.y = Math.max(GROUND_Y, 12 + index * 0.05 - elapsed.current * 4)
+      group.position.y = Math.max(GROUND_Y, positions[index].y - elapsed.current * FINALE_FALL_SPEED)
       group.rotation.x += delta * (0.7 + index % 4 * 0.2)
       group.rotation.z += delta * (0.5 + index % 3 * 0.2)
     })
+    if (giant.current && elapsed.current >= FINALE_RAIN_DURATION) {
+      giant.current.visible = true
+      if (giantLandingY.current === null) {
+        giant.current.updateWorldMatrix(true, true)
+        const bounds = new Box3().setFromObject(giant.current)
+        if (!bounds.isEmpty()) {
+          giantLandingY.current = giant.current.position.y + GROUND_Y - bounds.min.y
+        }
+      }
+      const progress = Math.min((elapsed.current - FINALE_RAIN_DURATION) / FINALE_GIANT_FALL_DURATION, 1)
+      giant.current.position.y = (giantLandingY.current ?? GROUND_Y) + 12 * (1 - progress)
+    }
+    if (!completed.current && elapsed.current >= FINALE_DURATION) {
+      completed.current = true
+      onComplete()
+    }
   })
 
   return (
     <>
-      {Array.from({ length: 96 }, (_, index) => {
-        let x = ((index * 37) % 120) / 10 - 6
-        let z = ((index * 53) % 120) / 10 - 6
-        const distance = Math.hypot(x, z)
-        if (level.fieldShape === 'circle' && distance > FIELD_HALF_SIZE) {
-          x *= FIELD_HALF_SIZE / distance
-          z *= FIELD_HALF_SIZE / distance
-        }
-        return (
+      {positions.map(({ x, y, z }, index) => (
           <group
             key={index}
             ref={(group) => { groups.current[index] = group }}
-            position={[x, 10, z]}
+            position={[x, y, z]}
           >
             <ObjectVisual
               kind={level.objects[index % level.objects.length]}
               color={colors[index % colors.length]}
             />
           </group>
-        )
-      })}
+      ))}
+      <group ref={giant} position={[0, GROUND_Y + 12, 0]} scale={FINALE_GIANT_SCALE} visible={false}>
+        <ObjectVisual kind={level.objects[0]} color={colors[0]} />
+      </group>
     </>
   )
-}
-
-function FinaleTimer({ onComplete }: { onComplete: () => void }) {
-  const elapsed = useRef(0)
-  const completed = useRef(false)
-  useFrame((_, delta) => {
-    elapsed.current += delta
-    if (!completed.current && elapsed.current >= 4.5) {
-      completed.current = true
-      onComplete()
-    }
-  })
-  return null
 }

@@ -27,7 +27,6 @@ export function CatchGame() {
   const level = LEVELS[levelIndex]
   const [score, setScore] = useState(0)
   const [caughtObjects, setCaughtObjects] = useState<GameObject[]>([])
-  const [combo, setCombo] = useState(0)
   const [bestScore, setBestScore] = useState(loadBestScore)
   const [debug, setDebug] = useState(false)
   const [gravity, setGravity] = useState(9.81)
@@ -70,14 +69,12 @@ export function CatchGame() {
 
     setScore(nextScore)
     setCaughtObjects((current) => [...current, object])
-    setCombo(catchScore.combo)
     if (note !== null) musicPlayer.current?.playNote(note)
     if (nextScore > bestScore) setBestScore(nextScore)
 
     if (comboTimeout.current !== null) window.clearTimeout(comboTimeout.current)
     comboTimeout.current = window.setTimeout(() => {
       comboRef.current = 0
-      setCombo(0)
     }, 3000)
   }, [bestScore])
 
@@ -156,7 +153,6 @@ export function CatchGame() {
     setCaughtObjects([])
     comboRef.current = 0
     lastCatchAt.current = null
-    setCombo(0)
     setPhase('playing')
   }
 
@@ -180,7 +176,6 @@ export function CatchGame() {
     setCaughtObjects([])
     comboRef.current = 0
     lastCatchAt.current = null
-    setCombo(0)
     setRunId((current) => current + 1)
     setMusicError('')
     setPhase('intro')

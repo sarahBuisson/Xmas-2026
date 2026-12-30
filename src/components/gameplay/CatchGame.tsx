@@ -10,6 +10,7 @@ import { startLevelAmbience } from '@services/game/levelAmbience.ts'
 import type { LevelAmbiencePlayer } from '@services/game/levelAmbience.ts'
 import { calculateCatchScore } from './catch-game-components/scoring'
 import { CaughtObjectsList } from './catch-game-components/CaughtObjectsList'
+import { getDefaultControlMode } from './catch-game-components/defaultControlMode'
 import type { GameObject } from './catch-game-components/gameSimulation'
 
 type GamePhase = 'intro' | 'playing' | 'finale' | 'results'
@@ -39,7 +40,10 @@ export function CatchGame() {
   const [timeLeft, setTimeLeft] = useState(level.durationSeconds)
   const [musicError, setMusicError] = useState('')
   const [ambienceError, setAmbienceError] = useState('')
-  const [controlMode, setControlMode] = useState<GameControlMode>('keyboard')
+  const [controlMode, setControlMode] = useState<GameControlMode>(() =>
+    getDefaultControlMode(typeof window !== 'undefined' && typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches),
+  )
   const [hasStartedGameplay, setHasStartedGameplay] = useState(false)
   const navigate = useNavigate()
   const musicPlayer = useRef<LevelMusicPlayer | null>(null)

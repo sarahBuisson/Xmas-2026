@@ -40,7 +40,7 @@ Une version synthétisée au carillon de « Vive le vent » accompagne le titre 
 
 Dans le niveau Boule de neige, chaque boule attrapée agrandit le panier, tandis que les carottes, chapeaux, écharpes, têtes et bras en branches restent collés à sa surface et tournent avec lui lorsqu'il roule. Les boules ratées s'accumulent au sol et les déplacements laissent des traces persistantes dans la neige. La surface déformée est visuelle : les collisions avec le sol restent planes.
 
-Dans la partie, deplacez le panier avec les fleches ou ZQSD ; le mouvement suit l'orientation de la camera. Faites glisser la souris pour tourner la vue et utilisez la molette pour zoomer. Appuyez sur F3 pour afficher les colliders de la zone intérieure.
+Le mode souris est sélectionné par défaut sur ordinateur et le mode tactile sur mobile ; le sélecteur permet aussi de choisir le clavier avant la première partie. En mode clavier, déplacez le panier avec les flèches ou ZQSD ; le mouvement suit l'orientation de la caméra. Faites glisser la souris pour tourner la vue et utilisez la molette pour zoomer. Appuyez sur F3 pour afficher les colliders de la zone intérieure.
 
 Depuis le menu, « Choisir un niveau » permet de commencer directement au niveau de son choix. « Nouvelle Partie » démarre toujours au premier niveau.
 

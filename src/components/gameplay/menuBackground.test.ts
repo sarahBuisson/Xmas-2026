@@ -13,7 +13,7 @@ describe('menu background', () => {
       expect(group.objects.length).toBeGreaterThanOrEqual(3)
       expect(group.objects.length).toBeLessThanOrEqual(5)
       expect(group.objects.every((object) => level.objects.includes(object.kind))).toBe(true)
-      expect(group.objects.every((object) => object.kind !== 'droplet')).toBe(true)
+      expect(group.objects.map((object) => object.kind)).not.toContain('droplet')
     }
     expect(new Set(groups.map((group) => group.depth)).size).toBeGreaterThan(1)
   })
@@ -22,7 +22,8 @@ describe('menu background', () => {
     const dropletOnly = { ...LEVELS[0], objects: ['droplet' as const] }
     const groups = createBackgroundGroups([dropletOnly, LEVELS[1]])
     expect(groups.map((group) => group.levelId)).toEqual([LEVELS[1].id])
-    expect(groups[0].objects.every((object) => object.kind !== 'droplet' && object.kind !== undefined)).toBe(true)
+    expect(groups[0].objects.map((object) => object.kind)).not.toContain('droplet')
+    expect(groups[0].objects.map((object) => object.kind)).not.toContain(undefined)
   })
 
   it('moves each group from above to below the screen before restarting in another column', () => {

@@ -239,8 +239,9 @@
 }
 
 .game-control-switch button[aria-pressed="true"] {
-  border-color: var(--color-gold);
-  background: var(--color-green-soft);
+  border-color: #16803a;
+  background: #32d74b;
+  color: #102b19;
 }
 
 .game-hud .combo-feedback {

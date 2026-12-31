@@ -1,6 +1,7 @@
 import { OrbitControls } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { EffectComposer, Outline } from '@react-three/postprocessing'
+import { BlendFunction } from 'postprocessing'
 import {
   CuboidCollider,
   CylinderCollider,
@@ -534,7 +535,9 @@ export function GameScene({
           selection={shadowSelection}
           visibleEdgeColor="#FF323f"
           hiddenEdgeColor="#FF323f"
-          edgeStrength={3}
+
+          edgeStrength={2}
+          blendFunction={BlendFunction.ALPHA}
           blur={false}
           xRay
         />
@@ -624,11 +627,12 @@ function FinaleRain({ level, onComplete }: { level: LevelDefinition; onComplete:
             <ObjectVisual
               kind={level.objects[index % level.objects.length]}
               color={colors[index % colors.length]}
+              liquidColor={level.liquid?.color}
             />
           </group>
       ))}
       <group ref={giant} position={[0, GROUND_Y + 12, 0]} scale={FINALE_GIANT_SCALE} visible={false}>
-        <ObjectVisual kind={level.objects[0]} color={colors[0]} />
+        <ObjectVisual kind={level.objects[0]} color={colors[0]} liquidColor={level.liquid?.color} />
       </group>
     </>
   )

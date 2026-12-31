@@ -165,7 +165,7 @@
       "color": "#d8d2c8",
       "trimColor": "#8f969e"
     },
-    "objects": ["cookie", "tomato", "bread", "pouletRoti"],
+    "objects": [ "pouletRoti","cookie", "tomato", "bread"],
     "melodyLanes": [-4, -1, 2, 4, 1, -2, -4, 0],
     "scenery": {
       "background": "#3a2418",

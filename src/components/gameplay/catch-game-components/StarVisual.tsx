@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import objectsSvg from '../../../assets/objets-noel.svg'
 import { ExtrudedSvg } from '../../../../packages/three/ExtrudedSvg/src/ExtrudedSvg'
-import { ObjectMaterial } from './ObjectMaterial'
+import { GoldMaterial } from '@components/gameplay/catch-game-components/GoldMaterial.tsx';
 
 function extrudeStar() {
   return { depth: 0.1, bevelEnabled: false, curveSegments: 12 }
@@ -9,7 +9,7 @@ function extrudeStar() {
 
 export function StarVisual({ color, silhouette }: { color: string; silhouette: boolean }) {
   const renderMaterial = useCallback(
-    () => <ObjectMaterial color={color} silhouette={silhouette} />,
+      () =><GoldMaterial></GoldMaterial>,
     [color, silhouette],
   )
 

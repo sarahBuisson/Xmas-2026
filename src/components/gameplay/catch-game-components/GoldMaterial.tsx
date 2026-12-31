@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CanvasTexture, SRGBColorSpace } from 'three'
+import { CanvasTexture, DoubleSide, SRGBColorSpace } from 'three'
 
 const MATCAP_SIZE = 256
 
@@ -33,5 +33,5 @@ function getGoldMatcap(): CanvasTexture {
 }
 
 export function GoldMaterial(): ReactNode {
-  return <meshMatcapMaterial matcap={getGoldMatcap()} />
+  return <meshMatcapMaterial matcap={getGoldMatcap()} side={DoubleSide} />
 }
